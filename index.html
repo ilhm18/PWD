@@ -1095,8 +1095,8 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .post h3 { font-size: 16px; line-height: 1.35; margin: 15px 0 7px; letter-spacing: -.25px; }
     .post-text { font-size: 12px; color: #6f7287; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .post-text a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
-    .post-video { aspect-ratio: 16 / 9; margin-top: 14px; overflow: hidden; border-radius: 12px; background: #0b0c14; }
-    .post-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .post-video { width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; overflow: hidden; border-radius: 12px; background: #0b0c14; }
+    .post-video iframe { display: block; width: 100%; max-width: 100%; height: 100%; border: 0; }
     .post-actions { display: flex; align-items: center; gap: 18px; border-top: 1px solid #f0f0f5; margin-top: 16px; padding-top: 12px; }
     .action-btn { border: 0; background: transparent; padding: 3px 0; color: #85889b; font-size: 11px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
     .action-btn:hover { color: var(--primary); }
@@ -1134,7 +1134,10 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: #17182c88; display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.show { display: flex; }
     .menu-backdrop { display: none; }
-    .modal { background: white; width: min(510px, 100%); border-radius: 19px; padding: 23px; box-shadow: 0 25px 80px #15152b44; }
+    .modal {
+      background: white; width: min(510px, 100%); max-height: calc(100vh - 36px); overflow-y: auto;
+      overscroll-behavior: contain; border-radius: 19px; padding: 23px; box-shadow: 0 25px 80px #15152b44;
+    }
     .identity-backdrop {
       z-index: 60; align-items: center; padding: 12px 6px; overflow-y: auto;
       background: #fff;
@@ -1221,6 +1224,9 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
         display: none; position: fixed; top: 82px; left: 12px; z-index: 42;
         width: min(280px, calc(100vw - 24px)); max-height: calc(100vh - 94px); overflow-y: auto;
       }
+      @supports (height: 100dvh) {
+        .sidebar { max-height: calc(100dvh - 94px); }
+      }
       .sidebar.open { display: block; }
       .menu-backdrop { position: fixed; inset: 72px 0 0; z-index: 40; background: #17182c66; }
       .menu-backdrop.show { display: block; }
@@ -1235,6 +1241,10 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .layout { width: min(100% - 26px, 560px); margin: 18px auto 35px; display: block; }
       .rightbar { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
       .sidebar { top: 72px; left: 13px; width: min(280px, calc(100vw - 26px)); max-height: calc(100vh - 84px); }
+      @supports (height: 100dvh) {
+        .sidebar { max-height: calc(100dvh - 84px); }
+        .modal { max-height: calc(100dvh - 24px); }
+      }
       .menu-backdrop { inset: 62px 0 0; }
       .welcome { padding: 21px; }
       .composer { padding: 13px; }
@@ -1245,6 +1255,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .post h3 { font-size: 15px; }
       .category-pill { font-size: 9px; padding: 4px 7px; }
       .feed-head { margin-top: 18px; }
+      .field, .comment-form input { font-size: 16px; }
     }
     @media (max-width: 480px) {
       .identity-form { padding: 22px 18px; }
