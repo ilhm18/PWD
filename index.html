@@ -146,6 +146,15 @@
   <script>
     "use strict";
 
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("load", () => {
+      const root = document.documentElement;
+      const scrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      root.style.scrollBehavior = scrollBehavior;
+    }, { once: true });
+
     const THEME_STORAGE_KEY = "ruangKampusTheme_v1";
     const themeToggles = document.querySelectorAll(".theme-toggle");
 
@@ -164,8 +173,10 @@
     const INITIAL_TUTORIAL_POST_KEY = "ruangKampusInitialTutorialPost_v1";
     const INITIAL_TUTORIAL_PIN_REVISION_KEY = "ruangKampusTutorialPinRevision_v1";
     const INITIAL_DISCUSSION_POSTS_KEY = "ruangKampusInitialDiscussionPosts_v1";
-    const POST_PRESENTATION_REVISION_KEY = "ruangKampusPostPresentationRevision_v4";
+    const POST_PRESENTATION_REVISION_KEY = "ruangKampusPostPresentationRevision_v6";
     const POST_ENGAGEMENT_REVISION_KEY = "ruangKampusPostEngagementRevision_v2";
+    const POST_COMMENT_REVISION_KEY = "ruangKampusPostCommentRevision_v1";
+    const POST_LINKS_REVISION_KEY = "ruangKampusPostLinksRevision_v2";
     const LEGACY_DEMO_POST_IDS = new Set([1, 2, 3]);
     const avatarImages = {
       lupi: "data:image/jpeg;base64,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",
@@ -332,7 +343,7 @@ More Info :
         ]
       },
       {
-        name: "M. Irfan Hidayat, M.Kom", initials: "MI", category: "Akademik", time: "27 November 2026",
+        name: "M. Irfan Hidayat, M.Kom", initials: "MI", category: "Akademik", time: "03 Desember 2026",
         avatar: null, likes: 39,
         title: "Tugas Akhir Pemrograman Web Dasar Semester 3",
         content: `Membuat website dengan tema bebas dan semenarik mungkin dalam 1 file (gabungan HTML, CSS, dan JavaScript).
@@ -343,11 +354,11 @@ https://drive.google.com/drive/folders/12eSGjhf8RVQRvx27Se7Wd7xuMoOv7Ycp
 Deadline: H-1 sebelum UAS.`,
         comments: [
           { name: "Aldhea Salwa Nursafitri", initials: "AS", text: "Baik pak" },
-          { name: "Ilham", initials: "I", text: "Siap pak" }
+          { name: "ilham", avatar: avatarImages.lupi, text: "Siap pak" }
         ]
       },
       {
-        name: "Mimin Unindra", initials: "MU", category: "Pengumuman", time: "03 Desember 2026",
+        name: "Mimin Unindra", initials: "MU", category: "Pengumuman", time: "25 November 2026",
         avatar: avatarImages.unindra,
         title: "Selamat Hari Guru!",
         likes: 95,
@@ -363,7 +374,25 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
         title: "INFO DONG",
         content: "UAS TANGGAL BERAPA YA?",
         likes: 4,
-        comments: [{ name: "Febri", initials: "F", text: "4-8 Januari Pis" }]
+        comments: [
+          { name: "Febri", initials: "F", text: "4-8 Januari Pis" },
+          { name: "James", initials: "J", text: "baca postingan bawah noh" }
+        ]
+      },
+      {
+        name: "ilham", initials: "i", category: "Umum", time: "04 Desember 2026",
+        avatar: avatarImages.lupi,
+        title: "Jangan lupa mampir ke projek gabutan saya",
+        content: `-https://kelasrg.my.id/ Web Kelas
+-https://remindtask.my.id/ untuk memanagement kelas secara online, yang dimana bisa digunakan oleh selain Dosen, semisal Guru Sekolah atau Pengurus Kelas
+-https://cek-unfoll.web.id/ untuk melihat siapa yang meng-unfoll akun instagram kita
+-https://transkrip.web.id/ Voice To Text, Integrate With AI (cocok untuk ngezoom)
+-https://zonely.my.id/ Untuk melihat Lokasi teman secara Live
+-https://ilhm18.github.io/MPB/ Artikel Blogspot
+-https://rasmalas.vercel.app/ Group Band kawand
+-https://spotifymod.ai.studio/ Spotify Mod tanpa iklan`,
+        likes: 999,
+        comments: []
       }
     ].map((post, index) => ({
       ...post, id: Date.now() + 100 - index, time: post.time || "Baru saja",
@@ -515,6 +544,59 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
           if (engagementChanged) localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
           localStorage.setItem(POST_ENGAGEMENT_REVISION_KEY, "true");
         }
+        if (localStorage.getItem(POST_COMMENT_REVISION_KEY) !== "true") {
+          let commentsChanged = false;
+          const havisPost = postsToLoad.find(post => post.name === "Havis" && post.title === "INFO DONG");
+          if (havisPost) {
+            if (!Array.isArray(havisPost.comments)) havisPost.comments = [];
+            const jamesCommentExists = havisPost.comments.some(comment =>
+              comment.name === "James" && comment.text === "baca postingan bawah noh"
+            );
+            if (!jamesCommentExists) {
+              havisPost.comments.push({ name: "James", initials: "J", text: "baca postingan bawah noh" });
+              commentsChanged = true;
+            }
+          }
+          const irfanPost = postsToLoad.find(post =>
+            post.name === "M. Irfan Hidayat, M.Kom" && post.title === "Tugas Akhir Pemrograman Web Dasar Semester 3"
+          );
+          const ilhamComment = irfanPost && Array.isArray(irfanPost.comments)
+            ? irfanPost.comments.find(comment => comment.name === "Ilham" && comment.text === "Siap pak")
+            : null;
+          if (ilhamComment && (ilhamComment.initials !== "i" || ilhamComment.avatar !== avatarImages.lupi)) {
+            ilhamComment.initials = "i";
+            ilhamComment.avatar = avatarImages.lupi;
+            commentsChanged = true;
+          }
+          if (commentsChanged) localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          localStorage.setItem(POST_COMMENT_REVISION_KEY, "true");
+        }
+        if (localStorage.getItem(POST_LINKS_REVISION_KEY) !== "true") {
+          const linksSeed = initialDiscussionPosts.find(post =>
+            post.name === "ilham" && post.title === "Jangan lupa mampir ke projek gabutan saya"
+          );
+          if (linksSeed) {
+            let linksPost = postsToLoad.find(post =>
+              post.name === linksSeed.name && post.title === linksSeed.title
+            );
+            if (!linksPost) {
+              let id = Date.now();
+              while (postsToLoad.some(post => post.id === id)) id += 1;
+              linksPost = { ...linksSeed, id, comments: [] };
+              postsToLoad.push(linksPost);
+            } else {
+              linksPost.initials = linksSeed.initials;
+              linksPost.category = linksSeed.category;
+              linksPost.time = linksSeed.time;
+              linksPost.avatar = linksSeed.avatar;
+              linksPost.content = linksSeed.content;
+              linksPost.likes = linksSeed.likes;
+              if (!Array.isArray(linksPost.comments)) linksPost.comments = [];
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          }
+          localStorage.setItem(POST_LINKS_REVISION_KEY, "true");
+        }
         return postsToLoad;
       } catch (error) {
         return [];
@@ -592,7 +674,9 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       visible = [...visible].sort((a, b) => {
         const pinnedOrder = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
         if (pinnedOrder) return pinnedOrder;
-        if (sort === "popular") return b.likes - a.likes || getPostTimestamp(b) - getPostTimestamp(a);
+        if (sort === "popular") {
+          return b.likes - a.likes || getPostTimestamp(b) - getPostTimestamp(a);
+        }
         return getPostTimestamp(b) - getPostTimestamp(a) || b.id - a.id;
       });
       renderPopularTopics();
@@ -623,7 +707,9 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
           <div class="comments" id="comments-${post.id}">
             <div class="comment-list">
               ${post.comments.map(comment => `
-                <div class="comment"><span class="avatar">${escapeHTML(comment.name === "Kamu" ? initials(currentUser) : comment.initials || initials(comment.name))}</span>
+                <div class="comment">${comment.avatar
+                  ? `<img class="avatar post-avatar" src="${escapeHTML(comment.avatar)}" alt="">`
+                  : `<span class="avatar">${escapeHTML(comment.name === "Kamu" ? initials(currentUser) : comment.initials || initials(comment.name))}</span>`}
                   <div class="comment-body"><strong>${escapeHTML(comment.name === "Kamu" ? currentUser : comment.name)}</strong><p>${escapeHTML(comment.text)}</p></div>
                 </div>`).join("")}
             </div>
@@ -689,7 +775,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       const name = userNameInput.value.trim();
       if (!name) {
         showToast("Nama tidak boleh kosong.");
-        userNameInput.focus();
+        userNameInput.focus({ preventScroll: true });
         return;
       }
       currentUser = name;
