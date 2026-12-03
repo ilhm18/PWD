@@ -175,6 +175,8 @@
     const POST_COMMENT_REVISION_KEY = "ruangKampusPostCommentRevision_v1";
     const POST_LINKS_REVISION_KEY = "ruangKampusPostLinksRevision_v3";
     const POST_AUTHOR_REVISION_KEY = "ruangKampusPostAuthorRevision_v2";
+    const TUTORIAL_VIDEO_REVISION_KEY = "ruangKampusTutorialVideoRevision_v1";
+    const FAV_SONG_ROLLBACK_REVISION_KEY = "ruangKampusFavSongRollbackRevision_v1";
     const LEGACY_DEMO_POST_IDS = new Set([1, 2, 3]);
     const avatarImages = {};
     avatarImages.lupi = "https://i.pinimg.com/736x/7a/d7/34/7ad7346b15fc206d2e6bcfe3d4c41759.jpg";
@@ -185,6 +187,7 @@
     const initialTutorialPost = {
       id: Date.now(), name: "Ilham Ramadani", initials: "IR", time: "04 Desember 2026",
       avatar: avatarImages.lupi,
+      videoId: "1NFrFWdk8rXWoLAI_NYd1PrkapqKIf049",
       category: "Tutorial", title: "Cara Deploy menggunakan Github",
       content: `1.Buat akun github : https://github.com/login
 2. Pastikan File sudah siap di upload
@@ -612,6 +615,26 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
           if (authorChanged) localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
           localStorage.setItem(POST_AUTHOR_REVISION_KEY, "true");
         }
+        if (localStorage.getItem(TUTORIAL_VIDEO_REVISION_KEY) !== "true") {
+          const tutorialPost = postsToLoad.find(post => post.title === initialTutorialPost.title);
+          if (tutorialPost && tutorialPost.videoId !== initialTutorialPost.videoId) {
+            tutorialPost.videoId = initialTutorialPost.videoId;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          }
+          localStorage.setItem(TUTORIAL_VIDEO_REVISION_KEY, "true");
+        }
+        if (localStorage.getItem(FAV_SONG_ROLLBACK_REVISION_KEY) !== "true") {
+          const postsWithoutFavSong = postsToLoad.filter(post => !(
+            post.name === "Ilham Ramadani" &&
+            post.title === "Fav Song" &&
+            post.youtubeId === "cWWjANOisLo"
+          ));
+          if (postsWithoutFavSong.length !== postsToLoad.length) {
+            postsToLoad = postsWithoutFavSong;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          }
+          localStorage.setItem(FAV_SONG_ROLLBACK_REVISION_KEY, "true");
+        }
         return postsToLoad;
       } catch (error) {
         return [];
@@ -717,6 +740,17 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
           </div>
           <h3>${escapeHTML(post.title)}</h3>
           <p class="post-text">${renderPostContent(post.content)}</p>
+          ${post.videoId ? `
+            <div class="post-video">
+              <iframe
+                src="https://drive.google.com/file/d/${encodeURIComponent(post.videoId)}/preview"
+                title="Video: ${escapeHTML(post.title)}"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+          ` : ""}
           <div class="post-actions">
             <button class="action-btn ${post.liked ? "liked" : ""}" data-action="like" type="button">${post.liked ? "♥" : "♡"} <span>${post.likes}</span> Suka</button>
             <button class="action-btn" data-action="comments" type="button">▤ <span>${post.comments.length}</span> Komentar</button>
@@ -1049,6 +1083,8 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .post h3 { font-size: 16px; line-height: 1.35; margin: 15px 0 7px; letter-spacing: -.25px; }
     .post-text { font-size: 12px; color: #6f7287; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .post-text a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .post-video { aspect-ratio: 16 / 9; margin-top: 14px; overflow: hidden; border-radius: 12px; background: #0b0c14; }
+    .post-video iframe { display: block; width: 100%; height: 100%; border: 0; }
     .post-actions { display: flex; align-items: center; gap: 18px; border-top: 1px solid #f0f0f5; margin-top: 16px; padding-top: 12px; }
     .action-btn { border: 0; background: transparent; padding: 3px 0; color: #85889b; font-size: 11px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
     .action-btn:hover { color: var(--primary); }
