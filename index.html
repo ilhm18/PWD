@@ -1238,7 +1238,11 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .menu-backdrop { position: fixed; inset: 72px 0 0; z-index: 40; background: #17182c66; }
       .menu-backdrop.show { display: block; }
       .rightbar { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .video-open-link { display: flex; justify-content: center; width: 100%; background: var(--soft); text-align: center; }
+      .post-video { width: calc(100% + 40px); margin-left: -20px; }
+      .video-open-link {
+        display: flex; justify-content: center; width: calc(100% + 40px); margin-left: -20px;
+        background: var(--soft); text-align: center;
+      }
     }
     @media (max-width: 760px) {
       .profile span:last-child { display: none; }
@@ -1249,6 +1253,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .layout { width: min(100% - 26px, 560px); margin: 18px auto 35px; display: block; }
       .rightbar { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
       .sidebar { top: 72px; left: 13px; width: min(280px, calc(100vw - 26px)); max-height: calc(100vh - 84px); }
+      .video-open-link { width: calc(100% + 30px); margin-left: -15px; }
       @supports (height: 100dvh) {
         .sidebar { max-height: calc(100dvh - 84px); }
         .modal { max-height: calc(100dvh - 24px); }
@@ -1260,6 +1265,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .composer-trigger { padding: 11px; font-size: 11px; }
       .primary-btn { padding: 10px 12px; }
       .post { padding: 15px; }
+      .post-video { width: calc(100% + 30px); margin-left: -15px; }
       .post h3 { font-size: 15px; }
       .category-pill { font-size: 9px; padding: 4px 7px; }
       .feed-head { margin-top: 18px; }
