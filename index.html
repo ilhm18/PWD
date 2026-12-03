@@ -3,30 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.ibb.co.com/vx01zfkw/a95ef10e-3893-4f81-904b-fe509b64abdc.png">
   <meta name="description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
   <title>RuangKampus — Forum Diskusi Mahasiswa</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilhm18.github.io/PWD/">
   <meta property="og:title" content="RuangKampus — Forum Diskusi Mahasiswa">
   <meta property="og:description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
-  <meta property="og:image" content="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png">
-  <meta property="og:image:secure_url" content="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png">
+  <meta property="og:image" content="https://i.ibb.co.com/vx01zfkw/a95ef10e-3893-4f81-904b-fe509b64abdc.png">
+  <meta property="og:image:secure_url" content="https://i.ibb.co.com/vx01zfkw/a95ef10e-3893-4f81-904b-fe509b64abdc.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="640">
-  <meta property="og:image:height" content="480">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="768">
   <meta property="og:image:alt" content="Logo RuangKampus">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RuangKampus — Forum Diskusi Mahasiswa">
   <meta name="twitter:description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
-  <meta name="twitter:image" content="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png">
+  <meta name="twitter:image" content="https://i.ibb.co.com/vx01zfkw/a95ef10e-3893-4f81-904b-fe509b64abdc.png">
 </head>
-<body>
+<body class="identity-open">
   <header class="topbar">
     <div class="topbar-inner">
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebarMenu">
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
-      <a class="brand" href="#" aria-label="RuangKampus beranda"><img class="brand-mark" src="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png%22%20alt=%22ec37093c-be18-491f-89df-568842b2b4b0-no-bg" alt="">RuangKampus</a>
+      <a class="brand" href="#" aria-label="RuangKampus beranda"><img class="brand-mark" src="https://i.ibb.co.com/vx01zfkw/a95ef10e-3893-4f81-904b-fe509b64abdc.png" alt="">RuangKampus</a>
       <div class="topbar-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
           <span class="theme-icon" aria-hidden="true">
@@ -107,11 +108,7 @@
         </span>
       </button>
       <div class="identity-brand">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 11 16 5l13 6-13 6-13-6Z"></path>
-          <path d="M7 13v7c4.8 3.2 13.2 3.2 18 0v-7M29 11v9"></path>
-          <circle cx="29" cy="22" r="1"></circle>
-        </svg>
+        <img src="https://i.ibb.co.com/vx01zfkw/a95ef10e-3893-4f81-904b-fe509b64abdc.png" alt="">
         <strong>RuangKampus</strong>
       </div>
       <h2 class="identity-title" id="identityTitle">Selamat Datang!</h2>
@@ -767,6 +764,11 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       cancelIdentity.hidden = !isEditing;
     }
 
+    function setIdentityModalOpen(isOpen) {
+      identityModal.classList.toggle("show", isOpen);
+      document.body.classList.toggle("identity-open", isOpen);
+    }
+
     function setMenuOpen(isOpen) {
       const open = isOpen && window.matchMedia("(max-width: 980px)").matches;
       sidebar.classList.toggle("open", open);
@@ -801,19 +803,19 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       currentUser = name;
       updateUserDisplay();
       configureIdentityForm(false);
-      identityModal.classList.remove("show");
+      setIdentityModalOpen(false);
       renderPosts();
     });
 
     cancelIdentity.addEventListener("click", () => {
       configureIdentityForm(false);
-      identityModal.classList.remove("show");
+      setIdentityModalOpen(false);
     });
 
     identityModal.addEventListener("click", event => {
       if (event.target === identityModal && currentUser) {
         configureIdentityForm(false);
-        identityModal.classList.remove("show");
+        setIdentityModalOpen(false);
       }
     });
 
@@ -914,7 +916,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     document.getElementById("profileButton").addEventListener("click", () => {
       userNameInput.value = currentUser;
       configureIdentityForm(Boolean(currentUser));
-      identityModal.classList.add("show");
+      setIdentityModalOpen(true);
       userNameInput.focus();
     });
     userNameInput.focus();
@@ -1095,7 +1097,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     }
     .identity-theme-toggle { position: absolute; top: 14px; right: 14px; }
     .identity-brand { display: grid; justify-items: center; gap: 8px; margin-bottom: 12px; font-size: 15px; }
-    .identity-brand svg { width: 32px; height: 32px; color: #171717; }
+    .identity-brand img { width: 40px; height: 30px; object-fit: contain; }
     .identity-title { margin: 0 0 8px; font-size: 20px; }
     .identity-description { margin: 0 0 12px; color: #252525; font-size: 15px; }
     .identity-label { margin: 0 0 4px; color: #252525; font-size: 14px; text-align: left; }
@@ -1118,7 +1120,8 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .secondary-btn { border: 1px solid var(--line); color: #73768a; background: white; border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 700; }
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #252640; color: white; border-radius: 10px; padding: 10px 15px; font-size: 12px; z-index: 70; transition: .25s; box-shadow: var(--shadow); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    body.menu-open { overflow: hidden; }
+    body.menu-open,
+    body.identity-open { overflow: hidden; }
     :root[data-theme="dark"] .topbar { background: rgba(30, 31, 47, .94); }
     :root[data-theme="dark"] .avatar { color: #d3d4ff; background: #393a5b; }
     :root[data-theme="dark"] .side-title,
@@ -1148,7 +1151,6 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     :root[data-theme="dark"] .topic { border-color: var(--line); }
     :root[data-theme="dark"] .identity-backdrop { background: var(--bg); }
     :root[data-theme="dark"] .identity-form { border-color: var(--line); }
-    :root[data-theme="dark"] .identity-brand svg { color: var(--ink); }
     :root[data-theme="dark"] .identity-description,
     :root[data-theme="dark"] .identity-label,
     :root[data-theme="dark"] .field-label { color: var(--muted); }
