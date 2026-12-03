@@ -19,10 +19,6 @@ Website ini dibuat menggunakan:
 
 ## 📌 Bagaimana Website Ini Bekerja?
 
-Mungkin ada yang bertanya, apakah postingan yang dibuat di RuangKampus bisa dilihat oleh semua orang?
-
-Jawabannya, **belum bisa.**
-
 Saat ini, RuangKampus masih menggunakan sistem penyimpanan lokal (*Local Storage*), bukan database seperti MySQL, Firebase, atau Supabase.
 
 Jadi, meskipun websitenya sudah bisa diakses melalui internet, data yang dibuat di dalamnya tetap tersimpan di perangkat masing-masing pengguna.
