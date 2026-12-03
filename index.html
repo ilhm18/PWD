@@ -12,12 +12,18 @@
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebarMenu">
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
-      <a class="brand" href="#" aria-label="RuangKampus beranda"><img class="brand-mark" src="https://i.ibb.co.com/7x3mv4Gm/ec37093c-be18-491f-89df-568842b2b4b0.webp" alt="">RuangKampus</a>
+      <a class="brand" href="#" aria-label="RuangKampus beranda"><img class="brand-mark" src="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png%22%20alt=%22ec37093c-be18-491f-89df-568842b2b4b0-no-bg" alt="">RuangKampus</a>
       <nav class="nav" aria-label="Navigasi utama">
         <a class="active" href="#beranda">Beranda</a>
         <a href="#diskusi">Diskusi</a>
         <a href="#topik">Topik</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.807.397Z"></path></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2m4.93-17.07-1.42 1.42M6.49 17.51l-1.42 1.42M22 12h-2M4 12H2m17.07 7.07-1.42-1.42M6.49 6.49 5.07 5.07"></path></svg>
+        </span>
+      </button>
       <button class="profile" type="button" id="profileButton"><span class="avatar">KM</span><span id="profileName">Komunitas Mahasiswa</span></button>
     </div>
   </header>
@@ -40,6 +46,7 @@
         <p>Mulai diskusi dan bagikan pengetahuanmu dengan mahasiswa lain.</p>
         <button type="button" id="sideCreate">Buat Postingan +</button>
       </div>
+      <div class="footer"><a href="https://www.instagram.com/ilhamm.18/" target="_blank" rel="noopener noreferrer">Created by @ilhamm.18</a></div>
     </aside>
 
     <main class="main">
@@ -65,7 +72,6 @@
         </select>
       </div>
       <section id="postList" aria-live="polite"></section>
-      <div class="footer"><a href="https://www.instagram.com/ilhamm.18/" target="_blank" rel="noopener noreferrer">Created by @ilhamm.18</a></div>
     </main>
 
     <aside class="rightbar">
@@ -83,6 +89,12 @@
 
   <div class="modal-backdrop identity-backdrop show" id="identityModal" role="dialog" aria-modal="true" aria-labelledby="identityTitle">
     <form class="modal identity-form" id="identityForm">
+      <button class="theme-toggle identity-theme-toggle" type="button" aria-label="Tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.807.397Z"></path></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2m4.93-17.07-1.42 1.42M6.49 17.51l-1.42 1.42M22 12h-2M4 12H2m17.07 7.07-1.42-1.42M6.49 6.49 5.07 5.07"></path></svg>
+        </span>
+      </button>
       <div class="identity-brand">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 11 16 5l13 6-13 6-13-6Z"></path>
@@ -122,6 +134,20 @@
 
   <script>
     "use strict";
+
+    const THEME_STORAGE_KEY = "ruangKampusTheme_v1";
+    const themeToggles = document.querySelectorAll(".theme-toggle");
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeToggles.forEach(toggle => {
+        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.title = isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap";
+      });
+    }
+
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light");
 
     const STORAGE_KEY = "ruangKampusPosts_v1";
     const INITIAL_TUTORIAL_POST_KEY = "ruangKampusInitialTutorialPost_v1";
@@ -779,6 +805,11 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       }
     });
     document.getElementById("sortSelect").addEventListener("change", renderPosts);
+    themeToggles.forEach(toggle => toggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      applyTheme(nextTheme);
+    }));
     document.getElementById("profileButton").addEventListener("click", () => {
       userNameInput.value = currentUser;
       configureIdentityForm(Boolean(currentUser));
@@ -793,6 +824,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
 
   <style>
     :root {
+      color-scheme: light;
       --primary: #5b5ce2;
       --primary-dark: #4546c8;
       --ink: #202238;
@@ -804,6 +836,18 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       --green: #1b9b75;
       --shadow: 0 12px 35px rgba(31, 35, 74, .07);
       --radius: 18px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #898aff;
+      --primary-dark: #7475f2;
+      --ink: #f0f1f7;
+      --muted: #a7a9bf;
+      --line: #383a50;
+      --surface: #242638;
+      --bg: #171925;
+      --soft: #30324b;
+      --shadow: 0 12px 35px rgba(0, 0, 0, .24);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -841,6 +885,17 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       display: flex; align-items: center; gap: 9px; border: 0; background: transparent; color: var(--ink);
       font-weight: 650; font-size: 13px;
     }
+    .theme-toggle {
+      display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px;
+      border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+      color: var(--ink); font-size: 20px; line-height: 1;
+    }
+    .theme-toggle:hover { background: var(--soft); }
+    .theme-icon { display: block; width: 20px; height: 20px; }
+    .theme-icon svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-icon .sun-icon { display: none; }
+    :root[data-theme="dark"] .theme-icon .moon-icon { display: none; }
+    :root[data-theme="dark"] .theme-icon .sun-icon { display: block; }
     .avatar {
       width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; display: grid; place-items: center;
       color: #514fc0; background: #e9e9ff; font-weight: 800; font-size: 12px;
@@ -940,9 +995,10 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       background: #fff;
     }
     .identity-form {
-      width: min(780px, 100%); margin: 0 auto; padding: 24px;
+      position: relative; width: min(780px, 100%); margin: 0 auto; padding: 24px;
       border: 1px solid #e6e7eb; border-radius: 16px; box-shadow: none; text-align: center;
     }
+    .identity-theme-toggle { position: absolute; top: 14px; right: 14px; }
     .identity-brand { display: grid; justify-items: center; gap: 8px; margin-bottom: 12px; font-size: 15px; }
     .identity-brand svg { width: 32px; height: 32px; color: #171717; }
     .identity-title { margin: 0 0 8px; font-size: 20px; }
@@ -968,6 +1024,50 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #252640; color: white; border-radius: 10px; padding: 10px 15px; font-size: 12px; z-index: 70; transition: .25s; box-shadow: var(--shadow); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     body.menu-open { overflow: hidden; }
+    :root[data-theme="dark"] .topbar { background: rgba(30, 31, 47, .94); }
+    :root[data-theme="dark"] .avatar { color: #d3d4ff; background: #393a5b; }
+    :root[data-theme="dark"] .side-title,
+    :root[data-theme="dark"] .side-count,
+    :root[data-theme="dark"] .post-user span,
+    :root[data-theme="dark"] .topic span,
+    :root[data-theme="dark"] .member small,
+    :root[data-theme="dark"] .footer { color: #afb1c7; }
+    :root[data-theme="dark"] .side-link,
+    :root[data-theme="dark"] .action-btn,
+    :root[data-theme="dark"] .topic button { color: #c5c7d8; }
+    :root[data-theme="dark"] .mini-card { background: linear-gradient(145deg, #30314c, #292a40); }
+    :root[data-theme="dark"] .composer-trigger { background: #1d1f30; color: #b6b8ca; }
+    :root[data-theme="dark"] .sort-select,
+    :root[data-theme="dark"] .comment-form input,
+    :root[data-theme="dark"] .comment-body,
+    :root[data-theme="dark"] .close-btn,
+    :root[data-theme="dark"] .field,
+    :root[data-theme="dark"] .identity-input,
+    :root[data-theme="dark"] .secondary-btn,
+    :root[data-theme="dark"] .modal { background: var(--surface); color: var(--ink); }
+    :root[data-theme="dark"] .post-text,
+    :root[data-theme="dark"] .comment-body p { color: #c1c3d2; }
+    :root[data-theme="dark"] .category-pill { background: #38395c; color: #d0d1ff; }
+    :root[data-theme="dark"] .post-actions,
+    :root[data-theme="dark"] .comments,
+    :root[data-theme="dark"] .topic { border-color: var(--line); }
+    :root[data-theme="dark"] .identity-backdrop { background: var(--bg); }
+    :root[data-theme="dark"] .identity-form { border-color: var(--line); }
+    :root[data-theme="dark"] .identity-brand svg { color: var(--ink); }
+    :root[data-theme="dark"] .identity-description,
+    :root[data-theme="dark"] .identity-label,
+    :root[data-theme="dark"] .field-label { color: var(--muted); }
+    :root[data-theme="dark"] .member-list {
+      scrollbar-color: #5b5e7a #292b3d;
+      scrollbar-width: thin;
+    }
+    :root[data-theme="dark"] .member-list::-webkit-scrollbar { width: 8px; }
+    :root[data-theme="dark"] .member-list::-webkit-scrollbar-track { background: #292b3d; border-radius: 8px; }
+    :root[data-theme="dark"] .member-list::-webkit-scrollbar-thumb {
+      background: #5b5e7a; border: 2px solid #292b3d; border-radius: 8px;
+    }
+    :root[data-theme="dark"] .member-list::-webkit-scrollbar-thumb:hover { background: #747796; }
+    :root[data-theme="dark"] .member-list::-webkit-scrollbar-button { display: none; }
     @media (max-width: 980px) {
       .topbar-inner { gap: 14px; }
       .menu-toggle { display: flex; }
