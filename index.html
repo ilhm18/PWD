@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
+  <title>RuangKampus — Forum Diskusi Mahasiswa</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebarMenu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <a class="brand" href="#" aria-label="RuangKampus beranda"><img class="brand-mark" src="https://i.ibb.co.com/7x3mv4Gm/ec37093c-be18-491f-89df-568842b2b4b0.webp" alt="">RuangKampus</a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a class="active" href="#beranda">Beranda</a>
+        <a href="#diskusi">Diskusi</a>
+        <a href="#topik">Topik</a>
+      </nav>
+      <button class="profile" type="button" id="profileButton"><span class="avatar">KM</span><span id="profileName">Komunitas Mahasiswa</span></button>
+    </div>
+  </header>
+
+  <div class="layout" id="beranda">
+    <aside class="sidebar panel" id="sidebarMenu" aria-label="Menu kategori">
+      <div class="side-title">MENU UTAMA</div>
+      <button class="side-link selected" data-category="Semua"><span class="side-icon">⌂</span> Semua Diskusi <span class="side-count" id="allCount">0</span></button>
+      <button class="side-link" data-category="Akademik"><span class="side-icon">▤</span> Akademik</button>
+      <button class="side-link" data-category="Teknologi"><span class="side-icon">⌘</span> Teknologi</button>
+      <button class="side-link" data-category="Organisasi"><span class="side-icon">♧</span> Organisasi</button>
+      <button class="side-link" data-category="Karier"><span class="side-icon">▣</span> Karier</button>
+      <button class="side-link" data-category="Tutorial"><span class="side-icon">▶</span> Tutorial</button>
+      <button class="side-link" data-category="Umum"><span class="side-icon">✳</span> Umum</button>
+      <div class="side-divider"></div>
+      <div class="side-title">KOMUNITAS</div>
+      <button class="side-link" data-category="Pengumuman"><span class="side-icon">⚑</span> Pengumuman</button>
+      <div class="mini-card">
+        <strong>Punya ide menarik?</strong>
+        <p>Mulai diskusi dan bagikan pengetahuanmu dengan mahasiswa lain.</p>
+        <button type="button" id="sideCreate">Buat Postingan +</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="welcome panel">
+        <small>RUANG BERTUKAR PIKIRAN</small>
+        <h1 id="welcomeTitle">Halo, Mahasiswa! 👋</h1>
+        <p>Tempat berbagi ide, bertanya, dan menemukan teman diskusi. Suaramu berarti di sini.</p>
+      </section>
+
+      <section class="composer panel" aria-label="Buat diskusi">
+        <div class="composer-top">
+          <span class="avatar" id="composerAvatar">KM</span>
+          <button class="composer-trigger" id="openComposer" type="button">Apa yang ingin kamu diskusikan hari ini?</button>
+          <button class="primary-btn" id="createButton" type="button">＋ Buat</button>
+        </div>
+      </section>
+
+      <div class="feed-head" id="diskusi">
+        <h2 id="feedTitle">Diskusi Terbaru</h2>
+        <select class="sort-select" id="sortSelect" aria-label="Urutkan diskusi">
+          <option value="newest">Terbaru</option>
+          <option value="popular">Terpopuler</option>
+        </select>
+      </div>
+      <section id="postList" aria-live="polite"></section>
+      <div class="footer"><a href="https://www.instagram.com/ilhamm.18/" target="_blank" rel="noopener noreferrer">Created by @ilhamm.18</a></div>
+    </main>
+
+    <aside class="rightbar">
+      <section class="right-card panel" id="topik">
+        <h3>🔥 Topik Populer</h3>
+        <div id="popularTopics"></div>
+      </section>
+      <section class="right-card panel">
+        <h3>🟢 Anggota Komunitas</h3>
+        <div class="member-list" id="communityMembers" aria-label="Daftar anggota komunitas"></div>
+      </section>
+    </aside>
+  </div>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+
+  <div class="modal-backdrop identity-backdrop show" id="identityModal" role="dialog" aria-modal="true" aria-labelledby="identityTitle">
+    <form class="modal identity-form" id="identityForm">
+      <div class="identity-brand">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11 16 5l13 6-13 6-13-6Z"></path>
+          <path d="M7 13v7c4.8 3.2 13.2 3.2 18 0v-7M29 11v9"></path>
+          <circle cx="29" cy="22" r="1"></circle>
+        </svg>
+        <strong>RuangKampus</strong>
+      </div>
+      <h2 class="identity-title" id="identityTitle">Selamat Datang!</h2>
+      <p class="identity-description" id="identityDescription">Silakan masukkan nama kamu untuk bergabung dalam forum diskusi.</p>
+      <label class="field-label identity-label" for="userName">Nama lengkap</label>
+      <input class="field identity-input" id="userName" type="text" maxlength="50" placeholder="Masukkan nama kamu..." autocomplete="name" required>
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" id="cancelIdentity" hidden>Batal</button>
+        <button class="primary-btn identity-submit" id="identitySubmit" type="submit">Masuk ke Forum</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="postForm">
+      <div class="modal-head"><h2 id="modalTitle">Buat Postingan Baru</h2><button class="close-btn" type="button" id="closeModal" aria-label="Tutup">×</button></div>
+      <label class="field-label" for="postTitle">Judul diskusi</label>
+      <input class="field" id="postTitle" maxlength="100" placeholder="Contoh: Tips mengatur waktu kuliah dan organisasi" required>
+      <label class="field-label" for="postCategory">Kategori</label>
+      <select class="field" id="postCategory" required>
+        <option value="Akademik">Akademik</option><option value="Teknologi">Teknologi</option>
+        <option value="Organisasi">Organisasi</option><option value="Karier">Karier</option>
+        <option value="Tutorial">Tutorial</option><option value="Umum">Umum</option><option value="Pengumuman">Pengumuman</option>
+      </select>
+      <label class="field-label" for="postContent">Isi postingan</label>
+      <textarea class="field" id="postContent" maxlength="1200" placeholder="Ceritakan ide atau pertanyaanmu..." required></textarea>
+      <div class="modal-actions"><button class="secondary-btn" type="button" id="cancelModal">Batal</button><button class="primary-btn" type="submit">Publikasikan</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "ruangKampusPosts_v1";
+    const INITIAL_TUTORIAL_POST_KEY = "ruangKampusInitialTutorialPost_v1";
+    const INITIAL_TUTORIAL_PIN_REVISION_KEY = "ruangKampusTutorialPinRevision_v1";
+    const INITIAL_DISCUSSION_POSTS_KEY = "ruangKampusInitialDiscussionPosts_v1";
+    const POST_PRESENTATION_REVISION_KEY = "ruangKampusPostPresentationRevision_v4";
+    const POST_ENGAGEMENT_REVISION_KEY = "ruangKampusPostEngagementRevision_v2";
+    const LEGACY_DEMO_POST_IDS = new Set([1, 2, 3]);
+    const avatarImages = {
+      lupi: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCLxXqfm3yQ28jfuMh2VsAn0/CsL7Vcf895f++zVvXI7eHVJorfdhWO4sc5bvWfQSa2kw3N4tw5nlxHGcfOeWxxVJpLsWyT+dLtZiv3zwRXT+HIRFpSNjmQljSQacm29s5V/dO/mRn0yP8AEVNy+XQxLBbi+tJ0SeXzofnUbzyDVA3NyCQZ5QR1+c1uaNaS2GuvC4O1ozhuxGRVfxHY+VerLEvyzdh60XE1oZ0N3KJVMsszxg/MqyEEj611lkVuYo3spGMROMEnKn0NcUDXQeHRdWc0dyi+baTfLJsOSvuR7VSZFrmXq9tNbXr+eAGkZnAzk4z3qPT4ftF7HF/ez/Kr2qR3Op6vMYoyVX5QzfKMD3NJoMEsetosiMrR53A9uDSZUdTprUG2sIVI4RBk56VPFKkq7kIIqn9pup3Y2kERhU48yViN574A7e9WbVdsIzEImPLKDnn61BoJLLGJ0QYMx6eqj1olto5jGZMsY23DPrVCTzI9XcR4VpF4YjIHHXH4VKlrsdXjvblpd2CWOVb2K4wBQNo5G+i8i+ni7I5A+lbHh1762uNgtZXgkIJyNu0+uTUl9psM2pTCRm8ycjYR0X1J9ew/OtvT7VrSFYjO8wXoXxwPQVaMmrMp3ygrKzsFQkjJ7+wqpp8wivE84/OP3av/AHkPTn64/OmahO1xeybjgKSqr6CqsvmGFkRmweQAeCazcrs2jCyOnMsaP5fAYDOOnFSAMTjKD8c/yrC02/jCiO8hCSJwJQvB9620uGaPdHIJB2wAaaaJaYotwH3/AMeMZCHpTWZhOEGcDlsrj6UizzOTvDxoO5wP5Vn3uoII3jtiCejOOg+nvQ2gSbK0twBqJnJDYJCqp5A9T7+1Xo5zIFdJCyE4z3B9DWIi57YHpViC6NvJgDKN98ev/wBelGdmVKndEN0P9Jl2nnef501TsXLHH17U28dYr+cEMwDkAjtz+tQyByA7DKH7pHT/APXScSlJEzOrMCpzQpKHKMyn1U4qxoVoXkkuZBlRlVB5+tacmnW7nIRk/wB00rAnfcxnlkkGHkdx6MxNBPkMySfK2c49K24LKGBtyoSw6FucVka7CyXyTDO2RcH6iiwXtsMYnb8tMVcHLHAqO3WV32x9OrE9FHc0krgynyySgPykjqPpRYOZH//Z",
+      tiInformatika: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWmZ6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDuKKKxPEV3fQ3On29hOkL3UjIWZAw6ZoA26KwfsXiT/oL23/gOKikh1+KRI31m1DP90fZ/8+ooBK50dFYP2LxJ/wBBe2/8BxWDqWseILDVjYfbYJHCBt3kgDn8KAO8orI8O6q2oWxiuSv2yEDzAvAYHow/z1rXoAKwvEH/ACGtD/6+G/8AQa3awvEH/Ia0P/r4b/0GgDdrNuY5JpyzISqnG0jqp4P9D/8AqrSrgPEdreWOp2aRavelb2VgRvYbPmA459/0pNXKjLl1O6tQ6w7ZCWKkgMepGeM1xPiFUPiq6ZjtcQptY9sj8vSur0GLyNOEZuZrkq7fvJvvHn6muP8AErFfGUvOFMK5/Knawm7sveDv+Q9e+0Cfzrsq4/wgMa9ef9e6/wA67CgQVheIP+Q1of8A18N/6DW7WF4g/wCQ1of/AF8N/wCg0AbtcxrVjJq97p04uLeH7NMcrI2C/wAy9PXpXT1wevhv7X0TcpB+1N1H+2tPoB2OljFqf99v51xPiX/kcpfTyVBz9K7+JVVSFXaMniuF8RNIPFdyFB2eShYr14HFD1YFrwb/AMh69+Yt+4Xr9a7KuO8HgLr96AuP3CZ9+a7GkAVk+ItPuLuGG4sn23lm/mxA9H9QfrWtRQBgp4gu9i79B1EPj5tqAjPtXN3emm6uTPLaa+W3FlyqnZk5454r0KigDmNL1K406zFuNK1i4wSd8qgsc/jWT4g+3X90Lqy0e9imZdshkjyDjoRjvyRXe0UAcf4Ktb+LUrqW9tJLcNEqruQgHmuwoooA/9k=",
+      unindra: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDk727uRezgXEwAkb+M+tRx3F5I4SOadmY4ADkk0l2pfUJ1UZJlbH5102jW+h2cAN3ewvcOPmDxvhT6Dj9aYC6V4av7jDX+oS2qn+DcSx/oK6ODw1p8aDdLdyn1edv6Vmu2lts+yatHbkHnEr4I+hqYTXGVGn3rz+r7lZF/ErzQr9BPTcvS+GdPkyFku4z6rO3H51hap4R1GJS+n6hLOB/yzdyrfgc4P6V0C6tJAgFzb5PTzEcbD9c9KemsAozFIhtcKcTKeDjn3603dbgmnseXzy31vK0U0txHIpwVZiCKZ9suv+fmb/vs13fidLPUoitxbtDcjPkzhlO4A98HpXn7oUYqe1K3VDLkq4vbh+/mtj86sQXs8N0Jw3mSesg3d/eo7kYupv8Aro386jBKkMp+YHIroUfdsSdTZ3N7qXn3F2+23BCiEKAzN6ZxxnNaq26RRDeodhjCjhV+g9KxfCs6zPNDJ94Mso56npmuhklEcUmAJD12FsZxjiotaOm5k9Z2exXjhjO7aPKYHhl6N9R0rG1HTreILeeUirE+JYwOnPOPY+nvW9b30d7btOEESy8jJ5IHf271leKpBDYYU4edx+QqYJuFpasb0n7pi6lf2c0CR2luu7bhpmXBx2AHasedcpnuKkoYZUj2rXkSjY0Jbo5upv8Afb+dRU6Zs3lwvpK386uaXZJe/bA7ODBbPMu3uVxgH2pxfu3Aj027NlfRzjOBww9QetdYdbs2C+Rcw9DkOcduP1qiugWCMgma6O+SGMBWAwXXPOR2NI+iWiWYNw8pWCKeQmMKGbZIF9PSok0xONy7b6tQ==",
+      unitasSisfor: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDuKgkmOcJ09aLh+dg/GqtxPFbRGSeRY0Hc96pIlsm3t6/pRvb1/SsRdSu9QnCafEUgVhvlfuP6fzrZPWqcWtyYyUthGuVSVY2cB2GQKfvb1/Ssy+a2F8kTyMs8oAUKue5wf51ogYAHpULmvqjR8tlyvXqSpMwPzcirAIYZHSqVSQvtbHY02iUzL13U3sNixxh5ZfuljwOn+NVbfR5LiQXGqTGZzyIwflH+fatTULOC9XZOm7HRhwV+hrHMWo6P80B+1Wg6oeqj+n4VrF6WW5jJa3lqjdRVRAiKFUdABgClqlp+p21+MRNtk7xt1/D1ov8AUorSJyp3yKDwOgPvUcrvY05la5nWzC68Sz3DEeXbggE9Bjgf1rSi1O0luWgEuHHTdwG+lY+g6a08bXMzkRucADq2OprWu9Js7mLaYwjDo6df/r1pPlvZmUOa10XqVfvD61gebqOj8TA3doOjjqo/p+Na9hfW96oeCQNjqp4YfUVDi1r0NIzT06ll/vmm06T75ptQWZuoaNb3beYn7ibOd6Dr9RVLXo4rPTVijGZJnALHqQOf8K36pX2mx3t1BNJI4EPRABg85rSM9VcynC6dlqT2UH2ayhh/uIAfr3qaisrUpdRlu/slimxdoLzHtntn/JqUuZlt8qLOoanbWKkStukI4jXkn6+lZuj2k0urLqBtktoucIOM5HYVc0/Rre0PmSfv5+pd+gPsK01+8PrVcyirRI5XJ3kTTp/GPxqCrtQSQ90/KskzZoyvMvfOugVbYiOYz5Y5PGzHr3pLaW/aGIzxlZDcBXATjZt5PsM1PLpsMszSushZuSM8dPSmf2Tb4YbZcMMH5j65/pTEND3qR3jHMrI22BfLAzwMH3GT+lIZr0pZHymUscTrs6cgE+w6n/OC46RbFQNkuB/tmnxaZDE6OvnEocjLk80AWqkhTc2ewpY4S3LcCrAAAwOBSbBI/9k="
+    };
+    avatarImages.lupi = "https://i.pinimg.com/736x/7a/d7/34/7ad7346b15fc206d2e6bcfe3d4c41759.jpg";
+    avatarImages.tiInformatika = "https://instagram.fcgk29-1.fna.fbcdn.net/v/t51.2885-19/485036168_1369806947483192_600467234059905422_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIgQ6Rw4-oMI1d0EAI7pZpnESVUIbkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MDAuQzMifQ%3D%3D&_nc_ohc=0sB6k8wt1skQ7kNvwH0IT0e&_nc_oc=AdrSRCV0y4YPi-Wno7DTh5Vtrho1dJUnaMNxq1HDQjlXka_BvCTIaxmKEwE0b5MoBWM&_nc_zt=24&_nc_ht=instagram.fcgk29-1.fna&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVl-iCM1fiRwUOT8JhXID0Xoh_sty9OSLO8F0m4G8zlTg&oe=6B172D04";
+    avatarImages.unindra = "https://instagram.fcgk29-1.fna.fbcdn.net/v/t51.2885-19/474749463_3866240207023957_2619650026444278135_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GBcaTBxV7ycyU7wNAHfJDc7R3VokbkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=01swkwmqohAQ7kNvwEWWEXd&_nc_oc=Adp-R0xb9HA-oatPbf3T0ObYDLo3iDRRnce7oEv-om8B7JXfNJ8YP9bY_ZhU-eHWjOY&_nc_zt=24&_nc_ht=instagram.fcgk29-1.fna&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVF67Saj2yWv0-jeNsL-LbUBnqddU7BSlXuSZsLpGvY3w&oe=6B1750C2";
+    avatarImages.unitasSisfor = "https://instagram.fcgk30-1.fna.fbcdn.net/v/t51.82787-19/544135741_17866728033448477_1101045485227181889_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=GD3abiAdcrvJsXk-AEGHgwQJs0cPbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Rm1Iny3FU9UQ7kNvwHzks_u&_nc_oc=AdqSJWtMbS3Dh2K_oxvVxg4SVO76dRIpEGi0ImEsqjZqG1k7einAieriyRnX1kdpWgI&_nc_zt=24&_nc_ht=instagram.fcgk30-1.fna&_nc_gid=G-W51lsb-F-Pl_BPnvOI7g&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQWBUmXnVVlIdQ6rphVzt2IDUMqkxMnUf5tj6a8sr00gCQ&oe=6B1753E5";
+
+    const initialTutorialPost = {
+      id: Date.now(), name: "ilham", initials: "I", time: "04 Desember 2026",
+      avatar: avatarImages.lupi,
+      category: "Tutorial", title: "Cara Deploy menggunakan Github",
+      content: `1.Buat akun github : https://github.com/login
+2. Pastikan File sudah siap di upload
+3. Buat Repository baru
+-New Repository
+-Isi Repository
+-Klik Tombol Create Repository
+-Upload File, cth: index.html
+4. Buka Settings
+-Cari menu pages
+-Masuk ke bagian Build and deployment
+-Pada bagian Source, pilih Deploy from a branch
+-Pada bagian Branch, pilih main
+-Pada bagian folder, pilih /(root)
+-Klik Save.
+5. Tunggu sampai beberapa menit (cek berkala, refresh, sampe muncul link)
+6. Done`,
+      likes: 1928, liked: false, pinned: true,
+      comments: [
+        { name: "Aditya", initials: "A", text: "Tengs" },
+        { name: "Dika", initials: "D", text: "Tengskuyy" },
+        { name: "apis", initials: "A", text: "makasi ham" }
+      ]
+    };
+    const initialDiscussionPosts = [
+      {
+        name: "Unitas Teknik Informatika", initials: "UT", category: "Akademik",
+        time: "04 November 2026", likes: 82,
+        avatar: avatarImages.tiInformatika,
+        title: "OUTING EVENT MALAM KEAKRABAN",
+        content: `Haloo Sobat MinTii ! 👋 🫶 💻
+
+Jujur, masa-masa maba itu paling seru, tapi kadang juga bikin deg-degan. Masih adaptasi sama jadwal kuliah, kaget sama tugas, atau mungkin masih canggung sama teman seangkatan?
+Daripada cuma mandangin laptop atau gabut sendiri di kosan, yuk ikutan ajang healing resmi pertama kalian & acara perdana kita :
+🚀 MAKRAB TI 2026: JEJAK (Jalin Erat Jadikan Kenangan) 🚀
+
+Acara ini sengaja dibikin khusus buat kalian supaya bisa refreshing, lepas dari beban tugas, dan yang paling penting: biar satu angkatan makin kompak 🤝
+
+🎁 Apa Aja yang Bakal Kalian Dapat?
+* Fun Games & Aktivitas Seru bersama keluarga TI
+* Ilmu yang bermanfaat seputar IT & Pengenalan Organisasi
+* Doorprize & Merchandise 🎁
+* Sharing Session 🗣️
+* Konsumsi & Transportasi dijamin aman !! 👔 🚐
+
+📌 Simpan Jadwalnya, Jangan Sampai Lupa!
+🗓️ Hari/Tanggal: Sabtu – Minggu, 28 - 29 November 2026
+📍 Lokasi: Villa Putih Sangrila
+💰 HTM: 170K
+💥 DISC: 150K (S&K Berlaku)
+
+📲 Mau tanya-tanya dulu soal acara atau cicilan bayar? Santai, langsung kontak kita aja:
++62 896-2549-7665 (Zila)`,
+        comments: []
+      },
+      {
+        name: "Mimin Unindra", initials: "MU", category: "Pengumuman", time: "04 November 2026",
+        avatar: avatarImages.unindra,
+        title: "INFORMASI UAS & UPM MAHASISWA REGULER/KARYAWAN A/ KARYAWAN B SEMESTER GASAL 2026/2027",
+        likes: 81,
+        content: `Halo Teman-teman Mahasiswa/i S1 REGULER/KARYAWAN A/ KARYAWAN B Unindra. Berikut rangkapan jadwal dan persyaratan Ujian Akhir Semester (UAS) & Ujian Pengendalian Mutu (UPM) secara Luring:
+
+📌 Jadwal Ujian:
+
+UAS: 4–8 Januari 2027
+UPM: 11–12 Januari 2027
+
+📅 Batas Akhir Pembayaran:
+
+- UAS: Selambat-lambatnya 30 Desember 2026
+- UPM: Selambat-lambatnya 5 Januari 2027
+
+(Catatan: UPM tidak ada ujian susulan)
+
+Yuk, segera selesaikan administrasi persyaratannya lebih awal agar ujian lancar! ✨
+
+----------------------------------------
+⏰ 08.00 am - 19.00 WIB (Senin-Jumat)
+⏰ 08.00 am - 15.00 WIB (Sabtu)
+📞 Kampus A : 021 78835283, 021 7818718
+📞 Kampus B : 021 8781300, 021 8779409
+📍 Kampus A : Jl. Nangka Raya No.58 C, RT.5/RW.5, Tj. Bar. Kec. Jagakarsa, Kota Jakarta Selatan.
+📍 Kampus B : Jl. Raya Tengah No.80, RT.6/RW.1, Gedong, Kec. Ps. Rebo, Kota Jakarta Timur.`,
+        comments: [{ name: "Budi", initials: "B", text: "perasaan baru kemaren UTS, udh UAS AJA" }]
+      },
+      {
+        name: "Mimin Unindra", initials: "MU", category: "Karier", time: "16 November 2026",
+        avatar: avatarImages.unindra,
+        title: "🚨 LOWONGAN KERJA: Banking Services Associate Program (BSAP) 🚨",
+        likes: 73,
+        content: `Halo teman-teman #Unindra. Mau bangun pondasi karir yang cemerlang di dunia perbankan? Permata Bank saat ini sedang membuka kesempatan melalui program Banking Services Associate Program (BSAP)! 💼🚀
+
+Program akselerasi pengembangan selama 12 bulan ini dirancang khusus bagi fresh graduates atau talenta muda untuk mendalami dunia perbankan melalui pelatihan kelas, on-the-job learning, dan mentoring langsung dari para ahli.
+
+📋 Kualifikasi Utama:
+- Fresh graduates atau memiliki pengalaman maksimal 2 tahun.
+- Pendidikan minimal S1 dengan IPK minimal 2.75.
+- Memiliki kemampuan komunikasi dan interpersonal yang kuat.
+- Berpenampilan profesional dan memiliki sikap positif.
+- Tertarik berkarir di bidang Banking Services and Sales.
+- Bersedia ditempatkan di seluruh wilayah Indonesia.
+
+📩 Cara Melamar: Kirimkan CV kamu ke email:
+
+👉 recruitment@permatabank.co.id
+
+Dengan subjek email:
+
+BSAP_Nama_Universitas
+
+Atau kunjungi laman karier resmi di:
+
+🌐 www.permatabank.com/karir
+
+Yuk, persiapkan dirimu dan raih kesempatan emas ini! Jangan lupa tag teman atau sesama alumni yang mungkin tertarik ya. ✨
+
+----------------------------------------
+⏰ 08.00 am - 19.00 WIB (Senin-Jumat)`,
+        comments: []
+      },
+      {
+        name: "Unitas Sistem Informasi", initials: "US", category: "Organisasi", time: "11 November 2026",
+        avatar: avatarImages.unitasSisfor,
+        title: "📢 OPEN RECRUITMENT UNITAS SISFOR ANGKATAN 2026",
+        likes: 137,
+        content: `HEYYY, SISFORSSS 26
+
+Unitas Sistem Informasi secara resmi memanggil generasi penerus yang siap bertumbuh, berkolaborasi, dan berkontribusi nyata! Ini adalah kesempatan bagi kamu untuk belajar praktis, melatih ketajaman berpikir, serta menciptakan dampak positif bagi lingkungan jurusan kita.
+
+Timeline (To Be Announced) :
+1. Open Recruitment
+2. Interview
+3. Pra Ldo
+4. Latihan Dasar Organisasi (LDO)
+
+Contact Person :
+0857-7468-2973 (Khevel)
+0895-3921-45889 (Daffa Imam)
+
+Masa depan hebat dimulai dari langkah kecil hari ini. Mari bergabung, berproses bersama, dan ciptakan dampak positif untuk Sistem Informasi! 💡
+-------------------------
+More Info :
+📱 Instagram : @unitasisfor
+📱 Tiktok : @unitassisfor
+-------------------------`,
+        comments: [
+          { name: "Gilang", initials: "G", text: "ya kali ga kuyy" },
+          { name: "Julian", initials: "J", text: "angkatan 25 bisa?" }
+        ]
+      },
+      {
+        name: "M. Irfan Hidayat, M.Kom", initials: "MI", category: "Akademik", time: "27 November 2026",
+        avatar: null, likes: 39,
+        title: "Tugas Akhir Pemrograman Web Dasar Semester 3",
+        content: `Membuat website dengan tema bebas dan semenarik mungkin dalam 1 file (gabungan HTML, CSS, dan JavaScript).
+
+Link Pengumpulan Projek (codingan):
+https://drive.google.com/drive/folders/12eSGjhf8RVQRvx27Se7Wd7xuMoOv7Ycp
+
+Deadline: H-1 sebelum UAS.`,
+        comments: [
+          { name: "Aldhea Salwa Nursafitri", initials: "AS", text: "Baik pak" },
+          { name: "Ilham", initials: "I", text: "Siap pak" }
+        ]
+      },
+      {
+        name: "Mimin Unindra", initials: "MU", category: "Pengumuman", time: "03 Desember 2026",
+        avatar: avatarImages.unindra,
+        title: "Selamat Hari Guru!",
+        likes: 95,
+        content: `Setiap langkah kecil kita hari ini lahir dari bimbingan dan keteladanan para guru. 📚✨
+
+Dari keluarga besar Universitas Indraprasta PGRI, kami mengucapkan Selamat Hari Guru Nasional dan HUT PGRI ke-81 kepada seluruh pendidik hebat di mana pun berada.
+
+Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bangsa.`,
+        comments: []
+      },
+      {
+        name: "Havis", initials: "H", category: "Umum", time: "25 November 2026",
+        title: "INFO DONG",
+        content: "UAS TANGGAL BERAPA YA?",
+        likes: 4,
+        comments: [{ name: "Febri", initials: "F", text: "4-8 Januari Pis" }]
+      }
+    ].map((post, index) => ({
+      ...post, id: Date.now() + 100 - index, time: post.time || "Baru saja",
+      likes: post.likes === undefined ? 0 : post.likes, liked: false
+    }));
+    const communityMembers = [
+      "Andhika Pratama Waradana",
+      "Ilham Ramadani",
+      "Muhammad Naufal Zahri",
+      "Muhamad Havis Novriyana",
+      "Kanaya Nur Syifa",
+      "Maulana Arif Reyhansyah",
+      "Desvita",
+      "Marlon Jona Alfreno Rasumpada",
+      "Muhammad Akmal Firdaus",
+      "Muhammad Fatih Saputra",
+      "Novia Haura Wala",
+      "Aldhea Salwa Nursafitri",
+      "Silvia Julianti",
+      "Tabah Adlan Wibowo",
+      "Muhammad Farrel Raditya",
+      "Muhammad Andika Nasution",
+      "Tasya Rizqi Assyfa",
+      "Rifqoh Zaqiyah Zalfa Siregar",
+      "Muhammad Daffa Athaya",
+      "Regina Melga Suryani Simamora",
+      "Muhammad Hafidh Ramadhan",
+      "Aditya Ardiansyah",
+      "Rafid Alif Surya",
+      "Shabrina Alzhara",
+      "Muhammad Ihsan",
+      "Mutiara Aulia Rahma",
+      "Radinka Destian Andrianto",
+      "Loorhis Tasyah Ching Cha",
+      "Satria Faprina Wicaksono",
+      "Widayu Fitri Salim",
+      "Ardita Puteri Maharani",
+      "Febrian Afriaji",
+      "Hardiyanti Rihadatul Taqiyah",
+      "Raihan Khairul Anam",
+      "Salsabila Herlian Putri",
+      "Muhamad Rayhan Farrel",
+      "Bintang Saviq Irana",
+      "James Williams Amstrong Lede",
+      "Siti Sarah Nurislamiyah"
+    ];
+
+    const postList = document.getElementById("postList");
+    const modal = document.getElementById("postModal");
+    const form = document.getElementById("postForm");
+    const toast = document.getElementById("toast");
+    const identityModal = document.getElementById("identityModal");
+    const identityForm = document.getElementById("identityForm");
+    const identityTitle = document.getElementById("identityTitle");
+    const identityDescription = document.getElementById("identityDescription");
+    const identitySubmit = document.getElementById("identitySubmit");
+    const userNameInput = document.getElementById("userName");
+    const cancelIdentity = document.getElementById("cancelIdentity");
+    const sidebar = document.getElementById("sidebarMenu");
+    const menuToggle = document.getElementById("menuToggle");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+    let toastTimer;
+    let currentUser = "";
+    let activeCategory = "Semua";
+    let posts = loadPosts();
+
+    function loadPosts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const storedPosts = saved ? JSON.parse(saved) : [];
+        const existingPosts = storedPosts.filter(post => !LEGACY_DEMO_POST_IDS.has(post.id));
+        let postsToLoad = existingPosts;
+        if (localStorage.getItem(INITIAL_TUTORIAL_POST_KEY) !== "true") {
+          postsToLoad = existingPosts.some(post => post.id === initialTutorialPost.id)
+            ? existingPosts
+            : [initialTutorialPost, ...existingPosts];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          localStorage.setItem(INITIAL_TUTORIAL_POST_KEY, "true");
+        }
+        if (localStorage.getItem(INITIAL_DISCUSSION_POSTS_KEY) !== "true") {
+          const existingIds = new Set(postsToLoad.map(post => post.id));
+          const newPosts = initialDiscussionPosts.filter(post => !existingIds.has(post.id));
+          postsToLoad = [...newPosts, ...postsToLoad];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          localStorage.setItem(INITIAL_DISCUSSION_POSTS_KEY, "true");
+        }
+        if (localStorage.getItem(INITIAL_TUTORIAL_PIN_REVISION_KEY) !== "true") {
+          const tutorialPost = postsToLoad.find(post =>
+            post.name === initialTutorialPost.name && post.title === initialTutorialPost.title
+          );
+          if (tutorialPost) {
+            tutorialPost.likes = initialTutorialPost.likes;
+            tutorialPost.liked = false;
+            tutorialPost.pinned = true;
+            tutorialPost.comments = initialTutorialPost.comments.map(comment => ({ ...comment }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          }
+          localStorage.setItem(INITIAL_TUTORIAL_PIN_REVISION_KEY, "true");
+        }
+        if (localStorage.getItem(POST_PRESENTATION_REVISION_KEY) !== "true") {
+          const presentationPosts = [initialTutorialPost, ...initialDiscussionPosts];
+          let presentationChanged = false;
+          postsToLoad.forEach(post => {
+            const presentation = presentationPosts.find(seed =>
+              seed.name === post.name && seed.title === post.title
+            );
+            if (!presentation) return;
+            post.time = presentation.time;
+            if (Object.prototype.hasOwnProperty.call(presentation, "avatar")) {
+              post.avatar = presentation.avatar;
+            }
+            presentationChanged = true;
+          });
+          if (presentationChanged) localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          localStorage.setItem(POST_PRESENTATION_REVISION_KEY, "true");
+        }
+        if (localStorage.getItem(POST_ENGAGEMENT_REVISION_KEY) !== "true") {
+          const engagementUpdates = [
+            { name: "M. Irfan Hidayat, M.Kom", title: "Tugas Akhir Pemrograman Web Dasar Semester 3", likes: 39 },
+            { name: "Unitas Teknik Informatika", title: "OUTING EVENT MALAM KEAKRABAN", likes: 82 },
+            { name: "Mimin Unindra", title: "🚨 LOWONGAN KERJA: Banking Services Associate Program (BSAP) 🚨", likes: 73 },
+            { name: "Mimin Unindra", title: "Selamat Hari Guru!", likes: 95 },
+            {
+              name: "Unitas Sistem Informasi", title: "📢 OPEN RECRUITMENT UNITAS SISFOR ANGKATAN 2026", likes: 137,
+              comments: [
+                { name: "Gilang", initials: "G", text: "ya kali ga kuyy" },
+                { name: "Julian", initials: "J", text: "angkatan 25 bisa?" }
+              ]
+            },
+            {
+              name: "Mimin Unindra",
+              title: "INFORMASI UAS & UPM MAHASISWA REGULER/KARYAWAN A/ KARYAWAN B SEMESTER GASAL 2026/2027",
+              likes: 81,
+              comments: [{ name: "Budi", initials: "B", text: "perasaan baru kemaren UTS, udh UAS AJA" }]
+            },
+            {
+              name: "Havis", title: "INFO DONG", likes: 4,
+              comments: [{ name: "Febri", initials: "F", text: "4-8 Januari Pis" }]
+            }
+          ];
+          let engagementChanged = false;
+          engagementUpdates.forEach(update => {
+            const post = postsToLoad.find(item => item.name === update.name && item.title === update.title);
+            if (!post) return;
+            post.likes = update.likes;
+            if (update.comments) post.comments = update.comments.map(comment => ({ ...comment }));
+            engagementChanged = true;
+          });
+          if (engagementChanged) localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          localStorage.setItem(POST_ENGAGEMENT_REVISION_KEY, "true");
+        }
+        return postsToLoad;
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function savePosts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      } catch (error) {
+        showToast("Penyimpanan browser tidak tersedia.");
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    function renderPostContent(content) {
+      return escapeHTML(content).replace(/https?:\/\/[^\s<]+/gi, match => {
+        const punctuationMatch = match.match(/[.,!?;:)]+$/);
+        const punctuation = punctuationMatch ? punctuationMatch[0] : "";
+        const url = punctuation ? match.slice(0, -punctuation.length) : match;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${punctuation}`;
+      });
+    }
+
+    function initials(name) {
+      return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+    }
+
+    function renderCommunityMembers() {
+      document.getElementById("communityMembers").innerHTML = communityMembers.map(name => `
+        <div class="member"><span class="avatar">${escapeHTML(initials(name))}</span><div><strong>${escapeHTML(name)}</strong><small>Sistem Informasi</small></div><i class="online-dot" aria-hidden="true"></i></div>
+      `).join("");
+    }
+
+    function renderPopularTopics() {
+      const topicCounts = new Map();
+      posts.forEach(post => topicCounts.set(post.category, (topicCounts.get(post.category) || 0) + 1));
+      const popularTopics = [...topicCounts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4);
+      document.getElementById("popularTopics").innerHTML = popularTopics.length
+        ? popularTopics.map(([category, count]) => `
+          <div class="topic"><button data-topic="${escapeHTML(category)}"># ${escapeHTML(category)}</button><span>${count} Diskusi</span></div>
+        `).join("")
+        : '<div class="topic"><span>Belum ada diskusi</span></div>';
+    }
+
+    function getPostTimestamp(post) {
+      const dateParts = String(post.time || "").match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      if (!dateParts) return Number(post.id) || 0;
+      const months = {
+        Januari: 0, Februari: 1, Maret: 2, April: 3, Mei: 4, Juni: 5,
+        Juli: 6, Agustus: 7, September: 8, Oktober: 9, November: 10, Desember: 11
+      };
+      const month = months[dateParts[2]];
+      if (month === undefined) return Number(post.id) || 0;
+      return Date.UTC(Number(dateParts[3]), month, Number(dateParts[1]));
+    }
+
+    function updateUserDisplay() {
+      document.getElementById("welcomeTitle").textContent = `Halo, ${currentUser}! 👋`;
+      document.getElementById("profileName").textContent = currentUser;
+      document.querySelector("#profileButton .avatar").textContent = initials(currentUser);
+      document.getElementById("composerAvatar").textContent = initials(currentUser);
+    }
+
+    function renderPosts() {
+      const sort = document.getElementById("sortSelect").value;
+      let visible = posts.filter(post => activeCategory === "Semua" || post.category === activeCategory);
+      visible = [...visible].sort((a, b) => {
+        const pinnedOrder = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+        if (pinnedOrder) return pinnedOrder;
+        if (sort === "popular") return b.likes - a.likes || getPostTimestamp(b) - getPostTimestamp(a);
+        return getPostTimestamp(b) - getPostTimestamp(a) || b.id - a.id;
+      });
+      renderPopularTopics();
+      document.getElementById("feedTitle").textContent = activeCategory === "Semua" ? "Diskusi Terbaru" : "Kategori: " + activeCategory;
+      document.getElementById("allCount").textContent = posts.length;
+
+      if (!visible.length) {
+        postList.innerHTML = '<div class="panel empty"><b>Belum ada diskusi di kategori ini.</b>Jadilah yang pertama memulai percakapan!</div>';
+        return;
+      }
+
+      postList.innerHTML = visible.map(post => `
+        <article class="post panel" data-id="${post.id}">
+          <div class="post-head">
+            ${post.avatar
+              ? `<img class="avatar post-avatar" src="${escapeHTML(post.avatar)}" alt="">`
+              : `<span class="avatar">${escapeHTML(post.name === "Kamu" ? initials(currentUser) : post.initials || initials(post.name))}</span>`}
+            <div class="post-user"><strong>${escapeHTML(post.name === "Kamu" ? currentUser : post.name)}</strong><span>${escapeHTML(post.time || "Baru saja")}</span></div>
+            <span class="category-pill">${escapeHTML(post.category)}</span>
+            ${post.pinned ? '<span class="pinned-pill">📌 Sematan</span>' : ""}
+          </div>
+          <h3>${escapeHTML(post.title)}</h3>
+          <p class="post-text">${renderPostContent(post.content)}</p>
+          <div class="post-actions">
+            <button class="action-btn ${post.liked ? "liked" : ""}" data-action="like" type="button">${post.liked ? "♥" : "♡"} <span>${post.likes}</span> Suka</button>
+            <button class="action-btn" data-action="comments" type="button">▤ <span>${post.comments.length}</span> Komentar</button>
+            <button class="action-btn" data-action="share" type="button">↗ Bagikan</button>
+            <button class="action-btn delete-action" data-action="delete" type="button" aria-label="Hapus postingan">🗑 Hapus</button>
+          </div>
+          <div class="comments" id="comments-${post.id}">
+            <div class="comment-list">
+              ${post.comments.map(comment => `
+                <div class="comment"><span class="avatar">${escapeHTML(comment.name === "Kamu" ? initials(currentUser) : comment.initials || initials(comment.name))}</span>
+                  <div class="comment-body"><strong>${escapeHTML(comment.name === "Kamu" ? currentUser : comment.name)}</strong><p>${escapeHTML(comment.text)}</p></div>
+                </div>`).join("")}
+            </div>
+            <form class="comment-form" data-comment-form="${post.id}">
+              <input type="text" name="comment" maxlength="300" placeholder="Tulis komentar..." aria-label="Tulis komentar" required>
+              <button type="submit">Kirim</button>
+            </form>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal() {
+      modal.classList.add("show");
+      document.getElementById("postTitle").focus();
+    }
+    function closeModal() {
+      modal.classList.remove("show");
+      form.reset();
+    }
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function configureIdentityForm(isEditing) {
+      identityForm.classList.toggle("editing", isEditing);
+      identityTitle.textContent = isEditing ? "Ubah Nama Profil" : "Selamat Datang!";
+      identityDescription.textContent = isEditing
+        ? "Perbarui nama yang ditampilkan di forum."
+        : "Silakan masukkan nama kamu untuk bergabung dalam forum diskusi.";
+      identitySubmit.textContent = isEditing ? "Simpan" : "Masuk ke Forum";
+      cancelIdentity.hidden = !isEditing;
+    }
+
+    function setMenuOpen(isOpen) {
+      const open = isOpen && window.matchMedia("(max-width: 980px)").matches;
+      sidebar.classList.toggle("open", open);
+      menuBackdrop.classList.toggle("show", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      document.body.classList.toggle("menu-open", open);
+    }
+
+    function closeMenu() {
+      const wasOpen = sidebar.classList.contains("open");
+      setMenuOpen(false);
+      if (wasOpen) menuToggle.focus();
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(!sidebar.classList.contains("open"));
+    });
+    menuBackdrop.addEventListener("click", closeMenu);
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) closeMenu();
+    });
+
+    identityForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = userNameInput.value.trim();
+      if (!name) {
+        showToast("Nama tidak boleh kosong.");
+        userNameInput.focus();
+        return;
+      }
+      currentUser = name;
+      updateUserDisplay();
+      configureIdentityForm(false);
+      identityModal.classList.remove("show");
+      renderPosts();
+    });
+
+    cancelIdentity.addEventListener("click", () => {
+      configureIdentityForm(false);
+      identityModal.classList.remove("show");
+    });
+
+    identityModal.addEventListener("click", event => {
+      if (event.target === identityModal && currentUser) {
+        configureIdentityForm(false);
+        identityModal.classList.remove("show");
+      }
+    });
+
+    document.getElementById("openComposer").addEventListener("click", openModal);
+    document.getElementById("createButton").addEventListener("click", openModal);
+    document.getElementById("sideCreate").addEventListener("click", () => {
+      closeMenu();
+      openModal();
+    });
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("cancelModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      closeModal();
+      closeMenu();
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const title = document.getElementById("postTitle").value.trim();
+      const category = document.getElementById("postCategory").value;
+      const content = document.getElementById("postContent").value.trim();
+      if (!title || !content) return;
+      posts.unshift({
+        id: Date.now(), name: currentUser, initials: initials(currentUser), time: "Baru saja",
+        category, title, content, likes: 0, liked: false, comments: []
+      });
+      savePosts();
+      activeCategory = "Semua";
+      updateCategoryButtons();
+      renderPosts();
+      closeModal();
+      showToast("Postingan berhasil diterbitkan!");
+    });
+
+    postList.addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const article = button.closest(".post");
+      const post = posts.find(item => item.id === Number(article.dataset.id));
+      if (!post) return;
+
+      if (button.dataset.action === "like") {
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        savePosts();
+        renderPosts();
+      } else if (button.dataset.action === "comments") {
+        document.getElementById("comments-" + post.id).classList.toggle("open");
+      } else if (button.dataset.action === "delete") {
+        const confirmed = window.confirm("Yakin ingin menghapus postingan ini? Komentar pada postingan juga akan ikut terhapus.");
+        if (!confirmed) return;
+        posts = posts.filter(item => item.id !== post.id);
+        savePosts();
+        renderPosts();
+        showToast("Postingan berhasil dihapus.");
+      } else if (button.dataset.action === "share") {
+        const shareText = post.title + " — Diskusi di RuangKampus";
+        try {
+          if (navigator.share) await navigator.share({ title: "RuangKampus", text: shareText });
+          else if (navigator.clipboard) { await navigator.clipboard.writeText(shareText); showToast("Judul diskusi disalin!"); }
+          else showToast(shareText);
+        } catch (error) { /* Pengguna membatalkan menu bagikan. */ }
+      }
+    });
+
+    postList.addEventListener("submit", event => {
+      const commentForm = event.target.closest("[data-comment-form]");
+      if (!commentForm) return;
+      event.preventDefault();
+      const postId = Number(commentForm.dataset.commentForm);
+      const post = posts.find(item => item.id === postId);
+      const input = commentForm.elements.comment;
+      const text = input.value.trim();
+      if (!post || !text) return;
+      post.comments.push({ name: currentUser, initials: initials(currentUser), text });
+      savePosts();
+      renderPosts();
+      document.getElementById("comments-" + postId).classList.add("open");
+      showToast("Komentar berhasil dikirim!");
+    });
+
+    function updateCategoryButtons() {
+      document.querySelectorAll(".side-link[data-category]").forEach(button => {
+        button.classList.toggle("selected", button.dataset.category === activeCategory);
+      });
+    }
+    document.querySelectorAll(".side-link[data-category]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        updateCategoryButtons();
+        renderPosts();
+        closeMenu();
+      });
+    });
+    document.getElementById("popularTopics").addEventListener("click", event => {
+      const button = event.target.closest("[data-topic]");
+      if (button) {
+        activeCategory = button.dataset.topic;
+        updateCategoryButtons();
+        renderPosts();
+        document.getElementById("diskusi").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.getElementById("sortSelect").addEventListener("change", renderPosts);
+    document.getElementById("profileButton").addEventListener("click", () => {
+      userNameInput.value = currentUser;
+      configureIdentityForm(Boolean(currentUser));
+      identityModal.classList.add("show");
+      userNameInput.focus();
+    });
+    userNameInput.focus();
+    renderCommunityMembers();
+    renderPosts();
+  </script>
+
+
+  <style>
+    :root {
+      --primary: #5b5ce2;
+      --primary-dark: #4546c8;
+      --ink: #202238;
+      --muted: #777b91;
+      --line: #ececf3;
+      --surface: #ffffff;
+      --bg: #f6f7fb;
+      --soft: #f0f0ff;
+      --green: #1b9b75;
+      --shadow: 0 12px 35px rgba(31, 35, 74, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      height: 72px; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      width: min(1180px, calc(100% - 40px)); margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .menu-toggle {
+      display: none; flex: 0 0 38px; width: 38px; height: 38px; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 10px;
+      padding: 8px; background: transparent; color: var(--ink);
+    }
+    .menu-toggle:hover { background: var(--soft); }
+    .menu-toggle span { width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 21px; letter-spacing: -.7px; }
+    .brand-mark {
+      width: 40px; height: 36px; flex: 0 0 40px; object-fit: contain; border-radius: 8px;
+    }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav a.active, .nav a:hover { color: var(--primary); }
+    .profile {
+      display: flex; align-items: center; gap: 9px; border: 0; background: transparent; color: var(--ink);
+      font-weight: 650; font-size: 13px;
+    }
+    .avatar {
+      width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; display: grid; place-items: center;
+      color: #514fc0; background: #e9e9ff; font-weight: 800; font-size: 12px;
+    }
+    .post-avatar { object-fit: cover; }
+    .layout { width: min(1180px, calc(100% - 40px)); margin: 30px auto 60px; display: grid; grid-template-columns: 230px minmax(0, 1fr) 255px; gap: 24px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .sidebar { padding: 20px 16px; position: sticky; top: 96px; }
+    .side-title { color: #a0a2b2; font-size: 10px; letter-spacing: 1.3px; font-weight: 800; padding: 2px 10px 12px; }
+    .side-link {
+      display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent;
+      padding: 11px 12px; border-radius: 11px; color: #65697f; font-weight: 650; font-size: 13px; text-align: left;
+      margin: 2px 0; transition: .2s;
+    }
+    .side-link:hover, .side-link.selected { background: var(--soft); color: var(--primary); }
+    .side-icon { width: 20px; text-align: center; font-size: 16px; }
+    .side-count { margin-left: auto; font-size: 11px; color: #9b9db0; }
+    .side-divider { height: 1px; background: var(--line); margin: 16px 5px; }
+    .mini-card { margin-top: 18px; padding: 16px; border-radius: 14px; background: linear-gradient(145deg, #f0f0ff, #f8f7ff); }
+    .mini-card strong { display: block; font-size: 13px; margin-bottom: 5px; }
+    .mini-card p { color: var(--muted); font-size: 11px; margin: 0 0 12px; }
+    .mini-card button { border: 0; background: var(--primary); color: white; border-radius: 9px; padding: 8px 11px; font-size: 11px; font-weight: 700; }
+    .main { min-width: 0; }
+    .welcome { padding: 25px 27px; margin-bottom: 20px; color: white; border: 0; overflow: hidden; position: relative;
+      background: linear-gradient(115deg, #5b5ce2, #7778ef); }
+    .welcome:after { content: "✦"; position: absolute; right: 35px; top: -32px; font-size: 155px; color: #ffffff18; transform: rotate(15deg); }
+    .welcome small { color: #dedfff; font-size: 12px; font-weight: 650; }
+    .welcome h1 { font-size: clamp(22px, 3vw, 29px); line-height: 1.2; margin: 7px 0; letter-spacing: -.8px; }
+    .welcome p { margin: 0; color: #e5e5ff; font-size: 13px; max-width: 460px; }
+    .composer { padding: 18px; margin-bottom: 18px; }
+    .composer-top { display: flex; align-items: center; gap: 12px; }
+    .composer-trigger {
+      border: 1px solid var(--line); background: #fafaff; color: #9295a8; text-align: left;
+      border-radius: 12px; padding: 12px 15px; flex: 1; font-size: 13px;
+    }
+    .composer-trigger:hover { border-color: #c8c8fa; }
+    .primary-btn {
+      border: 0; border-radius: 11px; background: var(--primary); color: white; padding: 11px 16px;
+      font-weight: 750; font-size: 12px; box-shadow: 0 5px 12px #5b5ce233; transition: .2s;
+    }
+    .primary-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .feed-head { display: flex; align-items: center; justify-content: space-between; margin: 23px 2px 13px; gap: 12px; }
+    .feed-head h2 { font-size: 17px; margin: 0; letter-spacing: -.3px; }
+    .sort-select { border: 1px solid var(--line); background: white; border-radius: 9px; padding: 8px 10px; color: var(--muted); font-size: 11px; outline: none; }
+    .post { padding: 19px 20px; margin-bottom: 14px; }
+    .post-head { display: flex; align-items: center; gap: 10px; }
+    .post-user { min-width: 0; flex: 1; }
+    .post-user strong { display: block; font-size: 12px; }
+    .post-user span { color: #999bad; font-size: 10px; }
+    .category-pill { border-radius: 20px; padding: 5px 9px; background: #f0f0ff; color: #595ad3; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .pinned-pill { border-radius: 20px; padding: 5px 9px; background: #fff4d6; color: #8a6500; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .post h3 { font-size: 16px; line-height: 1.35; margin: 15px 0 7px; letter-spacing: -.25px; }
+    .post-text { font-size: 12px; color: #6f7287; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .post-text a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .post-actions { display: flex; align-items: center; gap: 18px; border-top: 1px solid #f0f0f5; margin-top: 16px; padding-top: 12px; }
+    .action-btn { border: 0; background: transparent; padding: 3px 0; color: #85889b; font-size: 11px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+    .action-btn:hover { color: var(--primary); }
+    .action-btn.liked { color: #e45b83; }
+    .action-btn.delete-action { color: #d45b68; margin-left: auto; }
+    .action-btn.delete-action:hover { color: #b42335; }
+    .comments { border-top: 1px solid #f0f0f5; margin-top: 13px; padding-top: 12px; display: none; }
+    .comments.open { display: block; }
+    .comment { display: flex; gap: 8px; margin: 10px 0; }
+    .comment .avatar { width: 27px; height: 27px; flex-basis: 27px; font-size: 9px; }
+    .comment-body { background: #f7f7fb; border-radius: 0 10px 10px 10px; padding: 8px 10px; min-width: 0; }
+    .comment-body strong { font-size: 10px; display: block; }
+    .comment-body p { font-size: 11px; color: #666a7e; margin: 2px 0 0; overflow-wrap: anywhere; }
+    .comment-form { display: flex; gap: 8px; margin-top: 12px; }
+    .comment-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; outline: none; font-size: 11px; }
+    .comment-form input:focus, .field:focus { border-color: #aaaaf4; box-shadow: 0 0 0 3px #5b5ce214; }
+    .comment-form button { border: 0; background: var(--soft); color: var(--primary); border-radius: 9px; padding: 0 12px; font-size: 11px; font-weight: 750; }
+    .rightbar { display: grid; gap: 16px; }
+    .right-card { padding: 18px; }
+    .right-card h3 { font-size: 13px; margin: 0 0 14px; }
+    .topic { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid #f1f1f5; }
+    .topic:last-child { border-bottom: 0; padding-bottom: 0; }
+    .topic button { border: 0; background: none; padding: 0; color: #55596f; font-size: 11px; font-weight: 650; text-align: left; }
+    .topic button:hover { color: var(--primary); }
+    .topic span { color: #a1a3b2; font-size: 10px; white-space: nowrap; }
+    .member { display: flex; align-items: center; gap: 9px; margin: 12px 0; }
+    .member .avatar { width: 30px; height: 30px; flex-basis: 30px; }
+    .member strong { display: block; font-size: 11px; }
+    .member small { color: #999bad; font-size: 10px; }
+    .member-list { max-height: 420px; overflow-y: auto; padding-right: 4px; }
+    .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #31bd91; margin-left: auto; }
+    .footer { color: #a0a2b1; text-align: center; font-size: 10px; padding: 20px 0 0; }
+    .footer a { color: inherit; text-decoration: none; }
+    .footer a:hover { color: var(--primary); text-decoration: underline; }
+    .empty { text-align: center; padding: 35px 15px; color: var(--muted); font-size: 12px; }
+    .empty b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: #17182c88; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.show { display: flex; }
+    .menu-backdrop { display: none; }
+    .modal { background: white; width: min(510px, 100%); border-radius: 19px; padding: 23px; box-shadow: 0 25px 80px #15152b44; }
+    .identity-backdrop {
+      z-index: 60; align-items: center; padding: 12px 6px; overflow-y: auto;
+      background: #fff;
+    }
+    .identity-form {
+      width: min(780px, 100%); margin: 0 auto; padding: 24px;
+      border: 1px solid #e6e7eb; border-radius: 16px; box-shadow: none; text-align: center;
+    }
+    .identity-brand { display: grid; justify-items: center; gap: 8px; margin-bottom: 12px; font-size: 15px; }
+    .identity-brand svg { width: 32px; height: 32px; color: #171717; }
+    .identity-title { margin: 0 0 8px; font-size: 20px; }
+    .identity-description { margin: 0 0 12px; color: #252525; font-size: 15px; }
+    .identity-label { margin: 0 0 4px; color: #252525; font-size: 14px; text-align: left; }
+    .identity-input { min-height: 46px; background: #f5f5f5; font-size: 14px; }
+    .identity-form .modal-actions { margin-top: 4px; }
+    .identity-submit {
+      width: 100%; min-height: 50px; border-radius: 8px; background: #2563eb;
+      box-shadow: none; font-size: 15px;
+    }
+    .identity-submit:hover { background: #1d4ed8; transform: none; }
+    .identity-form.editing .modal-actions { justify-content: flex-end; }
+    .identity-form.editing .identity-submit { width: auto; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .modal-head h2 { margin: 0; font-size: 18px; }
+    .close-btn { border: 0; background: #f3f3f8; width: 31px; height: 31px; border-radius: 9px; color: #77798b; font-size: 18px; }
+    .field-label { display: block; font-size: 11px; font-weight: 750; margin: 13px 0 6px; color: #55596e; }
+    .field { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; outline: none; font-size: 12px; color: var(--ink); }
+    textarea.field { min-height: 120px; resize: vertical; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+    .secondary-btn { border: 1px solid var(--line); color: #73768a; background: white; border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 700; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #252640; color: white; border-radius: 10px; padding: 10px 15px; font-size: 12px; z-index: 70; transition: .25s; box-shadow: var(--shadow); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    body.menu-open { overflow: hidden; }
+    @media (max-width: 980px) {
+      .topbar-inner { gap: 14px; }
+      .menu-toggle { display: flex; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        display: none; position: fixed; top: 82px; left: 12px; z-index: 42;
+        width: min(280px, calc(100vw - 24px)); max-height: calc(100vh - 94px); overflow-y: auto;
+      }
+      .sidebar.open { display: block; }
+      .menu-backdrop { position: fixed; inset: 72px 0 0; z-index: 40; background: #17182c66; }
+      .menu-backdrop.show { display: block; }
+      .rightbar { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .topbar { height: 62px; }
+      .topbar-inner { width: min(100% - 28px, 1180px); gap: 10px; }
+      .nav { display: none; }
+      .profile span:last-child { display: none; }
+      .layout { width: min(100% - 26px, 560px); margin: 18px auto 35px; display: block; }
+      .rightbar { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+      .sidebar { top: 72px; left: 13px; width: min(280px, calc(100vw - 26px)); max-height: calc(100vh - 84px); }
+      .menu-backdrop { inset: 62px 0 0; }
+      .welcome { padding: 21px; }
+      .welcome:after { right: 8px; font-size: 110px; }
+      .composer { padding: 13px; }
+      .composer-top { gap: 8px; }
+      .composer-trigger { padding: 11px; font-size: 11px; }
+      .primary-btn { padding: 10px 12px; }
+      .post { padding: 15px; }
+      .post h3 { font-size: 15px; }
+      .category-pill { font-size: 9px; padding: 4px 7px; }
+      .feed-head { margin-top: 18px; }
+    }
+    @media (max-width: 480px) {
+      .identity-form { padding: 22px 18px; }
+      .identity-description { font-size: 14px; }
+    }
+    @media (max-width: 390px) {
+      .brand { font-size: 18px; }
+      .post-actions { gap: 13px; }
+      .action-btn { font-size: 10px; }
+      .post-head { gap: 7px; }
+    }
+  </style>
+</body>
+</html>
