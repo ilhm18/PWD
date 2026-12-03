@@ -91,7 +91,7 @@
         <div id="popularTopics"></div>
       </section>
       <section class="right-card panel">
-        <h3>🟢 Anggota Komunitas</h3>
+        <h3>Anggota Komunitas</h3>
         <div class="member-list" id="communityMembers" aria-label="Daftar anggota komunitas"></div>
       </section>
     </aside>
@@ -176,21 +176,17 @@
     const POST_PRESENTATION_REVISION_KEY = "ruangKampusPostPresentationRevision_v6";
     const POST_ENGAGEMENT_REVISION_KEY = "ruangKampusPostEngagementRevision_v2";
     const POST_COMMENT_REVISION_KEY = "ruangKampusPostCommentRevision_v1";
-    const POST_LINKS_REVISION_KEY = "ruangKampusPostLinksRevision_v2";
+    const POST_LINKS_REVISION_KEY = "ruangKampusPostLinksRevision_v3";
+    const POST_AUTHOR_REVISION_KEY = "ruangKampusPostAuthorRevision_v2";
     const LEGACY_DEMO_POST_IDS = new Set([1, 2, 3]);
-    const avatarImages = {
-      lupi: "data:image/jpeg;base64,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",
-      tiInformatika: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWmZ6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDuKKKxPEV3fQ3On29hOkL3UjIWZAw6ZoA26KwfsXiT/oL23/gOKikh1+KRI31m1DP90fZ/8+ooBK50dFYP2LxJ/wBBe2/8BxWDqWseILDVjYfbYJHCBt3kgDn8KAO8orI8O6q2oWxiuSv2yEDzAvAYHow/z1rXoAKwvEH/ACGtD/6+G/8AQa3awvEH/Ia0P/r4b/0GgDdrNuY5JpyzISqnG0jqp4P9D/8AqrSrgPEdreWOp2aRavelb2VgRvYbPmA459/0pNXKjLl1O6tQ6w7ZCWKkgMepGeM1xPiFUPiq6ZjtcQptY9sj8vSur0GLyNOEZuZrkq7fvJvvHn6muP8AErFfGUvOFMK5/Knawm7sveDv+Q9e+0Cfzrsq4/wgMa9ef9e6/wA67CgQVheIP+Q1of8A18N/6DW7WF4g/wCQ1of/AF8N/wCg0AbtcxrVjJq97p04uLeH7NMcrI2C/wAy9PXpXT1wevhv7X0TcpB+1N1H+2tPoB2OljFqf99v51xPiX/kcpfTyVBz9K7+JVVSFXaMniuF8RNIPFdyFB2eShYr14HFD1YFrwb/AMh69+Yt+4Xr9a7KuO8HgLr96AuP3CZ9+a7GkAVk+ItPuLuGG4sn23lm/mxA9H9QfrWtRQBgp4gu9i79B1EPj5tqAjPtXN3emm6uTPLaa+W3FlyqnZk5454r0KigDmNL1K406zFuNK1i4wSd8qgsc/jWT4g+3X90Lqy0e9imZdshkjyDjoRjvyRXe0UAcf4Ktb+LUrqW9tJLcNEqruQgHmuwoooA/9k=",
-      unindra: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDk727uRezgXEwAkb+M+tRx3F5I4SOadmY4ADkk0l2pfUJ1UZJlbH5102jW+h2cAN3ewvcOPmDxvhT6Dj9aYC6V4av7jDX+oS2qn+DcSx/oK6ODw1p8aDdLdyn1edv6Vmu2lts+yatHbkHnEr4I+hqYTXGVGn3rz+r7lZF/ErzQr9BPTcvS+GdPkyFku4z6rO3H51hap4R1GJS+n6hLOB/yzdyrfgc4P6V0C6tJAgFzb5PTzEcbD9c9KemsAozFIhtcKcTKeDjn3603dbgmnseXzy31vK0U0txHIpwVZiCKZ9suv+fmb/vs13fidLPUoitxbtDcjPkzhlO4A98HpXn7oUYqe1K3VDLkq4vbh+/mtj86sQXs8N0Jw3mSesg3d/eo7kYupv8Aro386jBKkMp+YHIroUfdsSdTZ3N7qXn3F2+23BCiEKAzN6ZxxnNaq26RRDeodhjCjhV+g9KxfCs6zPNDJ94Mso56npmuhklEcUmAJD12FsZxjiotaOm5k9Z2exXjhjO7aPKYHhl6N9R0rG1HTreILeeUirE+JYwOnPOPY+nvW9b30d7btOEESy8jJ5IHf271leKpBDYYU4edx+QqYJuFpasb0n7pi6lf2c0CR2luu7bhpmXBx2AHasedcpnuKkoYZUj2rXkSjY0Jbo5upv8Afb+dRU6Zs3lwvpK386uaXZJe/bA7ODBbPMu3uVxgH2pxfu3Aj027NlfRzjOBww9QetdYdbs2C+Rcw9DkOcduP1qiugWCMgma6O+SGMBWAwXXPOR2NI+iWiWYNw8pWCKeQmMKGbZIF9PSok0xONy7b6tQ==",
-      unitasSisfor: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDuKgkmOcJ09aLh+dg/GqtxPFbRGSeRY0Hc96pIlsm3t6/pRvb1/SsRdSu9QnCafEUgVhvlfuP6fzrZPWqcWtyYyUthGuVSVY2cB2GQKfvb1/Ssy+a2F8kTyMs8oAUKue5wf51ogYAHpULmvqjR8tlyvXqSpMwPzcirAIYZHSqVSQvtbHY02iUzL13U3sNixxh5ZfuljwOn+NVbfR5LiQXGqTGZzyIwflH+fatTULOC9XZOm7HRhwV+hrHMWo6P80B+1Wg6oeqj+n4VrF6WW5jJa3lqjdRVRAiKFUdABgClqlp+p21+MRNtk7xt1/D1ov8AUorSJyp3yKDwOgPvUcrvY05la5nWzC68Sz3DEeXbggE9Bjgf1rSi1O0luWgEuHHTdwG+lY+g6a08bXMzkRucADq2OprWu9Js7mLaYwjDo6df/r1pPlvZmUOa10XqVfvD61gebqOj8TA3doOjjqo/p+Na9hfW96oeCQNjqp4YfUVDi1r0NIzT06ll/vmm06T75ptQWZuoaNb3beYn7ibOd6Dr9RVLXo4rPTVijGZJnALHqQOf8K36pX2mx3t1BNJI4EPRABg85rSM9VcynC6dlqT2UH2ayhh/uIAfr3qaisrUpdRlu/slimxdoLzHtntn/JqUuZlt8qLOoanbWKkStukI4jXkn6+lZuj2k0urLqBtktoucIOM5HYVc0/Rre0PmSfv5+pd+gPsK01+8PrVcyirRI5XJ3kTTp/GPxqCrtQSQ90/KskzZoyvMvfOugVbYiOYz5Y5PGzHr3pLaW/aGIzxlZDcBXATjZt5PsM1PLpsMszSushZuSM8dPSmf2Tb4YbZcMMH5j65/pTEND3qR3jHMrI22BfLAzwMH3GT+lIZr0pZHymUscTrs6cgE+w6n/OC46RbFQNkuB/tmnxaZDE6OvnEocjLk80AWqkhTc2ewpY4S3LcCrAAAwOBSbBI/9k="
-    };
+    const avatarImages = {};
     avatarImages.lupi = "https://i.pinimg.com/736x/7a/d7/34/7ad7346b15fc206d2e6bcfe3d4c41759.jpg";
     avatarImages.tiInformatika = "https://instagram.fcgk29-1.fna.fbcdn.net/v/t51.2885-19/485036168_1369806947483192_600467234059905422_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIgQ6Rw4-oMI1d0EAI7pZpnESVUIbkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MDAuQzMifQ%3D%3D&_nc_ohc=0sB6k8wt1skQ7kNvwH0IT0e&_nc_oc=AdrSRCV0y4YPi-Wno7DTh5Vtrho1dJUnaMNxq1HDQjlXka_BvCTIaxmKEwE0b5MoBWM&_nc_zt=24&_nc_ht=instagram.fcgk29-1.fna&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVl-iCM1fiRwUOT8JhXID0Xoh_sty9OSLO8F0m4G8zlTg&oe=6B172D04";
     avatarImages.unindra = "https://instagram.fcgk29-1.fna.fbcdn.net/v/t51.2885-19/474749463_3866240207023957_2619650026444278135_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GBcaTBxV7ycyU7wNAHfJDc7R3VokbkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=01swkwmqohAQ7kNvwEWWEXd&_nc_oc=Adp-R0xb9HA-oatPbf3T0ObYDLo3iDRRnce7oEv-om8B7JXfNJ8YP9bY_ZhU-eHWjOY&_nc_zt=24&_nc_ht=instagram.fcgk29-1.fna&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVF67Saj2yWv0-jeNsL-LbUBnqddU7BSlXuSZsLpGvY3w&oe=6B1750C2";
     avatarImages.unitasSisfor = "https://instagram.fcgk30-1.fna.fbcdn.net/v/t51.82787-19/544135741_17866728033448477_1101045485227181889_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=GD3abiAdcrvJsXk-AEGHgwQJs0cPbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Rm1Iny3FU9UQ7kNvwHzks_u&_nc_oc=AdqSJWtMbS3Dh2K_oxvVxg4SVO76dRIpEGi0ImEsqjZqG1k7einAieriyRnX1kdpWgI&_nc_zt=24&_nc_ht=instagram.fcgk30-1.fna&_nc_gid=G-W51lsb-F-Pl_BPnvOI7g&_nc_ss=7bbaf&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQWBUmXnVVlIdQ6rphVzt2IDUMqkxMnUf5tj6a8sr00gCQ&oe=6B1753E5";
 
     const initialTutorialPost = {
-      id: Date.now(), name: "ilham", initials: "I", time: "04 Desember 2026",
+      id: Date.now(), name: "Ilham Ramadani", initials: "IR", time: "04 Desember 2026",
       avatar: avatarImages.lupi,
       category: "Tutorial", title: "Cara Deploy menggunakan Github",
       content: `1.Buat akun github : https://github.com/login
@@ -354,7 +350,7 @@ https://drive.google.com/drive/folders/12eSGjhf8RVQRvx27Se7Wd7xuMoOv7Ycp
 Deadline: H-1 sebelum UAS.`,
         comments: [
           { name: "Aldhea Salwa Nursafitri", initials: "AS", text: "Baik pak" },
-          { name: "ilham", avatar: avatarImages.lupi, text: "Siap pak" }
+          { name: "Ilham Ramadani", avatar: avatarImages.lupi, text: "Siap pak" }
         ]
       },
       {
@@ -380,7 +376,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
         ]
       },
       {
-        name: "ilham", initials: "i", category: "Umum", time: "04 Desember 2026",
+        name: "Ilham Ramadani", initials: "IR", category: "Umum", time: "04 Desember 2026",
         avatar: avatarImages.lupi,
         title: "Jangan lupa mampir ke projek gabutan saya",
         content: `-https://kelasrg.my.id/ Web Kelas
@@ -573,11 +569,12 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
         }
         if (localStorage.getItem(POST_LINKS_REVISION_KEY) !== "true") {
           const linksSeed = initialDiscussionPosts.find(post =>
-            post.name === "ilham" && post.title === "Jangan lupa mampir ke projek gabutan saya"
+            post.name === "Ilham Ramadani" && post.title === "Jangan lupa mampir ke projek gabutan saya"
           );
           if (linksSeed) {
             let linksPost = postsToLoad.find(post =>
-              post.name === linksSeed.name && post.title === linksSeed.title
+              (post.name === linksSeed.name || post.name === "ilham" || post.name === "Ilham") &&
+              post.title === linksSeed.title
             );
             if (!linksPost) {
               let id = Date.now();
@@ -585,6 +582,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
               linksPost = { ...linksSeed, id, comments: [] };
               postsToLoad.push(linksPost);
             } else {
+              linksPost.name = linksSeed.name;
               linksPost.initials = linksSeed.initials;
               linksPost.category = linksSeed.category;
               linksPost.time = linksSeed.time;
@@ -596,6 +594,26 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
             localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
           }
           localStorage.setItem(POST_LINKS_REVISION_KEY, "true");
+        }
+        if (localStorage.getItem(POST_AUTHOR_REVISION_KEY) !== "true") {
+          let authorChanged = false;
+          postsToLoad.forEach(post => {
+            if (post.name === "ilham" || post.name === "Ilham") {
+              post.name = "Ilham Ramadani";
+              post.initials = "IR";
+              authorChanged = true;
+            }
+            if (Array.isArray(post.comments)) {
+              post.comments.forEach(comment => {
+                if (comment.name === "ilham" || comment.name === "Ilham") {
+                  comment.name = "Ilham Ramadani";
+                  authorChanged = true;
+                }
+              });
+            }
+          });
+          if (authorChanged) localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          localStorage.setItem(POST_AUTHOR_REVISION_KEY, "true");
         }
         return postsToLoad;
       } catch (error) {
@@ -632,7 +650,9 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
 
     function renderCommunityMembers() {
       document.getElementById("communityMembers").innerHTML = communityMembers.map(name => `
-        <div class="member"><span class="avatar">${escapeHTML(initials(name))}</span><div><strong>${escapeHTML(name)}</strong><small>Sistem Informasi</small></div><i class="online-dot" aria-hidden="true"></i></div>
+        <div class="member">${name === "Ilham Ramadani"
+          ? `<img class="avatar member-avatar" src="${escapeHTML(avatarImages.lupi)}" alt="">`
+          : `<span class="avatar">${escapeHTML(initials(name))}</span>`}<div><strong>${escapeHTML(name)}</strong><small>Sistem Informasi</small></div></div>
       `).join("");
     }
 
@@ -914,7 +934,6 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       --surface: #ffffff;
       --bg: #f6f7fb;
       --soft: #f0f0ff;
-      --green: #1b9b75;
       --shadow: 0 12px 35px rgba(31, 35, 74, .07);
       --radius: 18px;
     }
@@ -998,9 +1017,8 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .mini-card p { color: var(--muted); font-size: 11px; margin: 0 0 12px; }
     .mini-card button { border: 0; background: var(--primary); color: white; border-radius: 9px; padding: 8px 11px; font-size: 11px; font-weight: 700; }
     .main { min-width: 0; }
-    .welcome { padding: 25px 27px; margin-bottom: 20px; color: white; border: 0; overflow: hidden; position: relative;
+    .welcome { padding: 25px 27px; margin-bottom: 20px; color: white; border: 0;
       background: linear-gradient(115deg, #5b5ce2, #7778ef); }
-    .welcome:after { content: "✦"; position: absolute; right: 35px; top: -32px; font-size: 155px; color: #ffffff18; transform: rotate(15deg); }
     .welcome small { color: #dedfff; font-size: 12px; font-weight: 650; }
     .welcome h1 { font-size: clamp(22px, 3vw, 29px); line-height: 1.2; margin: 7px 0; letter-spacing: -.8px; }
     .welcome p { margin: 0; color: #e5e5ff; font-size: 13px; max-width: 460px; }
@@ -1054,10 +1072,10 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .topic span { color: #a1a3b2; font-size: 10px; white-space: nowrap; }
     .member { display: flex; align-items: center; gap: 9px; margin: 12px 0; }
     .member .avatar { width: 30px; height: 30px; flex-basis: 30px; }
+    .member-avatar { object-fit: cover; }
     .member strong { display: block; font-size: 11px; }
     .member small { color: #999bad; font-size: 10px; }
     .member-list { max-height: 420px; overflow-y: auto; padding-right: 4px; }
-    .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #31bd91; margin-left: auto; }
     .footer { color: #a0a2b1; text-align: center; font-size: 10px; padding: 20px 0 0; }
     .footer a { color: inherit; text-decoration: none; }
     .footer a:hover { color: var(--primary); text-decoration: underline; }
@@ -1169,7 +1187,6 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .sidebar { top: 72px; left: 13px; width: min(280px, calc(100vw - 26px)); max-height: calc(100vh - 84px); }
       .menu-backdrop { inset: 62px 0 0; }
       .welcome { padding: 21px; }
-      .welcome:after { right: 8px; font-size: 110px; }
       .composer { padding: 13px; }
       .composer-top { gap: 8px; }
       .composer-trigger { padding: 11px; font-size: 11px; }
