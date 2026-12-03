@@ -177,6 +177,7 @@
     const POST_AUTHOR_REVISION_KEY = "ruangKampusPostAuthorRevision_v2";
     const TUTORIAL_VIDEO_REVISION_KEY = "ruangKampusTutorialVideoRevision_v1";
     const FAV_SONG_ROLLBACK_REVISION_KEY = "ruangKampusFavSongRollbackRevision_v1";
+    const POST_CATEGORY_REVISION_KEY = "ruangKampusPostCategoryRevision_v1";
     const LEGACY_DEMO_POST_IDS = new Set([1, 2, 3]);
     const avatarImages = {};
     avatarImages.lupi = "https://i.pinimg.com/736x/7a/d7/34/7ad7346b15fc206d2e6bcfe3d4c41759.jpg";
@@ -214,7 +215,7 @@
     };
     const initialDiscussionPosts = [
       {
-        name: "Unitas Teknik Informatika", initials: "UT", category: "Akademik",
+        name: "Unitas Teknik Informatika", initials: "UT", category: "Organisasi",
         time: "04 November 2026", likes: 82,
         avatar: avatarImages.tiInformatika,
         title: "OUTING EVENT MALAM KEAKRABAN",
@@ -634,6 +635,17 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
             localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
           }
           localStorage.setItem(FAV_SONG_ROLLBACK_REVISION_KEY, "true");
+        }
+        if (localStorage.getItem(POST_CATEGORY_REVISION_KEY) !== "true") {
+          const outingPost = postsToLoad.find(post =>
+            post.name === "Unitas Teknik Informatika" &&
+            post.title === "OUTING EVENT MALAM KEAKRABAN"
+          );
+          if (outingPost && outingPost.category !== "Organisasi") {
+            outingPost.category = "Organisasi";
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(postsToLoad));
+          }
+          localStorage.setItem(POST_CATEGORY_REVISION_KEY, "true");
         }
         return postsToLoad;
       } catch (error) {
