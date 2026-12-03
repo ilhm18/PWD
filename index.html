@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
   <title>RuangKampus — Forum Diskusi Mahasiswa</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilhm18.github.io/PWD/">
+  <meta property="og:title" content="RuangKampus — Forum Diskusi Mahasiswa">
+  <meta property="og:description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
+  <meta property="og:image" content="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png">
+  <meta property="og:image:secure_url" content="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="480">
+  <meta property="og:image:alt" content="Logo RuangKampus">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RuangKampus — Forum Diskusi Mahasiswa">
+  <meta name="twitter:description" content="Forum Diskusi Mahasiswa - tempat berbagi ide, bertanya, dan berdiskusi.">
+  <meta name="twitter:image" content="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png">
 </head>
 <body>
   <header class="topbar">
@@ -13,18 +27,15 @@
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <a class="brand" href="#" aria-label="RuangKampus beranda"><img class="brand-mark" src="https://i.ibb.co.com/jZVsqv5n/ec37093c-be18-491f-89df-568842b2b4b0-no-bg.png%22%20alt=%22ec37093c-be18-491f-89df-568842b2b4b0-no-bg" alt="">RuangKampus</a>
-      <nav class="nav" aria-label="Navigasi utama">
-        <a class="active" href="#beranda">Beranda</a>
-        <a href="#diskusi">Diskusi</a>
-        <a href="#topik">Topik</a>
-      </nav>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
-        <span class="theme-icon" aria-hidden="true">
-          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.807.397Z"></path></svg>
-          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2m4.93-17.07-1.42 1.42M6.49 17.51l-1.42 1.42M22 12h-2M4 12H2m17.07 7.07-1.42-1.42M6.49 6.49 5.07 5.07"></path></svg>
-        </span>
-      </button>
-      <button class="profile" type="button" id="profileButton"><span class="avatar">KM</span><span id="profileName">Komunitas Mahasiswa</span></button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
+          <span class="theme-icon" aria-hidden="true">
+            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.807.397Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2m4.93-17.07-1.42 1.42M6.49 17.51l-1.42 1.42M22 12h-2M4 12H2m17.07 7.07-1.42-1.42M6.49 6.49 5.07 5.07"></path></svg>
+          </span>
+        </button>
+        <button class="profile" type="button" id="profileButton"><span class="avatar">KM</span><span id="profileName">Komunitas Mahasiswa</span></button>
+      </div>
     </div>
   </header>
 
@@ -608,8 +619,6 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
           <div class="post-actions">
             <button class="action-btn ${post.liked ? "liked" : ""}" data-action="like" type="button">${post.liked ? "♥" : "♡"} <span>${post.likes}</span> Suka</button>
             <button class="action-btn" data-action="comments" type="button">▤ <span>${post.comments.length}</span> Komentar</button>
-            <button class="action-btn" data-action="share" type="button">↗ Bagikan</button>
-            <button class="action-btn delete-action" data-action="delete" type="button" aria-label="Hapus postingan">🗑 Hapus</button>
           </div>
           <div class="comments" id="comments-${post.id}">
             <div class="comment-list">
@@ -735,7 +744,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       showToast("Postingan berhasil diterbitkan!");
     });
 
-    postList.addEventListener("click", async event => {
+    postList.addEventListener("click", event => {
       const button = event.target.closest("button[data-action]");
       if (!button) return;
       const article = button.closest(".post");
@@ -749,20 +758,6 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
         renderPosts();
       } else if (button.dataset.action === "comments") {
         document.getElementById("comments-" + post.id).classList.toggle("open");
-      } else if (button.dataset.action === "delete") {
-        const confirmed = window.confirm("Yakin ingin menghapus postingan ini? Komentar pada postingan juga akan ikut terhapus.");
-        if (!confirmed) return;
-        posts = posts.filter(item => item.id !== post.id);
-        savePosts();
-        renderPosts();
-        showToast("Postingan berhasil dihapus.");
-      } else if (button.dataset.action === "share") {
-        const shareText = post.title + " — Diskusi di RuangKampus";
-        try {
-          if (navigator.share) await navigator.share({ title: "RuangKampus", text: shareText });
-          else if (navigator.clipboard) { await navigator.clipboard.writeText(shareText); showToast("Judul diskusi disalin!"); }
-          else showToast(shareText);
-        } catch (error) { /* Pengguna membatalkan menu bagikan. */ }
       }
     });
 
@@ -878,9 +873,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .brand-mark {
       width: 40px; height: 36px; flex: 0 0 40px; object-fit: contain; border-radius: 8px;
     }
-    .nav { display: flex; align-items: center; gap: 28px; }
-    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
-    .nav a.active, .nav a:hover { color: var(--primary); }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
     .profile {
       display: flex; align-items: center; gap: 9px; border: 0; background: transparent; color: var(--ink);
       font-weight: 650; font-size: 13px;
@@ -954,8 +947,6 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
     .action-btn { border: 0; background: transparent; padding: 3px 0; color: #85889b; font-size: 11px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
     .action-btn:hover { color: var(--primary); }
     .action-btn.liked { color: #e45b83; }
-    .action-btn.delete-action { color: #d45b68; margin-left: auto; }
-    .action-btn.delete-action:hover { color: #b42335; }
     .comments { border-top: 1px solid #f0f0f5; margin-top: 13px; padding-top: 12px; display: none; }
     .comments.open { display: block; }
     .comment { display: flex; gap: 8px; margin: 10px 0; }
@@ -1081,11 +1072,12 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .menu-backdrop.show { display: block; }
       .rightbar { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 760px) {
+      .profile span:last-child { display: none; }
+    }
     @media (max-width: 650px) {
       .topbar { height: 62px; }
       .topbar-inner { width: min(100% - 28px, 1180px); gap: 10px; }
-      .nav { display: none; }
-      .profile span:last-child { display: none; }
       .layout { width: min(100% - 26px, 560px); margin: 18px auto 35px; display: block; }
       .rightbar { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
       .sidebar { top: 72px; left: 13px; width: min(280px, calc(100vw - 26px)); max-height: calc(100vh - 84px); }
@@ -1106,7 +1098,13 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .identity-description { font-size: 14px; }
     }
     @media (max-width: 390px) {
-      .brand { font-size: 18px; }
+      .topbar-inner { width: calc(100% - 20px); gap: 6px; }
+      .menu-toggle { width: 34px; height: 34px; flex-basis: 34px; }
+      .brand { gap: 6px; font-size: 16px; }
+      .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
+      .theme-toggle { width: 34px; height: 34px; flex-basis: 34px; }
+      .profile { padding: 0; }
+      .profile .avatar { width: 32px; height: 32px; flex-basis: 32px; }
       .post-actions { gap: 13px; }
       .action-btn { font-size: 10px; }
       .post-head { gap: 7px; }
