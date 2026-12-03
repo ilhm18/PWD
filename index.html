@@ -760,7 +760,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
                 loading="eager"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="autoplay; encrypted-media; picture-in-picture"
-                allowfullscreen></iframe>
+                allowfullscreen webkitallowfullscreen></iframe>
             </div>
             <a class="video-open-link" href="https://drive.google.com/file/d/${encodeURIComponent(post.videoId)}/view"
               target="_blank" rel="noopener noreferrer">Video tidak tampil? Buka di Google Drive ↗</a>
@@ -1238,6 +1238,7 @@ Teruslah menebar ilmu, menumbuhkan harapan, dan membentuk karakter generasi bang
       .menu-backdrop { position: fixed; inset: 72px 0 0; z-index: 40; background: #17182c66; }
       .menu-backdrop.show { display: block; }
       .rightbar { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-open-link { display: flex; justify-content: center; width: 100%; background: var(--soft); text-align: center; }
     }
     @media (max-width: 760px) {
       .profile span:last-child { display: none; }
