@@ -1,40 +1,38 @@
 # Forkumindra
 
-**Forkumindra (Forum Komunikasi Mahasiswa Unindra)** adalah ruang diskusi daring bagi mahasiswa Universitas Indraprasta PGRI untuk berbagi informasi, bertanya, dan bertukar pengalaman.
+**Forkumindra (Forum Komunikasi Mahasiswa Unindra)** adalah forum daring bagi mahasiswa Universitas Indraprasta PGRI untuk berbagi informasi, bertanya, dan berdiskusi.
 
-Kunjungi situs: [forkumindra.web.id](https://forkumindra.web.id/)
+🌐 **Situs:** [https://forkumindra.web.id/](https://forkumindra.web.id/)
 
-## Tujuan
+## Tentang proyek
 
-Forkumindra memudahkan mahasiswa menemukan diskusi kampus dalam satu tempat. Pengguna dapat mencari informasi, menyampaikan pertanyaan, berbagi pengetahuan, dan berinteraksi dengan sesama mahasiswa.
+Forkumindra dibuat sebagai **tugas mata kuliah Pemrograman**. Sesuai ketentuan tugas, antarmuka dan logika sisi pengguna dibuat menggunakan **HTML5, CSS, dan JavaScript**, tanpa framework frontend seperti React atau Vue. Struktur, styling, dan JavaScript aplikasi dikemas dalam satu halaman, `index.html`.
+
+Untuk menyimpan akun dan data forum, aplikasi terhubung ke layanan backend **Supabase** menggunakan Supabase JavaScript SDK. SDK tersebut menjadi penghubung dari JavaScript ke database dan layanan backend; bukan framework yang digunakan untuk membangun antarmuka.
+
+Tujuan proyek ini adalah menyediakan satu tempat bagi mahasiswa untuk menemukan diskusi kampus, berbagi pengetahuan, dan berinteraksi.
 
 ## Fitur utama
 
-- **Diskusi bertopik:** buat dan jelajahi postingan melalui kategori seperti Akademik, Teknologi, Karier, Tutorial, dan Umum.
-- **Interaksi:** beri suka, tulis komentar, dan bagikan ulang diskusi.
-- **Berbagi postingan:** salin tautan khusus agar orang lain dapat langsung membuka postingan yang dibagikan.
-- **Lampiran media:** sertakan gambar atau video, serta lihat pratinjau video yang didukung.
-- **Akun dan profil:** daftar atau masuk, lengkapi profil, cari pengguna, dan lihat aktivitas profil.
-- **Komunitas:** tambahkan teman, kirim pesan langsung, dan lihat pemberitahuan aktivitas.
-- **Moderasi:** admin dapat mengelola pengguna, diskusi, komentar, dan pengumuman situs.
-- **Nyaman di berbagai perangkat:** tampilan menyesuaikan desktop, tablet, dan ponsel; tersedia tema terang dan gelap.
+- **Diskusi berdasarkan kategori:** buat, cari, dan jelajahi postingan bertopik Akademik, Teknologi, Karier, Tutorial, Umum, dan kategori lainnya.
+- **Interaksi forum:** beri suka, tulis komentar, bagikan ulang, dan salin tautan langsung ke postingan.
+- **Media:** tambahkan gambar atau video dan lihat pratinjau media yang didukung.
+- **Akun dan profil:** daftar, masuk, mengelola profil, dan mencari pengguna.
+- **Fitur komunitas:** tambahkan teman, bertukar pesan langsung, dan menerima pemberitahuan aktivitas.
+- **Tampilan responsif:** dapat digunakan melalui desktop, tablet, maupun ponsel, dengan tema terang dan gelap.
 
 ## Cara kerja
 
-1. Pengunjung membuka situs untuk melihat dan mencari diskusi.
-2. Pengguna masuk atau mendaftar untuk berpartisipasi, misalnya membuat postingan, memberi suka, berkomentar, atau mengirim pesan.
-3. Aplikasi menampilkan diskusi dan profil dari database, lalu mengirim perubahan pengguna untuk disimpan.
-4. Tautan postingan yang dibagikan membuka diskusi tertentu, bukan hanya halaman utama.
-
-Data aplikasi disimpan dan dikelola melalui **Supabase**. Aktivitas dan percakapan diperbarui secara berkala, sedangkan waktu komentar ditampilkan secara relatif, seperti “beberapa menit lalu”.
+1. Browser memuat halaman `index.html`, lalu menampilkan antarmuka yang dibentuk dengan HTML5 dan CSS.
+2. JavaScript mengatur interaksi, seperti navigasi kategori, pencarian, autentikasi, formulir postingan, komentar, dan tema.
+3. Saat diperlukan, JavaScript berkomunikasi dengan Supabase untuk membaca atau menyimpan data akun dan forum.
+4. Data yang diterima ditampilkan sebagai postingan, komentar, profil, notifikasi, atau pesan. Tautan berbagi dapat membuka postingan tertentu.
 
 ## Teknologi
 
-- **HTML** untuk struktur halaman.
-- **CSS** untuk tata letak, tampilan responsif, tema, dan animasi.
-- **JavaScript** untuk interaksi dan logika aplikasi.
-- **Supabase** untuk database dan layanan backend.
-- **Supabase JavaScript SDK v2** untuk menghubungkan aplikasi dengan Supabase.
-- **Google Fonts — Plus Jakarta Sans** untuk tipografi.
-
-Antarmuka utama saat ini dikemas dalam satu halaman, yaitu `index.html`.
+- **HTML5** — menyusun struktur dan konten halaman.
+- **CSS** — mengatur tata letak, responsivitas, warna, tema, dan animasi.
+- **JavaScript** — menangani interaksi dan logika aplikasi di browser.
+- **Supabase** — menyediakan database dan layanan backend untuk data forum.
+- **Supabase JavaScript SDK v2** — menghubungkan JavaScript aplikasi dengan Supabase.
+- **Google Fonts (Plus Jakarta Sans)** — menyediakan jenis huruf yang digunakan pada antarmuka.
