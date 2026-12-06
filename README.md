@@ -1,55 +1,40 @@
-# RuangKampus 🎓
+# Forkumindra
 
-Selamat datang di **RuangKampus!**
+**Forkumindra (Forum Komunikasi Mahasiswa Unindra)** adalah ruang diskusi daring bagi mahasiswa Universitas Indraprasta PGRI untuk berbagi informasi, bertanya, dan bertukar pengalaman.
 
-RuangKampus adalah website sederhana yang dibuat sebagai tempat untuk mahasiswa berbagi cerita, bertukar informasi, dan berdiskusi seputar dunia perkuliahan.
+Kunjungi situs: [forkumindra.web.id](https://forkumindra.web.id/)
 
-Melalui website ini, mahasiswa bisa membuat postingan, menyampaikan pendapat, dan melihat berbagai topik diskusi yang tersedia.
+## Tujuan
 
-🌐 **Website:** https://ruangkampus.my.id/
+Forkumindra memudahkan mahasiswa menemukan diskusi kampus dalam satu tempat. Pengguna dapat mencari informasi, menyampaikan pertanyaan, berbagi pengetahuan, dan berinteraksi dengan sesama mahasiswa.
 
-## 🛠️ Teknologi yang Digunakan
+## Fitur utama
 
-Website ini dibuat menggunakan:
+- **Diskusi bertopik:** buat dan jelajahi postingan melalui kategori seperti Akademik, Teknologi, Karier, Tutorial, dan Umum.
+- **Interaksi:** beri suka, tulis komentar, dan bagikan ulang diskusi.
+- **Berbagi postingan:** salin tautan khusus agar orang lain dapat langsung membuka postingan yang dibagikan.
+- **Lampiran media:** sertakan gambar atau video, serta lihat pratinjau video yang didukung.
+- **Akun dan profil:** daftar atau masuk, lengkapi profil, cari pengguna, dan lihat aktivitas profil.
+- **Komunitas:** tambahkan teman, kirim pesan langsung, dan lihat pemberitahuan aktivitas.
+- **Moderasi:** admin dapat mengelola pengguna, diskusi, komentar, dan pengumuman situs.
+- **Nyaman di berbagai perangkat:** tampilan menyesuaikan desktop, tablet, dan ponsel; tersedia tema terang dan gelap.
 
-- **HTML** untuk membangun struktur halaman.
-- **CSS** untuk mengatur tampilan agar lebih menarik dan nyaman digunakan.
-- **JavaScript** untuk menjalankan fitur dan interaksi di dalam website.
-- **Local Storage** untuk menyimpan data di browser masing-masing pengguna.
+## Cara kerja
 
-## 📌 Bagaimana Website Ini Bekerja?
+1. Pengunjung membuka situs untuk melihat dan mencari diskusi.
+2. Pengguna masuk atau mendaftar untuk berpartisipasi, misalnya membuat postingan, memberi suka, berkomentar, atau mengirim pesan.
+3. Aplikasi menampilkan diskusi dan profil dari database, lalu mengirim perubahan pengguna untuk disimpan.
+4. Tautan postingan yang dibagikan membuka diskusi tertentu, bukan hanya halaman utama.
 
-Saat ini, RuangKampus masih menggunakan sistem penyimpanan lokal (*Local Storage*), bukan database seperti MySQL, Firebase, atau Supabase.
+Data aplikasi disimpan dan dikelola melalui **Supabase**. Aktivitas dan percakapan diperbarui secara berkala, sedangkan waktu komentar ditampilkan secara relatif, seperti “beberapa menit lalu”.
 
-Jadi, meskipun websitenya sudah bisa diakses melalui internet, data yang dibuat di dalamnya tetap tersimpan di perangkat masing-masing pengguna.
+## Teknologi
 
-Contohnya:
-- Kamu membuka RuangKampus melalui laptop, lalu membuat postingan diskusi.
-- Postingan tersebut akan tersimpan di browser laptop kamu.
-- Ketika temanmu membuka RuangKampus melalui laptop atau HP miliknya, postingan yang kamu buat tidak akan muncul di perangkat mereka.
-- Begitu juga sebaliknya, postingan yang dibuat temanmu tidak akan otomatis muncul di perangkat kamu.
+- **HTML** untuk struktur halaman.
+- **CSS** untuk tata letak, tampilan responsif, tema, dan animasi.
+- **JavaScript** untuk interaksi dan logika aplikasi.
+- **Supabase** untuk database dan layanan backend.
+- **Supabase JavaScript SDK v2** untuk menghubungkan aplikasi dengan Supabase.
+- **Google Fonts — Plus Jakarta Sans** untuk tipografi.
 
-Sederhananya, setiap pengguna memiliki penyimpanan datanya masing-masing.
-
-## ⚠️ Hal yang Perlu Diketahui
-
-Karena belum menggunakan database, ada beberapa hal yang perlu diperhatikan:
-
-- Postingan yang dibuat hanya bisa dilihat di perangkat dan browser tempat postingan tersebut dibuat.
-- Data tidak bisa dibagikan atau disinkronkan secara otomatis dengan pengguna lain.
-- Mengganti perangkat atau browser tidak akan membawa data sebelumnya.
-- Jika data browser atau Local Storage dihapus, postingan yang tersimpan juga bisa ikut terhapus.
-
-## 🚀 Rencana Pengembangan
-
-Ke depannya, RuangKampus masih bisa dikembangkan lebih jauh dengan menggunakan database dan backend.
-
-Dengan begitu, mahasiswa nantinya bisa saling melihat postingan, berkomentar, dan berdiskusi dalam satu tempat tanpa harus menggunakan perangkat yang sama.
-
-## 💡 Penutup
-
-RuangKampus dibuat sebagai proyek website sederhana untuk menerapkan HTML, CSS, dan JavaScript dalam membangun sebuah platform diskusi mahasiswa.
-
-Walaupun saat ini sistemnya masih lokal dan belum terhubung dengan database, semoga website ini bisa menjadi langkah awal untuk pengembangan platform diskusi kampus yang lebih baik.
-
-**Terima kasih sudah mengunjungi RuangKampus! ❤️**
+Antarmuka utama saat ini dikemas dalam satu halaman, yaitu `index.html`.
