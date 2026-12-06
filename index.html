@@ -2,7 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa" id="themeColorMeta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Forkumindra">
+  <link rel="manifest" id="pwaManifestLink" href="">
+  <link rel="apple-touch-icon" id="appleTouchIconLink" sizes="180x180" href="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
   <link rel="icon" type="image/png" href="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
   <meta name="description" content="Forkumindra (Forum Komunikasi Mahasiswa Unindra) - tempat berbagi ide, bertanya, dan berdiskusi mahasiswa Unindra.">
   <title>Forkumindra — Forum Komunikasi Mahasiswa Unindra</title>
@@ -39,6 +46,10 @@
     <div class="topbar-inner">
       <a class="brand" href="#" aria-label="Forkumindra beranda"><img class="brand-mark" src="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png" alt="Logo Forkumindra">Forkumindra</a>
       <div class="topbar-actions">
+        <button class="pwa-install-btn" id="pwaInstallTopBtn" type="button" hidden aria-label="Pasang aplikasi Forkumindra">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span id="pwaInstallTopLabel">Pasang App</span>
+        </button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
           <span class="theme-icon" aria-hidden="true">
             <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.807.397Z"></path></svg>
@@ -114,6 +125,10 @@
         <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>
         <span>Pengaturan Akun</span>
       </button>
+      <button class="side-link" id="sideInstallApp" type="button" hidden>
+        <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span>
+        <span>Pasang Aplikasi</span>
+      </button>
       <button class="side-link" id="sideAdmin" type="button" hidden>
         <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
         <span>Panel Admin</span>
@@ -132,18 +147,6 @@
         <p id="welcomeSubtitle">Tempat berbagi ide, bertanya, dan berdiskusi sesama mahasiswa di Forkumindra.</p>
       </section>
       <div class="site-notice panel" id="siteNoticeBanner" hidden></div>
-
-      <div class="category-chips" id="feedCategoryChips" role="tablist" aria-label="Filter kategori">
-        <button class="chip-btn selected" data-category="Semua" type="button">Semua</button>
-        <button class="chip-btn" data-category="Akademik" type="button">Akademik</button>
-        <button class="chip-btn" data-category="Teknologi" type="button">Teknologi</button>
-        <button class="chip-btn" data-category="Organisasi" type="button">Organisasi</button>
-        <button class="chip-btn" data-category="Karier" type="button">Karier</button>
-        <button class="chip-btn" data-category="Tutorial" type="button">Tutorial</button>
-        <button class="chip-btn" data-category="Umum" type="button">Umum</button>
-        <button class="chip-btn" data-category="Pengumuman" type="button">Pengumuman</button>
-        <button class="chip-btn" data-category="Lainnya" type="button">Lainnya</button>
-      </div>
 
       <div class="threads-sheet panel">
         <section class="composer" aria-label="Buat diskusi">
@@ -278,13 +281,13 @@
       </select>
       <label class="field-label" for="postContent">Isi postingan</label>
       <textarea class="field" id="postContent" maxlength="1200" placeholder="Ceritakan ide atau pertanyaanmu..." required></textarea>
-      <label class="field-label" for="postFileAttachment">Lampiran Foto atau Video (opsional)</label>
+      <label class="field-label" for="postFileAttachment">Foto atau Video (opsional)</label>
       <div class="avatar-editor" style="margin-bottom: 12px; padding: 10px 12px; flex-direction: column; align-items: stretch;">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
           <div style="min-width: 0; flex: 1;">
             <input type="file" id="postFileAttachment" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" multiple hidden>
-            <button class="secondary-btn" type="button" id="choosePostFileBtn">Pilih File (Banyak)</button>
-            <span class="settings-hint" id="postFileLabel" style="display: block; margin-top: 4px;">Format: JPG, PNG, WebP, MP4 (Maksimal 10MB per file)</span>
+            <button class="secondary-btn" type="button" id="choosePostFileBtn">Pilih File</button>
+            <span class="settings-hint" id="postFileLabel" style="display: block; margin-top: 4px;">(Maksimal 10MB per file)</span>
           </div>
           <button class="secondary-btn" type="button" id="clearPostFileBtn" hidden style="color: #b42318; border-color: #f1c4c4;">Hapus Semua</button>
         </div>
@@ -422,23 +425,14 @@
         <div class="admin-stats" id="adminStatsGrid"></div>
         <form class="admin-site-form" id="adminSiteSettingsForm">
           <h3>Pengaturan Tampilan & Akses Website</h3>
-          <div class="settings-grid">
-            <div>
-              <label class="field-label" for="adminWelcomeBadge">Label kecil sambutan</label>
-              <input class="field" id="adminWelcomeBadge" type="text" maxlength="60" placeholder="FORUM KOMUNIKASI MAHASISWA UNINDRA">
-            </div>
-            <div>
-              <label class="field-label" for="adminAllowRegister">Pendaftaran akun baru</label>
-              <select class="field" id="adminAllowRegister">
-                <option value="true">Dibuka untuk umum</option>
-                <option value="false">Ditutup sementara</option>
-              </select>
-            </div>
+          <p class="settings-hint" style="margin: 0 0 12px;">Teks kartu sambutan utama dikunci di kode program. Di sini admin hanya mengatur pendaftaran akun baru.</p>
+          <div>
+            <label class="field-label" for="adminAllowRegister">Pendaftaran akun baru</label>
+            <select class="field" id="adminAllowRegister">
+              <option value="true">Dibuka untuk umum</option>
+              <option value="false">Ditutup sementara</option>
+            </select>
           </div>
-          <label class="field-label" for="adminWelcomeSubtitle">Deskripsi sambutan</label>
-          <input class="field" id="adminWelcomeSubtitle" type="text" maxlength="220" placeholder="Tempat berbagi ide, bertanya, dan berdiskusi sesama mahasiswa di Forkumindra.">
-          <label class="field-label" for="adminSiteNotice">Pengumuman teratas website (kosongkan jika tidak ada)</label>
-          <input class="field" id="adminSiteNotice" type="text" maxlength="240" placeholder="Contoh: Pengumpulan tugas besar diperpanjang hingga Jumat pukul 23.59.">
           <div class="modal-actions">
             <button class="primary-btn" type="submit" id="saveSiteSettingsBtn">Simpan Pengaturan Website</button>
           </div>
@@ -745,6 +739,29 @@
       <div class="search-results-list" id="searchResultsList" aria-live="polite"></div>
     </div>
   </div>
+  <div class="modal-backdrop" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="modal ios-install-modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="iosInstallTitle">Pasang Forkumindra di iPhone / iPad</h2>
+          <p class="settings-hint" style="margin: 2px 0 0;">Tambahkan ke Layar Utama agar tampil seperti aplikasi mobile.</p>
+        </div>
+        <button class="close-btn" type="button" id="closeIosInstallModal" aria-label="Tutup">×</button>
+      </div>
+      <ol class="ios-install-steps">
+        <li>Buka halaman Forkumindra di browser <strong>Safari</strong>.</li>
+        <li>Ketuk tombol <strong>Bagikan (Share)</strong> di bilah navigasi Safari.</li>
+        <li>Gulir ke bawah lalu pilih <strong>Tambah ke Layar Utama</strong> (<em>Add to Home Screen</em>), lalu ketuk <strong>Tambah</strong>.</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="primary-btn" type="button" id="ackIosInstallBtn">Mengerti</button>
+      </div>
+    </div>
+  </div>
+  <div class="pwa-offline-banner" id="pwaOfflineBanner" role="status" hidden>
+    <span class="pwa-offline-dot" aria-hidden="true"></span>
+    <span>Mode Offline — Menampilkan tampilan tersimpan.</span>
+  </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto" aria-hidden="true">
     <button class="photo-lightbox-close" id="closePhotoLightbox" type="button" aria-label="Tutup pratinjau foto">×</button>
@@ -770,6 +787,8 @@
       const isDark = theme === "dark";
       const normalized = isDark ? "dark" : "light";
       document.documentElement.dataset.theme = normalized;
+      const themeColorMeta = document.getElementById("themeColorMeta");
+      if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#090a0d" : "#f7f8fa");
       themeToggles.forEach(toggle => {
         toggle.setAttribute("aria-pressed", String(isDark));
         toggle.title = isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap";
@@ -883,9 +902,14 @@
     let activeNotifFilter = "all";
     let activeProfileTab = "posts";
     let notifPollTimer = null;
+    // Ubah teks kartu sambutan hanya lewat codingan di bawah ini (tidak mengikuti database)
+    const STATIC_WELCOME_CONFIG = Object.freeze({
+      badge: "Forum Komunikasi Mahasiswa Unindra",
+      subtitle: "Tempat berbagi ide, bertanya, dan berdiskusi sesama mahasiswa di Forkumindra."
+    });
     let siteSettings = {
-      welcome_badge: "FORUM KOMUNIKASI MAHASISWA UNINDRA",
-      welcome_subtitle: "Tempat berbagi ide, bertanya, dan berdiskusi sesama mahasiswa di Forkumindra.",
+      welcome_badge: STATIC_WELCOME_CONFIG.badge,
+      welcome_subtitle: STATIC_WELCOME_CONFIG.subtitle,
       site_notice: "",
       allow_registration: true
     };
@@ -1003,18 +1027,15 @@
     function applySiteSettings(settingsObj) {
       if (settingsObj) {
         siteSettings = {
-          welcome_badge: settingsObj.welcome_badge || "FORUM KOMUNIKASI MAHASISWA UNINDRA",
-          welcome_subtitle: settingsObj.welcome_subtitle || "Tempat berbagi ide, bertanya, dan berdiskusi sesama mahasiswa di Forkumindra.",
-          site_notice: settingsObj.site_notice || "",
+          welcome_badge: STATIC_WELCOME_CONFIG.badge,
+          welcome_subtitle: STATIC_WELCOME_CONFIG.subtitle,
+          site_notice: "",
           allow_registration: settingsObj.allow_registration !== false
         };
       }
-      welcomeBadge.textContent = siteSettings.welcome_badge;
-      welcomeSubtitle.textContent = siteSettings.welcome_subtitle;
-      if (siteSettings.site_notice) {
-        siteNoticeBanner.innerHTML = `<strong>📢 Pengumuman:</strong> <span>${escapeHTML(siteSettings.site_notice)}</span>`;
-        siteNoticeBanner.hidden = false;
-      } else {
+      welcomeBadge.textContent = STATIC_WELCOME_CONFIG.badge;
+      welcomeSubtitle.textContent = STATIC_WELCOME_CONFIG.subtitle;
+      if (siteNoticeBanner) {
         siteNoticeBanner.hidden = true;
         siteNoticeBanner.innerHTML = "";
       }
@@ -1430,21 +1451,25 @@
                 <div class="post-user ${isAnon ? "" : "author-link-trigger"}" ${isAnon ? "" : `data-author-id="${postAuthorId}" data-author-name="${escapeHTML(authorName)}" data-author-avatar="${escapeHTML(post.avatar || "")}" title="Lihat profil ${escapeHTML(authorName)}"`}>
                   <strong>${escapeHTML(authorName)}</strong>
                   ${isAnon ? '<span class="anon-pill">Anonim</span>' : renderForumRoleBadgeHTML(getUserRole(postAuthorId, false, post.username || ""))}
-                  <span class="post-meta-dot" aria-hidden="true">·</span>
-                  <span class="post-time">${escapeHTML(post.time || "Baru saja")}</span>
+                  <span class="post-time-wrap">
+                    <span class="post-meta-dot" aria-hidden="true">·</span>
+                    <span class="post-time">${escapeHTML(post.time || "Baru saja")}</span>
+                  </span>
                 </div>
-                <span class="category-pill">#${escapeHTML(post.category)}</span>
-                ${(() => {
-                  const isOwner = Boolean(currentUserId && String(post.userId || "").toLowerCase() === String(currentUserId || "").toLowerCase());
-                  if (!currentIsAdmin && !isOwner) return "";
-                  return `
-                    <div class="post-admin-actions">
-                      ${currentIsAdmin ? `<button class="admin-action-btn" data-action="pin-post" type="button">${post.pinned ? "Lepas" : "Semat"}</button>` : ""}
-                      <button class="admin-action-btn" data-action="edit-post" type="button">Edit</button>
-                      <button class="admin-delete-btn" data-action="delete-post" type="button" aria-label="Hapus postingan">Hapus</button>
-                    </div>
-                  `;
-                })()}
+                <div class="post-head-meta">
+                  <span class="category-pill">#${escapeHTML(post.category)}</span>
+                  ${(() => {
+                    const isOwner = Boolean(currentUserId && String(post.userId || "").toLowerCase() === String(currentUserId || "").toLowerCase());
+                    if (!currentIsAdmin && !isOwner) return "";
+                    return `
+                      <div class="post-admin-actions">
+                        ${currentIsAdmin ? `<button class="admin-action-btn" data-action="pin-post" type="button">${post.pinned ? "Lepas" : "Semat"}</button>` : ""}
+                        <button class="admin-action-btn" data-action="edit-post" type="button">Edit</button>
+                        <button class="admin-delete-btn" data-action="delete-post" type="button" aria-label="Hapus postingan">Hapus</button>
+                      </div>
+                    `;
+                  })()}
+                </div>
               </div>
               ${realAnonAuthor ? `
                 <div class="anon-admin-reveal-wrap">
@@ -1495,8 +1520,13 @@
                         ${renderAvatarHTML(comment.avatar)}
                       </div>
                       <div class="comment-body">
-                        <strong class="author-link-trigger" data-author-id="${comment.userId || ''}" data-author-name="${escapeHTML(comment.name === "Kamu" ? currentUser : comment.name)}" data-author-avatar="${escapeHTML(comment.avatar || '')}" style="cursor: pointer;">${escapeHTML(comment.name === "Kamu" ? currentUser : comment.name)}</strong> ${renderForumRoleBadgeHTML(getUserRole(comment.userId || "", false, comment.username || ""))}
-                        <time class="comment-time" data-relative-time="${escapeHTML(comment.createdAt || "")}" datetime="${escapeHTML(comment.createdAt || "")}" title="${comment.createdAt ? escapeHTML(new Date(comment.createdAt).toLocaleString("id-ID")) : ""}">${escapeHTML(formatRelativeTime(comment.createdAt))}</time>
+                        <div class="comment-head">
+                          <div class="comment-author">
+                            <strong class="author-link-trigger" data-author-id="${comment.userId || ''}" data-author-name="${escapeHTML(comment.name === "Kamu" ? currentUser : comment.name)}" data-author-avatar="${escapeHTML(comment.avatar || '')}" style="cursor: pointer;">${escapeHTML(comment.name === "Kamu" ? currentUser : comment.name)}</strong>
+                            ${renderForumRoleBadgeHTML(getUserRole(comment.userId || "", false, comment.username || ""))}
+                          </div>
+                          <time class="comment-time" data-relative-time="${escapeHTML(comment.createdAt || "")}" datetime="${escapeHTML(comment.createdAt || "")}" title="${comment.createdAt ? escapeHTML(new Date(comment.createdAt).toLocaleString("id-ID")) : ""}">${escapeHTML(formatRelativeTime(comment.createdAt))}</time>
+                        </div>
                         <p>${escapeHTML(comment.text)}</p>
                       </div>
                       ${(() => {
@@ -2186,7 +2216,7 @@
         postAttachmentPreview.innerHTML = "";
         postAttachmentPreview.hidden = true;
         if (clearPostFileBtn) clearPostFileBtn.hidden = true;
-        if (postFileLabel) postFileLabel.textContent = "Format: JPG, PNG, WebP, MP4 (Maksimal 10MB per file)";
+        if (postFileLabel) postFileLabel.textContent = "(Maksimal 10MB per file)";
         return;
       }
       postAttachmentPreview.hidden = false;
@@ -2837,9 +2867,6 @@
         <div class="admin-stat"><strong>${Number(stats.active_sessions_count || 0)}</strong><span>Sesi Aktif</span></div>
       `;
 
-      document.getElementById("adminWelcomeBadge").value = settings.welcome_badge || "";
-      document.getElementById("adminWelcomeSubtitle").value = settings.welcome_subtitle || "";
-      document.getElementById("adminSiteNotice").value = settings.site_notice || "";
       document.getElementById("adminAllowRegister").value = settings.allow_registration === false ? "false" : "true";
 
       adminSessionsList.innerHTML = sessions.length ? sessions.map(sess => `
@@ -3105,9 +3132,9 @@
       try {
         const { data, error } = await supabaseClient.rpc("admin_update_site_settings", {
           p_token: getSessionToken(),
-          p_welcome_badge: document.getElementById("adminWelcomeBadge").value.trim(),
-          p_welcome_subtitle: document.getElementById("adminWelcomeSubtitle").value.trim(),
-          p_site_notice: document.getElementById("adminSiteNotice").value.trim(),
+          p_welcome_badge: STATIC_WELCOME_CONFIG.badge,
+          p_welcome_subtitle: STATIC_WELCOME_CONFIG.subtitle,
+          p_site_notice: "",
           p_allow_registration: document.getElementById("adminAllowRegister").value === "true"
         });
         if (error) throw error;
@@ -4155,6 +4182,31 @@
       }
     }
 
+    function clearActiveChatPartner() {
+      activeChatPartner = null;
+      chatMessages = [];
+      const avatarEl = document.getElementById("chatPartnerAvatar");
+      const nameEl = document.getElementById("chatPartnerName");
+      const handleEl = document.getElementById("chatPartnerHandle");
+      const profileBtn = document.getElementById("chatPartnerProfileBtn");
+      const composerForm = document.getElementById("chatComposerForm");
+      const chatLayout = document.querySelector(".chat-layout");
+      const chatSearchEl = document.getElementById("chatSearchInput");
+
+      if (nameEl) nameEl.textContent = "Pilih percakapan";
+      if (handleEl) handleEl.textContent = "Pilih kontak untuk mengobrol";
+      if (avatarEl) {
+        const nextAvatarEl = renderAvatarNode(avatarEl, "FK", "", "");
+        if (nextAvatarEl) nextAvatarEl.id = "chatPartnerAvatar";
+      }
+      if (profileBtn) profileBtn.style.display = "none";
+      if (composerForm) composerForm.style.display = "none";
+      if (chatLayout) chatLayout.classList.remove("thread-active");
+
+      renderChatContacts(chatSearchEl ? chatSearchEl.value : "");
+      renderChatMessages();
+    }
+
     function selectChatPartner(partner) {
       activeChatPartner = partner;
       chatMessages = [];
@@ -4162,20 +4214,25 @@
       const avatarEl = document.getElementById("chatPartnerAvatar");
       const nameEl = document.getElementById("chatPartnerName");
       const handleEl = document.getElementById("chatPartnerHandle");
+      const profileBtn = document.getElementById("chatPartnerProfileBtn");
+      const composerForm = document.getElementById("chatComposerForm");
       const chatLayout = document.querySelector(".chat-layout");
+      const chatSearchEl = document.getElementById("chatSearchInput");
 
       if (nameEl) nameEl.textContent = partner.name || "Teman";
       if (handleEl) handleEl.textContent = `@${partner.username || normalizeUsername(partner.name || "teman")}`;
       if (avatarEl) {
-        const nextAvatarEl = renderAvatarNode(avatarEl, partner.initials || initials(partner.name || "TM"), partner.avatar || "", "avatar");
+        const nextAvatarEl = renderAvatarNode(avatarEl, partner.initials || initials(partner.name || "TM"), partner.avatar || "", "");
         if (nextAvatarEl) nextAvatarEl.id = "chatPartnerAvatar";
       }
+      if (profileBtn) profileBtn.style.display = "";
+      if (composerForm) composerForm.style.display = "";
 
       if (chatLayout) {
         chatLayout.classList.add("thread-active");
       }
 
-      renderChatContacts();
+      renderChatContacts(chatSearchEl ? chatSearchEl.value : "");
       loadChatMessages(partner.id);
     }
 
@@ -4189,22 +4246,8 @@
 
       if (partner) {
         selectChatPartner(partner);
-      } else if (!activeChatPartner && chatConversations.length > 0) {
-        const first = chatConversations[0];
-        selectChatPartner({
-          id: first.partner_id,
-          name: first.partner_name,
-          username: first.partner_username,
-          avatar: first.partner_avatar,
-          initials: first.partner_initials
-        });
-      } else if (!activeChatPartner && myFriends.length > 0) {
-        selectChatPartner(myFriends[0]);
-      } else if (activeChatPartner) {
-        selectChatPartner(activeChatPartner);
       } else {
-        renderChatContacts();
-        renderChatMessages();
+        clearActiveChatPartner();
       }
 
       fetchChatConversations(true);
@@ -4225,6 +4268,7 @@
     function closeChatModal() {
       const chatModal = document.getElementById("chatModal");
       if (chatModal) chatModal.classList.remove("show");
+      clearActiveChatPartner();
       syncModalBodyLock();
       syncMobileNavFromOpenPages();
       if (chatPollTimer) {
@@ -4799,11 +4843,8 @@
       document.querySelectorAll(".side-link[data-category]").forEach(button => {
         button.classList.toggle("selected", button.dataset.category === activeCategory);
       });
-      document.querySelectorAll("#feedCategoryChips .chip-btn[data-category]").forEach(button => {
-        button.classList.toggle("selected", button.dataset.category === activeCategory);
-      });
     }
-    document.querySelectorAll(".side-link[data-category], #feedCategoryChips .chip-btn[data-category]").forEach(button => {
+    document.querySelectorAll(".side-link[data-category]").forEach(button => {
       button.addEventListener("click", () => {
         activeCategory = button.dataset.category;
         updateCategoryButtons();
@@ -5164,8 +5205,7 @@
     const chatBackBtn = document.getElementById("chatBackBtn");
     if (chatBackBtn) {
       chatBackBtn.addEventListener("click", () => {
-        const chatLayout = document.querySelector(".chat-layout");
-        if (chatLayout) chatLayout.classList.remove("thread-active");
+        clearActiveChatPartner();
       });
     }
     const chatSearchInput = document.getElementById("chatSearchInput");
@@ -5340,26 +5380,214 @@
     configureIdentityForm("login");
     window.addEventListener("load", () => { setTimeout(hideAppLoadingScreen, 3000); });
     initializeAuth().then(openSharedPostFromUrl);
+
+    // PWA: Manifest & Ikon inline (HTML5 Canvas + JS), Install Prompt, dan Status Koneksi
+    (function initPwaSupport() {
+      const manifestLink = document.getElementById("pwaManifestLink");
+      const appleIconLink = document.getElementById("appleTouchIconLink");
+      const installTopBtn = document.getElementById("pwaInstallTopBtn");
+      const installTopLabel = document.getElementById("pwaInstallTopLabel");
+      const sideInstallBtn = document.getElementById("sideInstallApp");
+      const iosInstallModal = document.getElementById("iosInstallModal");
+      const closeIosInstallBtn = document.getElementById("closeIosInstallModal");
+      const ackIosInstallBtn = document.getElementById("ackIosInstallBtn");
+      const offlineBanner = document.getElementById("pwaOfflineBanner");
+      const BRAND_LOGO_URL = "https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png";
+
+      function drawCanvasIcon(size, img, withPaddingBg) {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return "";
+          if (withPaddingBg) {
+            ctx.fillStyle = "#121316";
+            ctx.fillRect(0, 0, size, size);
+          }
+          if (img) {
+            const pad = withPaddingBg ? Math.round(size * 0.14) : 0;
+            ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+          } else {
+            ctx.fillStyle = "#121316";
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = "#0095f6";
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `800 ${Math.round(size * 0.28)}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("FK", size / 2, size / 2 + size * 0.02);
+          }
+          return canvas.toDataURL("image/png");
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function applyInlineManifest(img) {
+        if (!manifestLink) return;
+        const icon192 = drawCanvasIcon(192, img, false) || BRAND_LOGO_URL;
+        const icon512 = drawCanvasIcon(512, img, false) || BRAND_LOGO_URL;
+        const iconMaskable512 = drawCanvasIcon(512, img, true) || icon512;
+        const iconApple180 = drawCanvasIcon(180, img, true);
+        if (appleIconLink && iconApple180) {
+          appleIconLink.setAttribute("href", iconApple180);
+        }
+
+        const hasHttpOrigin = window.location.protocol === "http:" || window.location.protocol === "https:";
+        const baseRoot = hasHttpOrigin ? `${window.location.origin}/` : "/";
+        const isDark = document.documentElement.dataset.theme === "dark";
+        const manifestData = {
+          id: baseRoot,
+          name: "Forkumindra — Forum Komunikasi Mahasiswa Unindra",
+          short_name: "Forkumindra",
+          description: "Forkumindra (Forum Komunikasi Mahasiswa Unindra) - tempat berbagi ide, bertanya, dan berdiskusi mahasiswa Unindra.",
+          start_url: baseRoot,
+          scope: baseRoot,
+          display: "standalone",
+          orientation: "any",
+          background_color: "#121316",
+          theme_color: isDark ? "#090a0d" : "#f7f8fa",
+          categories: ["education", "social"],
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" },
+            { src: iconMaskable512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+          ]
+        };
+        manifestLink.setAttribute(
+          "href",
+          `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifestData))}`
+        );
+      }
+
+      applyInlineManifest(null);
+      try {
+        const logoImg = new Image();
+        logoImg.crossOrigin = "anonymous";
+        logoImg.onload = () => applyInlineManifest(logoImg);
+        logoImg.src = BRAND_LOGO_URL;
+      } catch (_) {}
+
+      let deferredPwaPrompt = null;
+      const isStandaloneMode = () =>
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+      const isIOSDevice = () => {
+        const ua = (window.navigator.userAgent || "").toLowerCase();
+        const isTouchMac = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+        return /iphone|ipad|ipod/.test(ua) || isTouchMac;
+      };
+
+      function syncPwaInstallUI() {
+        const installed = isStandaloneMode();
+        const canInstall = !installed && (Boolean(deferredPwaPrompt) || isIOSDevice());
+        if (installTopBtn) installTopBtn.hidden = !canInstall;
+        if (sideInstallBtn) sideInstallBtn.hidden = !canInstall;
+        if (installTopLabel) {
+          installTopLabel.textContent = isIOSDevice() && !deferredPwaPrompt ? "Pasang iOS" : "Pasang App";
+        }
+      }
+
+      function openIosInstallModal() {
+        if (!iosInstallModal) return;
+        closeMobileMenu();
+        iosInstallModal.classList.add("show");
+        document.body.classList.add("identity-open");
+      }
+
+      function closeIosInstallModal() {
+        if (!iosInstallModal) return;
+        iosInstallModal.classList.remove("show");
+        syncModalBodyLock();
+      }
+
+      async function handlePwaInstallClick() {
+        if (isStandaloneMode()) {
+          syncPwaInstallUI();
+          return;
+        }
+        if (deferredPwaPrompt) {
+          try {
+            await deferredPwaPrompt.prompt();
+            const choice = await deferredPwaPrompt.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              deferredPwaPrompt = null;
+              syncPwaInstallUI();
+              showToast("Forkumindra sedang dipasang sebagai aplikasi!");
+            }
+          } catch (_) {}
+          return;
+        }
+        if (isIOSDevice()) {
+          openIosInstallModal();
+        }
+      }
+
+      if (installTopBtn) installTopBtn.addEventListener("click", handlePwaInstallClick);
+      if (sideInstallBtn) sideInstallBtn.addEventListener("click", handlePwaInstallClick);
+      if (closeIosInstallBtn) closeIosInstallBtn.addEventListener("click", closeIosInstallModal);
+      if (ackIosInstallBtn) ackIosInstallBtn.addEventListener("click", closeIosInstallModal);
+      if (iosInstallModal) {
+        iosInstallModal.addEventListener("click", event => {
+          if (event.target === iosInstallModal) closeIosInstallModal();
+        });
+      }
+
+      window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredPwaPrompt = event;
+        syncPwaInstallUI();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPwaPrompt = null;
+        syncPwaInstallUI();
+        showToast("Forkumindra berhasil dipasang ke perangkat!");
+      });
+
+      const standaloneQuery = window.matchMedia("(display-mode: standalone)");
+      if (standaloneQuery && typeof standaloneQuery.addEventListener === "function") {
+        standaloneQuery.addEventListener("change", syncPwaInstallUI);
+      }
+
+      function syncOnlineStatus(notifyReconnect) {
+        const online = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
+        if (offlineBanner) offlineBanner.hidden = online;
+        if (online && notifyReconnect) {
+          showToast("Koneksi internet tersambung kembali.");
+        }
+      }
+
+      window.addEventListener("online", () => syncOnlineStatus(true));
+      window.addEventListener("offline", () => syncOnlineStatus(false));
+
+      syncPwaInstallUI();
+      syncOnlineStatus(false);
+    })();
   </script>
 
 
   <style>
     :root {
       color-scheme: light;
-      --bg: #fafafa;
+      --bg: #f7f8fa;
       --surface: #ffffff;
-      --ink: #0f0f10;
-      --muted: #737373;
-      --line: #e8e8ec;
-      --soft: #f3f3f5;
-      --primary: #0f0f10;
-      --primary-dark: #27272a;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: rgba(17, 24, 39, .08);
+      --soft: #f1f3f6;
+      --primary: #111827;
+      --primary-dark: #1f2937;
       --primary-fg: #ffffff;
-      --accent: #0095f6;
-      --heart: #ff3040;
+      --accent: #2563eb;
+      --heart: #e11d48;
       --ig-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      --shadow: 0 1px 4px rgba(0, 0, 0, .04);
-      --radius: 18px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .03);
+      --radius: 14px;
     }
 
     /* App Splash / Loading Screen */
@@ -5420,15 +5648,16 @@
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0c0c0e;
-      --surface: #151518;
-      --ink: #f3f5f7;
-      --muted: #93959c;
-      --line: #26262b;
-      --soft: #1f1f24;
-      --primary: #f3f5f7;
-      --primary-dark: #e4e4e7;
-      --primary-fg: #0f0f10;
+      --bg: #090a0d;
+      --surface: #111318;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --line: rgba(255, 255, 255, .08);
+      --soft: #191c23;
+      --primary: #f3f4f6;
+      --primary-dark: #e5e7eb;
+      --primary-fg: #090a0d;
+      --accent: #3b82f6;
       --shadow: none;
     }
     * { box-sizing: border-box; }
@@ -5441,16 +5670,18 @@
     }
     button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
     [hidden] { display: none !important; }
 
     .topbar {
-      height: 60px; background: rgba(255, 255, 255, .88); border-bottom: 1px solid var(--line);
+      height: 58px; background: rgba(247, 248, 250, .86); border-bottom: 1px solid var(--line);
       display: flex; align-items: center; position: sticky; top: 0; z-index: 25;
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     .topbar-inner {
-      width: min(1200px, calc(100% - 40px)); margin: auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      width: min(1160px, calc(100% - 40px)); margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .menu-toggle {
       display: none; flex: 0 0 36px; width: 36px; height: 36px; flex-direction: column;
@@ -5466,6 +5697,34 @@
     }
     .brand-mark { width: 32px; height: 32px; flex: 0 0 32px; object-fit: contain; border-radius: 8px; }
     .topbar-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; min-width: 0; }
+    .pwa-install-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--ink);
+      padding: 6px 12px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; flex-shrink: 0; transition: background .16s, border-color .16s;
+    }
+    .pwa-install-btn:hover { background: var(--soft); border-color: var(--muted); }
+    .pwa-install-btn svg {
+      width: 15px; height: 15px; fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+    }
+    .ios-install-modal { width: min(420px, 100%); }
+    .ios-install-steps {
+      margin: 14px 0 18px; padding-left: 20px; display: grid; gap: 10px;
+      font-size: 13.5px; line-height: 1.5; color: var(--ink);
+    }
+    .pwa-offline-banner {
+      position: fixed; left: 16px; bottom: 16px; z-index: 75;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      background: #92400e; color: #ffffff;
+      font-size: 12px; font-weight: 650;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+    }
+    .pwa-offline-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #fde68a; flex-shrink: 0;
+    }
     .profile {
       display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px;
       background: var(--surface); color: var(--ink); padding: 4px 12px 4px 4px;
@@ -5494,9 +5753,9 @@
     .post-avatar { object-fit: cover; border: 1px solid var(--line); }
 
     .layout {
-      width: min(1200px, calc(100% - 40px)); margin: 24px auto 64px;
-      display: grid; grid-template-columns: 244px minmax(0, 1fr) 272px;
-      justify-content: center; gap: 24px; align-items: start;
+      width: min(1160px, calc(100% - 40px)); margin: 22px auto 64px;
+      display: grid; grid-template-columns: 232px minmax(0, 1fr) 264px;
+      justify-content: center; gap: 26px; align-items: start;
     }
     .panel {
       background: var(--surface); border: 1px solid var(--line);
@@ -5504,23 +5763,23 @@
     }
 
     .sidebar {
-      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
-      border-radius: 18px; padding: 14px 10px; position: sticky; top: 80px;
+      background: transparent; border: 0; box-shadow: none;
+      border-radius: 0; padding: 2px 0; position: sticky; top: 76px;
       max-height: calc(100vh - 96px); overflow-y: auto; scrollbar-width: none;
     }
     .sidebar::-webkit-scrollbar { display: none; }
     .side-title {
       color: var(--muted); font-size: 11px; letter-spacing: .02em; font-weight: 700;
-      padding: 2px 10px 6px;
+      padding: 4px 10px 6px;
     }
     .side-link {
       display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent;
-      padding: 7.5px 10px; border-radius: 10px; color: var(--muted); font-weight: 600; font-size: 13px; text-align: left;
+      padding: 8px 10px; border-radius: 10px; color: var(--muted); font-weight: 600; font-size: 13px; text-align: left;
       margin: 1px 0; transition: background .15s, color .15s; white-space: nowrap;
     }
     .side-link > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
     .side-link:hover { background: var(--soft); color: var(--ink); }
-    .side-link.selected { background: var(--soft); color: var(--ink); font-weight: 700; }
+    .side-link.selected { background: var(--surface); color: var(--ink); font-weight: 700; box-shadow: var(--shadow); }
     .side-icon {
       width: 19px; height: 19px; flex: 0 0 19px; display: grid; place-items: center;
       color: inherit;
@@ -5532,14 +5791,13 @@
     .side-link.selected .side-icon svg { stroke-width: 2.2; }
     .side-count {
       margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 650;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
-      padding: 1px 7px; line-height: 1.4; font-variant-numeric: tabular-nums;
+      padding: 0 4px; line-height: 1.4; font-variant-numeric: tabular-nums;
     }
-    .side-link.selected .side-count { color: var(--ink); border-color: transparent; background: var(--surface); }
-    .side-divider { height: 1px; background: var(--line); margin: 8px 8px; }
+    .side-link.selected .side-count { color: var(--ink); }
+    .side-divider { height: 1px; background: var(--line); margin: 10px 10px; }
     .mini-card {
-      margin-top: 10px; padding: 11px; border-radius: 13px;
-      background: var(--bg); border: 1px solid var(--line);
+      margin-top: 12px; padding: 12px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
     }
     .mini-card strong { display: block; font-size: 12px; font-weight: 650; margin-bottom: 8px; text-align: center; color: var(--muted); }
     .mini-card button {
@@ -5551,49 +5809,46 @@
 
     .main { min-width: 0; }
     .welcome {
-      position: relative; overflow: hidden; padding: 22px 24px; margin-bottom: 14px;
-      background: var(--surface); border: 1px solid var(--line);
+      position: relative; overflow: hidden; padding: 2px 2px 16px; margin-bottom: 14px;
+      background: transparent; border: 0; border-bottom: 1px solid var(--line);
+      border-radius: 0; box-shadow: none;
     }
     .welcome small {
-      display: block; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .01em;
+      display: block; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em;
     }
     .welcome h1 {
-      font-size: clamp(21px, 2.5vw, 26px); line-height: 1.22; margin: 6px 0;
-      letter-spacing: -.03em; font-weight: 800; text-wrap: balance;
+      font-size: clamp(20px, 2.4vw, 25px); line-height: 1.24; margin: 4px 0 6px;
+      letter-spacing: -.025em; font-weight: 800; text-wrap: balance;
     }
-    .welcome p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 54ch; }
+    .welcome p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 56ch; }
 
     .site-notice {
-      margin: 0 0 14px; padding: 12px 16px; border-radius: 14px;
+      margin: 0 0 14px; padding: 11px 14px; border-radius: 12px;
       background: var(--surface); border-color: var(--line); color: var(--ink);
       font-size: 12.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
 
-    /* Category Filter Bar */
-    .category-chips {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
-      padding: 0 0 14px;
-    }
+    /* Category Filter Chips (Search Modal) */
     .chip-btn {
-      flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-      border-radius: 10px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
-      transition: background .15s, color .15s, border-color .15s; white-space: nowrap;
+      flex: 0 0 auto; border: 1px solid transparent; background: transparent; color: var(--muted);
+      border-radius: 9px; padding: 6px 11px; font-size: 12.5px; font-weight: 600;
+      transition: background .15s, color .15s; white-space: nowrap;
     }
-    .chip-btn:hover { color: var(--ink); background: var(--soft); border-color: var(--line); }
-    .chip-btn.selected { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+    .chip-btn:hover { color: var(--ink); background: var(--soft); }
+    .chip-btn.selected { background: var(--primary); color: var(--primary-fg); font-weight: 700; }
 
     /* Unified Feed Sheet */
-    .threads-sheet { border-radius: 18px; overflow: hidden; padding: 0; }
+    .threads-sheet { border-radius: var(--radius); overflow: hidden; padding: 0; }
     .composer { padding: 16px 20px; margin: 0; border-bottom: 1px solid var(--line); }
     .composer-top { display: flex; align-items: center; gap: 12px; }
     .composer-top .avatar { width: 38px; height: 38px; flex-basis: 38px; }
     .composer-trigger {
-      border: 1px solid var(--line); background: var(--soft); color: var(--muted); text-align: left;
-      padding: 10px 14px; flex: 1; font-size: 13.5px; border-radius: 12px; min-width: 0;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted); text-align: left;
+      padding: 10px 14px; flex: 1; font-size: 13.5px; border-radius: 10px; min-width: 0;
       transition: border-color .15s, color .15s, background .15s;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .composer-trigger:hover { color: var(--ink); border-color: var(--muted); }
+    .composer-trigger:hover { color: var(--ink); border-color: var(--muted); background: var(--surface); }
     .primary-btn {
       border: 0; border-radius: 10px; background: var(--primary); color: var(--primary-fg);
       padding: 10px 18px; font-weight: 700; font-size: 13px; transition: opacity .15s, background .15s;
@@ -5604,17 +5859,19 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 20px; margin: 0; gap: 12px; border-bottom: 1px solid var(--line);
     }
-    .feed-head h2 { font-size: 15px; font-weight: 750; margin: 0; letter-spacing: -.2px; }
+    .feed-head h2 { font-size: 14.5px; font-weight: 750; margin: 0; letter-spacing: -.015em; }
     .sort-select {
-      border: 1px solid var(--line); background: var(--soft); border-radius: 10px;
-      padding: 6px 12px; color: var(--ink); font-size: 12.5px; font-weight: 600; outline: none;
+      border: 1px solid var(--line); background: var(--bg); border-radius: 9px;
+      padding: 6px 11px; color: var(--ink); font-size: 12px; font-weight: 600; outline: none;
     }
 
     /* Post Row */
     .post {
       padding: 18px 20px; margin: 0; border-bottom: 1px solid var(--line);
-      background: transparent; transition: background .18s;
+      background: transparent; transition: background .15s;
     }
+    .post:hover { background: rgba(17, 24, 39, .014); }
+    :root[data-theme="dark"] .post:hover { background: rgba(255, 255, 255, .018); }
     .post:last-child { border-bottom: 0; }
     .thread-pin-label {
       font-size: 11.5px; font-weight: 650; color: var(--muted);
@@ -5631,28 +5888,45 @@
     }
     .post:has(.comments.open) .thread-line { display: block; }
     .thread-content { min-width: 0; }
-    .post-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .post-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px 10px; flex-wrap: wrap;
+    }
     .post-user {
-      min-width: 0; flex: 1; display: inline-flex; align-items: center;
-      gap: 6px; flex-wrap: wrap;
+      min-width: 0; flex: 1 1 auto; display: flex; align-items: center;
+      gap: 4px 6px; flex-wrap: wrap;
     }
-    .post-user strong { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .post-user strong {
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      line-height: 1.3; overflow-wrap: anywhere;
+    }
+    .post-time-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; flex-shrink: 0;
+    }
     .post-meta-dot, .post-time { color: var(--muted); font-size: 12px; }
+    .post-head-meta {
+      display: inline-flex; align-items: center; gap: 6px;
+      flex-wrap: wrap; flex-shrink: 0;
+    }
     .category-pill {
-      padding: 2px 6px; border-radius: 6px; background: var(--soft);
-      color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap;
+      padding: 0; border-radius: 0; background: transparent;
+      color: var(--muted); font-size: 11.5px; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0;
     }
-    .post-admin-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .post-admin-actions { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; flex-shrink: 0; }
     .admin-action-btn {
-      border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px;
-      background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 650;
+      border: 1px solid var(--line); border-radius: 7px; padding: 3px 9px;
+      background: transparent; color: var(--muted); font-size: 11px; font-weight: 600;
+      transition: background .15s, color .15s;
     }
-    .admin-action-btn:hover { background: var(--soft); }
+    .admin-action-btn:hover { background: var(--soft); color: var(--ink); }
     .admin-delete-btn {
-      border: 1px solid #f1c4c4; border-radius: 8px; padding: 4px 10px;
-      background: #fff7f7; color: #b42318; font-size: 11px; font-weight: 650;
+      border: 1px solid rgba(225, 29, 72, .22); border-radius: 7px; padding: 3px 9px;
+      background: transparent; color: #be123c; font-size: 11px; font-weight: 600;
+      transition: background .15s;
     }
-    .admin-delete-btn:hover { background: #feecec; }
+    .admin-delete-btn:hover { background: rgba(225, 29, 72, .08); }
     .post h3 { font-size: 15.5px; font-weight: 700; line-height: 1.38; margin: 7px 0 4px; letter-spacing: -.01em; color: var(--ink); }
     .post-text { font-size: 14px; line-height: 1.55; color: var(--ink); margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .post-image-wrap { position: relative; width: 100%; margin-top: 12px; overflow: hidden; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); max-height: 440px; display: grid; place-items: center; }
@@ -5720,9 +5994,18 @@
     .comment { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0; }
     .comment .avatar { width: 28px; height: 28px; flex-basis: 28px; font-size: 10px; }
     .comment-body { background: var(--soft); border-radius: 12px; padding: 8px 12px; min-width: 0; flex: 1; }
-    .comment-body strong { font-size: 12px; display: inline-block; color: var(--ink); }
-    .comment-time { margin-left: 6px; color: var(--muted); font-size: 10px; white-space: nowrap; }
-    .comment-body p { font-size: 13px; color: var(--ink); margin: 3px 0 0; overflow-wrap: anywhere; }
+    .comment-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 3px 8px; margin-bottom: 3px;
+    }
+    .comment-author {
+      display: inline-flex; align-items: center; flex-wrap: wrap;
+      gap: 3px 6px; min-width: 0;
+    }
+    .comment-body strong { font-size: 12px; display: inline; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+    .comment-body .role-badge { padding: 1px 6px; font-size: 9.5px; line-height: 1.35; }
+    .comment-time { margin-left: 0; color: var(--muted); font-size: 10.5px; white-space: nowrap; line-height: 1.3; flex-shrink: 0; }
+    .comment-body p { font-size: 13px; color: var(--ink); margin: 0; overflow-wrap: anywhere; line-height: 1.45; }
     .comment-delete-btn {
       border: 0; background: transparent; color: #b42318; font-size: 14px; line-height: 1;
       width: 24px; height: 24px; border-radius: 6px; flex: 0 0 24px;
@@ -5751,21 +6034,21 @@
     }
     @keyframes buttonSpin { to { transform: rotate(360deg); } }
 
-    .rightbar { display: grid; gap: 14px; position: sticky; top: 80px; }
+    .rightbar { display: grid; gap: 14px; position: sticky; top: 76px; }
     .right-search-trigger {
       display: flex; align-items: center; gap: 10px; width: 100%;
-      padding: 11px 14px; border-radius: 14px; color: var(--muted);
+      padding: 10px 14px; border-radius: 12px; color: var(--muted);
       font-size: 13px; font-weight: 500; text-align: left;
       transition: border-color .15s, color .15s, background .15s;
     }
-    .right-search-trigger:hover { color: var(--ink); background: var(--soft); }
+    .right-search-trigger:hover { color: var(--ink); border-color: var(--muted); }
     .right-search-trigger svg {
       width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor;
       stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
     .right-search-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .right-card { padding: 16px 18px; }
-    .right-card h3 { font-size: 13.5px; font-weight: 750; margin: 0 0 10px; letter-spacing: -.01em; }
+    .right-card { padding: 15px 17px; }
+    .right-card h3 { font-size: 13px; font-weight: 700; margin: 0 0 8px; letter-spacing: -.01em; color: var(--ink); }
     .topic {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 9px 8px; margin: 0 -8px; border-radius: 10px;
@@ -5813,17 +6096,17 @@
       position: absolute; top: 9px; left: calc(50% + 5px); min-width: 16px; height: 16px;
       padding: 0 4px; border-radius: 999px; background: var(--heart); color: #fff;
       font-size: 9px; font-weight: 800; display: grid; place-items: center;
-      border: 2px solid var(--surface); line-height: 1;
+      border: 2px solid var(--bg); line-height: 1;
     }
 
     /* Modals & Auth */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .56); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(9, 10, 13, .52); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.show { display: flex; }
     .menu-backdrop { display: none; }
     .modal {
       background: var(--surface); color: var(--ink); width: min(510px, 100%); max-height: calc(100vh - 36px); overflow-y: auto;
-      overscroll-behavior: contain; border-radius: 22px; padding: 23px; border: 1px solid var(--line);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      overscroll-behavior: contain; border-radius: 18px; padding: 22px; border: 1px solid var(--line);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, .2);
     }
     .identity-backdrop {
       z-index: 60; align-items: center; padding: 12px 6px; overflow-y: auto;
@@ -5932,7 +6215,7 @@
     .admin-badge { border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 750; background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
     .admin-badge.neutral { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
     .role-badge {
-      display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 8px;
+      display: inline-flex; align-items: center; flex-shrink: 0; border-radius: 999px; padding: 2px 8px;
       font-size: 10px; font-weight: 750; line-height: 1.3; letter-spacing: .1px;
       border: 1px solid var(--line); background: var(--soft); color: var(--muted);
       white-space: nowrap;
@@ -6068,10 +6351,11 @@
       transition: background .15s, border-color .15s;
     }
     .profile-post-item:hover { background: var(--soft); border-color: var(--muted); }
-    .profile-post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .profile-post-author { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .profile-post-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .profile-post-author { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; flex: 1 1 auto; }
     .profile-post-author .avatar { width: 24px; height: 24px; flex-basis: 24px; font-size: 9px; }
-    .profile-post-author strong { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-post-author strong { font-size: 12.5px; overflow-wrap: anywhere; }
+    .profile-post-author .post-time { white-space: nowrap; flex-shrink: 0; }
     .profile-pin-note { font-size: 11px; font-weight: 650; color: var(--muted); margin-bottom: 4px; }
     .profile-post-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; line-height: 1.35; }
     .profile-post-snippet { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; overflow-wrap: anywhere; }
@@ -6181,7 +6465,7 @@
       width: 42px; height: 42px; border-radius: 50%; padding: 0;
       display: grid; place-items: center; flex: 0 0 42px;
     }
-    .chat-send-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.2; }
+    .chat-send-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 
     /* Share Modal */
     .share-modal { width: min(450px, 100%); padding: 22px; }
@@ -6313,20 +6597,20 @@
     body.identity-open { overflow: hidden; }
 
     /* Dark Mode Overrides */
-    :root[data-theme="dark"] .topbar { background: rgba(10, 10, 10, .86); }
+    :root[data-theme="dark"] .topbar { background: rgba(9, 10, 13, .84); }
     :root[data-theme="dark"] .notif-item.unread { background: #1a2230; border-color: #2b3d57; }
     :root[data-theme="dark"] .notif-quote { background: rgba(0, 149, 246, .14); }
     :root[data-theme="dark"] .comment-delete-btn { color: #ffb4ab; }
     :root[data-theme="dark"] .comment-delete-btn:hover { background: #503137; }
-    :root[data-theme="dark"] .danger-btn,
-    :root[data-theme="dark"] .admin-delete-btn { border-color: #704247; background: #3a252a; color: #ffb4ab; }
-    :root[data-theme="dark"] .danger-btn:hover,
-    :root[data-theme="dark"] .admin-delete-btn:hover { background: #503137; }
+    :root[data-theme="dark"] .danger-btn { border-color: #704247; background: #3a252a; color: #ffb4ab; }
+    :root[data-theme="dark"] .danger-btn:hover { background: #503137; }
+    :root[data-theme="dark"] .admin-delete-btn { border-color: rgba(248, 113, 113, .3); background: transparent; color: #fca5a5; }
+    :root[data-theme="dark"] .admin-delete-btn:hover { background: rgba(248, 113, 113, .12); }
 
     /* Anonymous Post Mode */
     .avatar-anon { background: #1f2937; color: #f9fafb; border-color: #374151; }
     .anon-pill {
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap;
       border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 700;
       background: var(--soft); color: var(--muted); border: 1px solid var(--line);
     }
@@ -6390,7 +6674,8 @@
         top: 0;
         flex: 0 0 auto;
         width: 100%;
-        min-height: 60px;
+        min-height: 56px;
+        height: 56px;
         z-index: 35;
       }
       .app-scroll {
@@ -6404,18 +6689,19 @@
       }
       .topbar-inner { gap: 12px; }
       .menu-toggle { display: flex; }
-      .layout { grid-template-columns: minmax(0, 640px); margin: 18px auto 28px; }
+      .layout { width: min(680px, calc(100% - 32px)); grid-template-columns: minmax(0, 1fr); margin: 16px auto 28px; }
       .sidebar {
-        display: none; position: fixed; top: 68px; left: 12px; z-index: 42;
-        width: min(290px, calc(100vw - 24px)); max-height: calc(100vh - 140px); overflow-y: auto;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 12px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, .24);
+        display: none; position: fixed; top: 64px; left: 12px; z-index: 42;
+        width: min(290px, calc(100vw - 24px)); max-height: calc(100vh - 136px); overflow-y: auto;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, .2);
       }
       @supports (height: 100dvh) {
-        .sidebar { max-height: calc(100dvh - 140px); }
+        .sidebar { max-height: calc(100dvh - 136px); }
       }
       .sidebar.open { display: block; }
-      .menu-backdrop { position: fixed; inset: 60px 0 0; z-index: 40; background: rgba(0, 0, 0, .48); }
+      .sidebar .side-link.selected { background: var(--soft); box-shadow: none; }
+      .menu-backdrop { position: fixed; inset: 56px 0 0; z-index: 40; background: rgba(9, 10, 13, .42); }
       .menu-backdrop.show { display: block; }
       .rightbar { position: static; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
       .right-search-trigger { display: none; }
@@ -6423,14 +6709,14 @@
         position: relative; flex: 0 0 auto;
         display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center;
         width: 100%; z-index: 35;
-        height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-        background: rgba(255, 255, 255, .94);
-        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+        background: rgba(247, 248, 250, .92);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         border-top: 1px solid var(--line);
       }
-      :root[data-theme="dark"] .mobile-bottom-nav { background: rgba(16, 16, 18, .94); }
+      :root[data-theme="dark"] .mobile-bottom-nav { background: rgba(9, 10, 13, .92); }
       .mobile-page-view {
-        top: 60px; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); left: 0;
+        top: 56px; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); left: 0;
         z-index: 30; padding: 0; background: var(--bg); backdrop-filter: none;
         align-items: stretch; justify-content: center; overflow: hidden;
       }
@@ -6447,6 +6733,8 @@
       .mobile-page-view .profile-feed {
         max-height: none; overflow-y: visible; padding-right: 0;
       }
+      .role-badge, .anon-pill { padding: 1.5px 7px; font-size: 9.5px; line-height: 1.3; }
+      .comment-body .role-badge { padding: 1px 6px; font-size: 9px; line-height: 1.3; }
       .toast { bottom: 76px; }
     }
     @media (max-width: 640px) {
@@ -6461,7 +6749,8 @@
     @media (min-width: 861px) and (max-width: 1024px) {
       .layout {
         width: min(960px, calc(100% - 32px));
-        grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 248px);
+        gap: 20px;
         align-items: start;
       }
       .rightbar { grid-column: auto; }
@@ -6471,26 +6760,35 @@
       .profile { padding: 3px; }
     }
     @media (max-width: 650px) {
-      .topbar { height: 56px; min-height: 56px; }
+      .topbar { height: 54px; min-height: 54px; }
       .topbar-inner { width: min(100% - 24px, 640px); gap: 10px; }
-      .layout { width: min(100% - 20px, 600px); margin: 14px auto 24px; display: block; }
+      .layout { width: min(100% - 20px, 600px); margin: 12px auto 24px; display: block; }
       .rightbar { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
-      .sidebar { top: 66px; left: 10px; width: min(280px, calc(100vw - 20px)); }
+      .sidebar { top: 62px; left: 10px; width: min(280px, calc(100vw - 20px)); }
       @supports (height: 100dvh) {
         .modal { max-height: calc(100dvh - 24px); }
       }
-      .mobile-page-view { top: 56px; }
+      .mobile-page-view { top: 54px; }
       .mobile-page-view > .modal { max-height: 100%; height: 100%; padding: 16px 14px 24px; }
       .mobile-page-view > .chat-modal { padding: 0; }
-      .menu-backdrop { inset: 56px 0 0; }
-      .welcome { padding: 16px 18px; }
-      .category-chips { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; -ms-overflow-style: none; }
-      .category-chips::-webkit-scrollbar { display: none; }
+      .menu-backdrop { inset: 54px 0 0; }
+      .welcome { padding: 2px 2px 14px; margin-bottom: 12px; }
       .composer { padding: 14px 16px; }
       .composer-top { gap: 10px; }
-      .composer-trigger { padding: 8px 12px; font-size: 13px; }
+      .composer-trigger { padding: 9px 12px; font-size: 13px; }
       .feed-head { padding: 11px 16px; }
       .post { padding: 14px 16px; }
+      .post-head { flex-direction: column; align-items: stretch; gap: 7px; }
+      .post-user { width: 100%; gap: 4px 6px; }
+      .post-head-meta {
+        width: 100%; display: flex; align-items: center;
+        justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      }
+      .post-admin-actions { margin-left: auto; }
+      .admin-action-btn, .admin-delete-btn { padding: 4px 9px; font-size: 11px; white-space: nowrap; }
+      .comment-body { padding: 8px 10px; }
+      .comment-head { gap: 2px 6px; }
+      .profile-post-head { flex-wrap: wrap; gap: 6px; }
       .thread-pin-label { margin-left: 48px; }
       .thread-row { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
       .thread-gutter .avatar { width: 36px; height: 36px; flex-basis: 36px; }
@@ -6507,10 +6805,14 @@
       .identity-form { padding: 22px 18px; }
       .identity-description { font-size: 13px; }
     }
+    @media (max-width: 1024px) {
+      .pwa-offline-banner { bottom: calc(70px + env(safe-area-inset-bottom)); left: 12px; }
+    }
     @media (max-width: 390px) {
       .topbar-inner { width: calc(100% - 20px); gap: 6px; }
       .brand { gap: 8px; font-size: 17px; }
       .brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
+      .pwa-install-btn { padding: 5px 10px; font-size: 11px; }
       .theme-toggle, .notif-btn { width: 34px; height: 34px; flex-basis: 34px; }
       .action-btn { margin-right: 4px; padding: 6px 8px; margin-left: -8px; }
     }
