@@ -9,24 +9,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Forkumindra">
   <link rel="manifest" id="pwaManifestLink" href="">
-  <link rel="apple-touch-icon" id="appleTouchIconLink" sizes="180x180" href="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
-  <link rel="icon" type="image/png" href="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
+  <link rel="apple-touch-icon" id="appleTouchIconLink" sizes="180x180" href="">
+  <link rel="icon" id="faviconLink" type="image/png" href="">
   <meta name="description" content="Forkumindra (Forum Komunikasi Mahasiswa Unindra) - tempat berbagi ide, bertanya, dan berdiskusi mahasiswa Unindra.">
   <title>Forkumindra — Forum Komunikasi Mahasiswa Unindra</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://forkumindra.web.id/">
   <meta property="og:title" content="Forkumindra — Forum Komunikasi Mahasiswa Unindra">
   <meta property="og:description" content="Forkumindra (Forum Komunikasi Mahasiswa Unindra) - tempat berbagi ide, bertanya, dan berdiskusi mahasiswa Unindra.">
-  <meta property="og:image" content="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
-  <meta property="og:image:secure_url" content="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="Logo Forkumindra">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Forkumindra — Forum Komunikasi Mahasiswa Unindra">
   <meta name="twitter:description" content="Forkumindra (Forum Komunikasi Mahasiswa Unindra) - tempat berbagi ide, bertanya, dan berdiskusi mahasiswa Unindra.">
-  <meta name="twitter:image" content="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +28,7 @@
   <!-- App Splash / Loading Screen -->
   <div class="app-loading-screen" id="appLoadingScreen" aria-label="Memuat Forkumindra">
     <div class="loading-inner">
-      <img class="loading-logo" src="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png" alt="Logo Forkumindra">
+      <img class="loading-logo" id="loadingBrandLogo" alt="Logo Forkumindra" hidden>
       <h1 class="loading-title">Forkumindra</h1>
       <p class="loading-subtitle">Forum Komunikasi Mahasiswa Unindra</p>
     </div>
@@ -44,7 +37,7 @@
   <div class="app-shell">
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#" aria-label="Forkumindra beranda"><img class="brand-mark" src="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png" alt="Logo Forkumindra">Forkumindra</a>
+      <a class="brand" href="#" aria-label="Forkumindra beranda"><img class="brand-mark" id="topbarBrandLogo" alt="Logo Forkumindra" hidden>Forkumindra</a>
       <div class="topbar-actions">
         <button class="pwa-install-btn" id="pwaInstallTopBtn" type="button" hidden aria-label="Pasang aplikasi Forkumindra">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -214,7 +207,7 @@
         </span>
       </button>
       <div class="identity-brand">
-        <img src="https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png" alt="Logo Forkumindra">
+        <img id="identityBrandLogo" alt="Logo Forkumindra" hidden>
         <strong>Forkumindra</strong>
         <span class="identity-brand-sub">Forum Komunikasi Mahasiswa Unindra</span>
       </div>
@@ -425,7 +418,24 @@
         <div class="admin-stats" id="adminStatsGrid"></div>
         <form class="admin-site-form" id="adminSiteSettingsForm">
           <h3>Pengaturan Tampilan & Akses Website</h3>
-          <p class="settings-hint" style="margin: 0 0 12px;">Teks kartu sambutan utama dikunci di kode program. Di sini admin hanya mengatur pendaftaran akun baru.</p>
+          <p class="settings-hint" style="margin: 0 0 12px;">Teks kartu sambutan utama dikunci di kode program. Logo website, ikon PWA, dan pendaftaran akun dikelola dari database Supabase.</p>
+          <div class="avatar-editor" style="margin-bottom: 12px; padding: 12px;">
+            <div class="admin-logo-preview-box" id="adminLogoPreviewBox">
+              <img id="adminLogoPreviewImg" alt="Preview Logo Forkumindra" hidden>
+              <span id="adminLogoEmptyText">Belum ada logo</span>
+            </div>
+            <div class="avatar-meta">
+              <strong>Logo Website & PWA</strong>
+              <span style="margin-bottom: 8px;">Otomatis dipakai untuk header, splash screen, login, favicon, dan ikon aplikasi PWA.</span>
+              <div class="avatar-actions">
+                <input type="file" id="adminLogoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+                <button class="secondary-btn" type="button" id="adminChooseLogoBtn">Upload Logo</button>
+                <button class="secondary-btn" type="button" id="adminClearLogoBtn">Hapus Logo</button>
+              </div>
+            </div>
+          </div>
+          <label class="field-label" for="adminLogoUrlInput">Atau URL logo dari Supabase Storage (opsional)</label>
+          <input class="field" id="adminLogoUrlInput" type="url" placeholder="https://...supabase.co/storage/v1/object/public/..." autocomplete="off">
           <div>
             <label class="field-label" for="adminAllowRegister">Pendaftaran akun baru</label>
             <select class="field" id="adminAllowRegister">
@@ -578,6 +588,7 @@
       <div class="settings-tabs notif-tabs" role="tablist" aria-label="Filter aktivitas">
         <button class="settings-tab active" type="button" role="tab" aria-selected="true" data-notif-filter="all">Semua</button>
         <button class="settings-tab" type="button" role="tab" aria-selected="false" data-notif-filter="unread">Belum Dibaca</button>
+        <button class="settings-tab" type="button" role="tab" aria-selected="false" data-notif-filter="friend">Pertemanan</button>
         <button class="settings-tab" type="button" role="tab" aria-selected="false" data-notif-filter="like">Suka</button>
         <button class="settings-tab" type="button" role="tab" aria-selected="false" data-notif-filter="comment">Komentar</button>
       </div>
@@ -911,8 +922,14 @@
       welcome_badge: STATIC_WELCOME_CONFIG.badge,
       welcome_subtitle: STATIC_WELCOME_CONFIG.subtitle,
       site_notice: "",
+      logo_url: "",
       allow_registration: true
     };
+    const BRAND_LOGO_CACHE_KEY = "rk_site_logo_url";
+    let currentBrandLogoUrl = "";
+    let pendingAdminLogoFile = null;
+    let pendingAdminLogoDataUrl = "";
+    let pendingAdminLogoCleared = false;
     let pendingAvatarFile = null;
     let pendingAvatarObjectUrl = "";
     let pendingRemoveAvatar = false;
@@ -927,6 +944,8 @@
     let viewingProfileData = null;
     let myFriends = [];
     let myFriendIds = new Set();
+    let myPendingOutgoingFriendIds = new Set();
+    let myPendingIncomingFriendIds = new Set();
     let myRepostIds = new Set();
     let postRepostCounts = new Map();
     let activeChatPartner = null;
@@ -1024,14 +1043,71 @@
       showToast(message);
     }
 
+    function isSafeBrandLogoUrl(rawUrl) {
+      const value = String(rawUrl || "").trim();
+      if (!value) return "";
+      if (/^https?:\/\//i.test(value)) return value;
+      if (/^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+      return "";
+    }
+
+    function applyBrandLogo(rawUrl, persistCache = true) {
+      const safeUrl = isSafeBrandLogoUrl(rawUrl);
+      currentBrandLogoUrl = safeUrl;
+      siteSettings.logo_url = safeUrl;
+      if (persistCache) {
+        try {
+          if (safeUrl) localStorage.setItem(BRAND_LOGO_CACHE_KEY, safeUrl);
+          else localStorage.removeItem(BRAND_LOGO_CACHE_KEY);
+        } catch (_) {}
+      }
+      ["loadingBrandLogo", "topbarBrandLogo", "identityBrandLogo"].forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        if (safeUrl) {
+          if (img.getAttribute("src") !== safeUrl) img.setAttribute("src", safeUrl);
+          img.hidden = false;
+        } else {
+          img.removeAttribute("src");
+          img.hidden = true;
+        }
+      });
+      const faviconLink = document.getElementById("faviconLink");
+      const appleIconLink = document.getElementById("appleTouchIconLink");
+      if (faviconLink) {
+        if (safeUrl) faviconLink.setAttribute("href", safeUrl);
+        else faviconLink.removeAttribute("href");
+      }
+      if (appleIconLink) {
+        if (safeUrl) appleIconLink.setAttribute("href", safeUrl);
+        else appleIconLink.removeAttribute("href");
+      }
+      if (typeof window.syncPwaBrandLogo === "function") {
+        window.syncPwaBrandLogo();
+      }
+    }
+
+    try {
+      const cachedLogo = localStorage.getItem(BRAND_LOGO_CACHE_KEY);
+      if (cachedLogo) applyBrandLogo(cachedLogo, false);
+    } catch (_) {}
+
     function applySiteSettings(settingsObj) {
       if (settingsObj) {
+        const hasNonEmptyLogo = Boolean(isSafeBrandLogoUrl(settingsObj.logo_url || settingsObj.site_logo || ""));
+        const nextLogo = hasNonEmptyLogo
+          ? (settingsObj.logo_url || settingsObj.site_logo || "")
+          : (settingsObj._fromBranding ? "" : currentBrandLogoUrl);
         siteSettings = {
           welcome_badge: STATIC_WELCOME_CONFIG.badge,
           welcome_subtitle: STATIC_WELCOME_CONFIG.subtitle,
           site_notice: "",
+          logo_url: isSafeBrandLogoUrl(nextLogo),
           allow_registration: settingsObj.allow_registration !== false
         };
+        if (hasNonEmptyLogo || settingsObj._fromBranding) {
+          applyBrandLogo(nextLogo, true);
+        }
       }
       welcomeBadge.textContent = STATIC_WELCOME_CONFIG.badge;
       welcomeSubtitle.textContent = STATIC_WELCOME_CONFIG.subtitle;
@@ -1043,12 +1119,20 @@
 
     async function loadSiteSettings() {
       try {
-        const { data, error } = await supabaseClient
-          .from("site_settings")
-          .select("*")
-          .limit(1);
-        if (!error && Array.isArray(data) && data.length > 0) {
-          applySiteSettings(data[0]);
+        const [brandingRes, settingsRes] = await Promise.all([
+          supabaseClient.from("site_branding").select("logo_url").eq("id", 1).maybeSingle(),
+          supabaseClient.from("site_settings").select("*").limit(1)
+        ]);
+        if (!brandingRes.error && brandingRes.data) {
+          applyBrandLogo(brandingRes.data.logo_url || "", true);
+        } else if (!settingsRes.error && Array.isArray(settingsRes.data) && settingsRes.data.length > 0) {
+          const row = settingsRes.data[0];
+          if (Object.prototype.hasOwnProperty.call(row, "logo_url")) {
+            applyBrandLogo(row.logo_url || "", true);
+          }
+        }
+        if (!settingsRes.error && Array.isArray(settingsRes.data) && settingsRes.data.length > 0) {
+          applySiteSettings(settingsRes.data[0]);
         }
       } catch (_) {}
     }
@@ -1709,6 +1793,8 @@
       lastKnownUnreadCount = null;
       myFriends = [];
       myFriendIds = new Set();
+      myPendingOutgoingFriendIds = new Set();
+      myPendingIncomingFriendIds = new Set();
       myRepostIds = new Set();
       activeChatPartner = null;
       chatMessages = [];
@@ -1791,16 +1877,18 @@
           }
         }, 120000);
 
+        const siteSettingsPromise = loadSiteSettings();
         const token = getSessionToken();
         if (!token) {
           updateGuestDisplay();
-          await initializePosts();
+          await Promise.all([siteSettingsPromise, initializePosts()]);
           return;
         }
 
-        const { data: userObj, error } = await supabaseClient.rpc("get_session_user", {
-          p_token: token
-        });
+        const [{ data: userObj, error }] = await Promise.all([
+          supabaseClient.rpc("get_session_user", { p_token: token }),
+          siteSettingsPromise
+        ]);
         if (error || !userObj) {
           if (error) console.error("Gagal memeriksa sesi akun:", error);
           setSessionToken("");
@@ -2868,6 +2956,15 @@
       `;
 
       document.getElementById("adminAllowRegister").value = settings.allow_registration === false ? "false" : "true";
+      const dbLogoUrl = isSafeBrandLogoUrl(currentBrandLogoUrl || settings.logo_url || "");
+      pendingAdminLogoFile = null;
+      pendingAdminLogoDataUrl = "";
+      pendingAdminLogoCleared = false;
+      const logoUrlInput = document.getElementById("adminLogoUrlInput");
+      if (logoUrlInput) {
+        logoUrlInput.value = /^https?:\/\//i.test(dbLogoUrl) ? dbLogoUrl : "";
+      }
+      syncAdminLogoPreview(dbLogoUrl);
 
       adminSessionsList.innerHTML = sessions.length ? sessions.map(sess => `
         <div class="admin-card">
@@ -2990,7 +3087,8 @@
         const [dashRes, anonRes] = await Promise.all([
           supabaseClient.rpc("admin_get_dashboard", { p_token: token }),
           supabaseClient.rpc("get_anonymous_post_authors", { p_token: token }),
-          loadUserRoles()
+          loadUserRoles(),
+          loadSiteSettings()
         ]);
         if (dashRes.error) throw dashRes.error;
         adminDashboardData = dashRes.data;
@@ -3124,12 +3222,152 @@
       editingAdminUserId = "";
     });
 
+    function syncAdminLogoPreview(logoUrl) {
+      const previewImg = document.getElementById("adminLogoPreviewImg");
+      const emptyText = document.getElementById("adminLogoEmptyText");
+      const safeUrl = isSafeBrandLogoUrl(logoUrl);
+      if (previewImg) {
+        if (safeUrl) {
+          previewImg.src = safeUrl;
+          previewImg.hidden = false;
+        } else {
+          previewImg.removeAttribute("src");
+          previewImg.hidden = true;
+        }
+      }
+      if (emptyText) emptyText.hidden = Boolean(safeUrl);
+    }
+
+    async function resizeBrandLogoImage(file) {
+      if (file.type === "image/svg+xml") {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("Gagal membaca file SVG."));
+          reader.readAsDataURL(file);
+        });
+        return { dataUrl, blob: file, ext: "svg", contentType: "image/svg+xml" };
+      }
+      const rawDataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Gagal membaca file logo."));
+        reader.readAsDataURL(file);
+      });
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("File bukan gambar yang valid."));
+        img.src = rawDataUrl;
+      });
+      const size = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const scale = Math.min(size / image.width, size / image.height);
+      const drawW = Math.max(1, Math.round(image.width * scale));
+      const drawH = Math.max(1, Math.round(image.height * scale));
+      const drawX = Math.round((size - drawW) / 2);
+      const drawY = Math.round((size - drawH) / 2);
+      ctx.drawImage(image, drawX, drawY, drawW, drawH);
+      const dataUrl = canvas.toDataURL("image/png");
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      return { dataUrl, blob: blob || file, ext: "png", contentType: "image/png" };
+    }
+
+    const adminLogoFileInput = document.getElementById("adminLogoFileInput");
+    const adminLogoUrlInput = document.getElementById("adminLogoUrlInput");
+    const adminChooseLogoBtn = document.getElementById("adminChooseLogoBtn");
+    const adminClearLogoBtn = document.getElementById("adminClearLogoBtn");
+    if (adminChooseLogoBtn && adminLogoFileInput) {
+      adminChooseLogoBtn.addEventListener("click", () => adminLogoFileInput.click());
+      adminLogoFileInput.addEventListener("change", async () => {
+        const file = adminLogoFileInput.files && adminLogoFileInput.files[0];
+        if (!file) return;
+        if (!/^image\/(png|jpeg|webp|svg\+xml)$/i.test(file.type)) {
+          showToast("Gunakan file logo PNG, JPG, WEBP, atau SVG.");
+          adminLogoFileInput.value = "";
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          showToast("Ukuran file logo maksimal 5 MB.");
+          adminLogoFileInput.value = "";
+          return;
+        }
+        try {
+          const processed = await resizeBrandLogoImage(file);
+          pendingAdminLogoFile = processed;
+          pendingAdminLogoDataUrl = processed.dataUrl;
+          pendingAdminLogoCleared = false;
+          if (adminLogoUrlInput) adminLogoUrlInput.value = "";
+          syncAdminLogoPreview(processed.dataUrl);
+          showToast("Logo siap disimpan ke Supabase. Klik Simpan Pengaturan Website.");
+        } catch (err) {
+          showToast(err.message || "Gagal memproses file logo.");
+        }
+      });
+    }
+    if (adminLogoUrlInput) {
+      adminLogoUrlInput.addEventListener("input", () => {
+        const val = adminLogoUrlInput.value.trim();
+        pendingAdminLogoFile = null;
+        pendingAdminLogoDataUrl = "";
+        pendingAdminLogoCleared = !val;
+        syncAdminLogoPreview(val);
+      });
+    }
+    if (adminClearLogoBtn) {
+      adminClearLogoBtn.addEventListener("click", () => {
+        pendingAdminLogoFile = null;
+        pendingAdminLogoDataUrl = "";
+        pendingAdminLogoCleared = true;
+        if (adminLogoFileInput) adminLogoFileInput.value = "";
+        if (adminLogoUrlInput) adminLogoUrlInput.value = "";
+        syncAdminLogoPreview("");
+      });
+    }
+
     adminSiteSettingsForm.addEventListener("submit", async event => {
       event.preventDefault();
       if (!currentIsAdmin) return;
       const btn = document.getElementById("saveSiteSettingsBtn");
       btn.disabled = true;
       try {
+        let nextLogoUrl = currentBrandLogoUrl;
+        let shouldUpdateLogo = false;
+        const manualUrl = adminLogoUrlInput ? adminLogoUrlInput.value.trim() : "";
+
+        if (pendingAdminLogoCleared && !pendingAdminLogoDataUrl && !manualUrl) {
+          nextLogoUrl = "";
+          shouldUpdateLogo = true;
+        } else if (pendingAdminLogoFile && pendingAdminLogoDataUrl) {
+          shouldUpdateLogo = true;
+          nextLogoUrl = pendingAdminLogoDataUrl;
+          try {
+            const objectPath = `forkumindra-logo-${Date.now()}.${pendingAdminLogoFile.ext || "png"}`;
+            const { error: uploadErr } = await supabaseClient.storage
+              .from("branding")
+              .upload(objectPath, pendingAdminLogoFile.blob, {
+                upsert: true,
+                contentType: pendingAdminLogoFile.contentType || "image/png"
+              });
+            if (!uploadErr) {
+              const { data: pub } = supabaseClient.storage.from("branding").getPublicUrl(objectPath);
+              if (pub && pub.publicUrl) nextLogoUrl = pub.publicUrl;
+            }
+          } catch (_) {}
+        } else if (manualUrl) {
+          const safeManual = isSafeBrandLogoUrl(manualUrl);
+          if (!safeManual) {
+            throw new Error("URL logo harus diawali https:// atau http://.");
+          }
+          if (safeManual !== currentBrandLogoUrl) {
+            nextLogoUrl = safeManual;
+            shouldUpdateLogo = true;
+          }
+        }
+
         const { data, error } = await supabaseClient.rpc("admin_update_site_settings", {
           p_token: getSessionToken(),
           p_welcome_badge: STATIC_WELCOME_CONFIG.badge,
@@ -3139,8 +3377,26 @@
         });
         if (error) throw error;
         applySiteSettings(data);
+
+        if (shouldUpdateLogo) {
+          const { data: logoRow, error: logoErr } = await supabaseClient.rpc("admin_update_site_logo", {
+            p_token: getSessionToken(),
+            p_logo_url: nextLogoUrl
+          });
+          if (logoErr) {
+            if (isRpcSchemaMismatch(logoErr)) {
+              throw new Error("Fungsi admin_update_site_logo belum terpasang di Supabase. Jalankan SQL terbaru terlebih dahulu.");
+            }
+            throw logoErr;
+          }
+          if (!logoRow || typeof logoRow.logo_url !== "string") {
+            throw new Error("Logo gagal tersimpan di database. Jalankan ulang SQL tabel site_branding di Supabase.");
+          }
+          applyBrandLogo(logoRow.logo_url, true);
+        }
+
         await loadAdminDashboard(true);
-        showToast("Pengaturan website disimpan!");
+        showToast("Pengaturan website disimpan ke Supabase!");
       } catch (error) {
         supabaseFailure(error, error.message || "Gagal menyimpan pengaturan website.");
       } finally {
@@ -3378,15 +3634,18 @@
       if (!notifList) return;
       const filtered = notificationsData.filter(item => {
         if (activeNotifFilter === "unread") return !item.is_read;
+        if (activeNotifFilter === "friend") return item.type === "friend_request" || item.type === "friend_accept";
         if (activeNotifFilter === "like") return item.type === "like";
         if (activeNotifFilter === "comment") return item.type === "comment";
         return true;
       });
 
       if (!filtered.length) {
-        const emptyText = activeNotifFilter === "unread"
-          ? "Semua notifikasi sudah dibaca."
-          : "Belum ada aktivitas suka atau komentar di postinganmu.";
+        let emptyText = "Belum ada aktivitas suka, komentar, atau pertemanan di akunmu.";
+        if (activeNotifFilter === "unread") emptyText = "Semua notifikasi sudah dibaca.";
+        else if (activeNotifFilter === "friend") emptyText = "Belum ada permintaan pertemanan baru.";
+        else if (activeNotifFilter === "like") emptyText = "Belum ada aktivitas suka di postinganmu.";
+        else if (activeNotifFilter === "comment") emptyText = "Belum ada komentar di postinganmu.";
         notifList.innerHTML = `<div class="panel empty"><b>Belum ada aktivitas</b>${emptyText}</div>`;
         return;
       }
@@ -3395,25 +3654,68 @@
         const actorName = item.actor_name || item.actor_username || "Mahasiswa";
         const actorInitials = initials(actorName) || "KM";
         const isLike = item.type === "like";
-        const actionText = isLike ? "menyukai postinganmu" : "mengomentari postinganmu";
+        const isComment = item.type === "comment";
+        const isFriendReq = item.type === "friend_request";
+        const isFriendAcc = item.type === "friend_accept";
+        const actorId = item.actor_user_id || item.actor_id || "";
+
+        let actionText = "berinteraksi denganmu";
+        let badgeIcon = "✦";
+        let badgeClass = "like";
+
+        if (isLike) {
+          actionText = "menyukai postinganmu";
+          badgeIcon = "♥";
+          badgeClass = "like";
+        } else if (isComment) {
+          actionText = "mengomentari postinganmu";
+          badgeIcon = "💬";
+          badgeClass = "comment";
+        } else if (isFriendReq) {
+          actionText = "mengirimkan permintaan pertemanan kepadamu.";
+          badgeIcon = "👤+";
+          badgeClass = "friend-req";
+        } else if (isFriendAcc) {
+          actionText = "menerima permintaan pertemanan kamu. Sekarang kalian berteman! 🎉";
+          badgeIcon = "✓";
+          badgeClass = "friend-acc";
+        }
+
+        const isMutualFriend = actorId && myFriendIds.has(actorId);
+
         return `
-          <button class="notif-item ${item.is_read ? "" : "unread"}" type="button" data-notif-id="${item.id}" data-post-id="${item.post_id}" data-notif-type="${escapeHTML(item.type)}">
-            <div class="notif-avatar-wrap">
+          <div class="notif-item ${item.is_read ? "" : "unread"}" data-notif-id="${item.id}" data-post-id="${item.post_id || ""}" data-actor-id="${actorId}" data-notif-type="${escapeHTML(item.type)}">
+            <div class="notif-avatar-wrap author-link-trigger" data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}">
               ${renderAvatarHTML(item.actor_avatar)}
-              <span class="notif-type-badge ${isLike ? "like" : "comment"}" aria-hidden="true">${isLike ? "♥" : "💬"}</span>
+              <span class="notif-type-badge ${badgeClass}" aria-hidden="true">${badgeIcon}</span>
             </div>
             <div class="notif-body">
               <p>
-                <strong>${escapeHTML(actorName)}</strong>
-                ${item.actor_username ? `<span class="notif-handle">@${escapeHTML(item.actor_username)}</span>` : ""}
+                <strong class="author-link-trigger" data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}">${escapeHTML(actorName)}</strong>
+                ${item.actor_username ? `<span class="notif-handle author-link-trigger" data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}">@${escapeHTML(item.actor_username)}</span>` : ""}
                 ${actionText}
                 ${item.post_title ? `<span class="notif-post-title">"${escapeHTML(item.post_title)}"</span>` : ""}
               </p>
-              ${!isLike && item.preview_text ? `<div class="notif-quote">“${escapeHTML(item.preview_text)}”</div>` : ""}
+              ${isComment && item.preview_text ? `<div class="notif-quote">“${escapeHTML(item.preview_text)}”</div>` : ""}
+              ${isFriendReq ? `
+                <div class="notif-friend-actions">
+                  ${isMutualFriend ? `
+                    <span class="notif-status-pill success">✓ Sudah Berteman</span>
+                  ` : `
+                    <button class="notif-action-btn confirm" type="button" data-notif-action="accept-friend" data-actor-id="${actorId}" data-actor-name="${escapeHTML(actorName)}" data-notif-id="${item.id}">Konfirmasi</button>
+                    <button class="notif-action-btn reject" type="button" data-notif-action="reject-friend" data-actor-id="${actorId}" data-actor-name="${escapeHTML(actorName)}" data-notif-id="${item.id}">Tolak</button>
+                  `}
+                </div>
+              ` : ""}
+              ${isFriendAcc ? `
+                <div class="notif-friend-actions">
+                  <span class="notif-status-pill success">🎉 Berteman</span>
+                </div>
+              ` : ""}
               <small>${escapeHTML(formatRelativeTime(item.created_at))}</small>
             </div>
             ${item.is_read ? "" : '<span class="notif-unread-dot" aria-label="Belum dibaca"></span>'}
-          </button>
+          </div>
         `;
       }).join("");
     }
@@ -3425,22 +3727,73 @@
         notifList.innerHTML = '<div class="panel empty"><b>Memuat aktivitas...</b></div>';
       }
       try {
-        const { data, error } = await supabaseClient.rpc("get_my_notifications", {
-          p_token: token,
-          p_limit: 50
-        });
-        if (error) throw error;
-        const nextItems = (data && Array.isArray(data.items)) ? data.items : [];
-        const nextUnread = Number((data && data.unread_count) || 0);
-        if (lastKnownUnreadCount !== null && nextUnread > lastKnownUnreadCount) {
-          showToast("Ada aktivitas baru di postinganmu!");
-          refreshPostsFromSupabase().catch(() => {});
+        let loaded = false;
+        try {
+          const { data, error } = await supabaseClient.rpc("get_my_notifications", {
+            p_token: token,
+            p_limit: 50
+          });
+          if (!error && data) {
+            const nextItems = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+            const nextUnread = Number(data.unread_count ?? nextItems.filter(n => !n.is_read).length);
+            if (lastKnownUnreadCount !== null && nextUnread > lastKnownUnreadCount) {
+              showToast("Ada aktivitas baru!");
+              refreshPostsFromSupabase().catch(() => {});
+            }
+            lastKnownUnreadCount = nextUnread;
+            unreadNotifCount = nextUnread;
+            notificationsData = nextItems;
+            updateNotificationBadges();
+            renderNotifications();
+            loaded = true;
+          }
+        } catch (_) {}
+
+        if (!loaded) {
+          const { data: rows, error: tblErr } = await supabaseClient
+            .from("notifications")
+            .select("id, recipient_user_id, actor_user_id, post_id, comment_id, type, preview_text, is_read, created_at")
+            .eq("recipient_user_id", currentUserId)
+            .order("created_at", { ascending: false })
+            .limit(50);
+          if (tblErr) throw tblErr;
+
+          const actorIds = [...new Set((rows || []).map(r => r.actor_user_id).filter(Boolean))];
+          const profiles = await Promise.all(actorIds.map(id => fetchCachedPublicProfile(id)));
+          const profileMap = new Map();
+          actorIds.forEach((id, idx) => {
+            if (profiles[idx]) profileMap.set(id, profiles[idx]);
+          });
+
+          const nextItems = (rows || []).map(r => {
+            const actor = profileMap.get(r.actor_user_id);
+            return {
+              id: r.id,
+              recipient_user_id: r.recipient_user_id,
+              actor_user_id: r.actor_user_id,
+              actor_id: r.actor_user_id,
+              actor_name: actor?.name || "Mahasiswa",
+              actor_username: actor?.username || "mahasiswa",
+              actor_avatar: isSafeImageUrl(actor?.avatar) ? actor.avatar : "",
+              post_id: r.post_id,
+              comment_id: r.comment_id,
+              type: r.type,
+              preview_text: r.preview_text,
+              is_read: Boolean(r.is_read),
+              created_at: r.created_at
+            };
+          });
+
+          const nextUnread = nextItems.filter(n => !n.is_read).length;
+          if (lastKnownUnreadCount !== null && nextUnread > lastKnownUnreadCount) {
+            showToast("Ada aktivitas baru!");
+          }
+          lastKnownUnreadCount = nextUnread;
+          unreadNotifCount = nextUnread;
+          notificationsData = nextItems;
+          updateNotificationBadges();
+          renderNotifications();
         }
-        lastKnownUnreadCount = nextUnread;
-        unreadNotifCount = nextUnread;
-        notificationsData = nextItems;
-        updateNotificationBadges();
-        renderNotifications();
       } catch (error) {
         if (!silent) {
           notifList.innerHTML = '<div class="panel empty"><b>Gagal memuat aktivitas.</b>Pastikan SQL notifikasi sudah dijalankan di Supabase.</div>';
@@ -3556,49 +3909,190 @@
       if (!currentUserId || !token) {
         myFriends = [];
         myFriendIds = new Set();
+        myPendingOutgoingFriendIds = new Set();
+        myPendingIncomingFriendIds = new Set();
         return;
       }
       try {
-        const { data, error } = await supabaseClient.rpc("get_my_friends", { p_token: token });
-        if (error) {
-          if (!isRpcSchemaMismatch(error)) throw error;
-          const { data: rows, error: tblErr } = await supabaseClient
-            .from("friendships")
-            .select("user_id, friend_id, created_at")
-            .or(`user_id.eq.${currentUserId},friend_id.eq.${currentUserId}`)
-            .order("created_at", { ascending: false });
-          if (tblErr) throw tblErr;
-          const partnerIds = [...new Set((rows || []).map(r => (r.user_id === currentUserId ? r.friend_id : r.user_id)).filter(Boolean))];
-          const profiles = await Promise.all(partnerIds.map(id => fetchCachedPublicProfile(id)));
-          myFriends = partnerIds.map((pid, idx) => {
-            const p = profiles[idx];
-            return {
-              id: pid,
-              username: p?.username || "teman",
-              name: p?.name || "Mahasiswa",
-              avatar: isSafeImageUrl(p?.avatar) ? p.avatar : "",
-              major: p?.major || "",
-              batch: p?.batch || "",
-              bio: p?.bio || ""
-            };
+        let rpcSuccess = false;
+        try {
+          const { data, error } = await supabaseClient.rpc("get_my_friends", { p_token: token });
+          if (!error && data) {
+            rpcSuccess = true;
+            if (Array.isArray(data)) {
+              myFriends = data.map(f => ({
+                id: f.id,
+                username: f.username || "teman",
+                name: f.name || f.display_name || f.username || "Mahasiswa",
+                avatar: isSafeImageUrl(f.avatar) ? f.avatar : "",
+                major: f.major || "",
+                batch: f.batch || "",
+                bio: f.bio || ""
+              }));
+              myFriendIds = new Set(myFriends.map(f => f.id));
+            } else if (typeof data === "object") {
+              if (Array.isArray(data.friends)) {
+                myFriends = data.friends.map(f => ({
+                  id: f.id,
+                  username: f.username || "teman",
+                  name: f.name || f.display_name || f.username || "Mahasiswa",
+                  avatar: isSafeImageUrl(f.avatar) ? f.avatar : "",
+                  major: f.major || "",
+                  batch: f.batch || "",
+                  bio: f.bio || ""
+                }));
+                myFriendIds = new Set(myFriends.map(f => f.id));
+              }
+              if (Array.isArray(data.pending_outgoing)) {
+                myPendingOutgoingFriendIds = new Set(data.pending_outgoing);
+              }
+              if (Array.isArray(data.pending_incoming)) {
+                myPendingIncomingFriendIds = new Set(data.pending_incoming);
+              }
+            }
+          }
+        } catch (_) {}
+
+        const { data: rows, error: tblErr } = await supabaseClient
+          .from("friendships")
+          .select("id, user_id, friend_id, status, created_at")
+          .or(`user_id.eq.${currentUserId},friend_id.eq.${currentUserId}`)
+          .order("created_at", { ascending: false });
+
+        if (!tblErr && Array.isArray(rows)) {
+          const nextOutgoing = new Set();
+          const nextIncoming = new Set();
+          const acceptedPartnerIds = [];
+
+          rows.forEach(r => {
+            const relStatus = String(r.status || "accepted").toLowerCase();
+            if (relStatus === "accepted") {
+              const partnerId = r.user_id === currentUserId ? r.friend_id : r.user_id;
+              if (partnerId) acceptedPartnerIds.push(partnerId);
+            } else if (relStatus === "pending") {
+              if (r.user_id === currentUserId && r.friend_id) {
+                nextOutgoing.add(r.friend_id);
+              } else if (r.friend_id === currentUserId && r.user_id) {
+                nextIncoming.add(r.user_id);
+              }
+            }
           });
-          myFriendIds = new Set(myFriends.map(f => f.id));
-          return;
-        }
-        if (Array.isArray(data)) {
-          myFriends = data.map(f => ({
-            id: f.id,
-            username: f.username || "teman",
-            name: f.name || f.display_name || f.username || "Mahasiswa",
-            avatar: isSafeImageUrl(f.avatar) ? f.avatar : "",
-            major: f.major || "",
-            batch: f.batch || "",
-            bio: f.bio || ""
-          }));
-          myFriendIds = new Set(myFriends.map(f => f.id));
+
+          myPendingOutgoingFriendIds = nextOutgoing;
+          myPendingIncomingFriendIds = nextIncoming;
+
+          if (!rpcSuccess || !myFriends.length) {
+            const uniquePartnerIds = [...new Set(acceptedPartnerIds.filter(Boolean))];
+            const profiles = await Promise.all(uniquePartnerIds.map(id => fetchCachedPublicProfile(id)));
+            myFriends = uniquePartnerIds.map((pid, idx) => {
+              const p = profiles[idx];
+              return {
+                id: pid,
+                username: p?.username || "teman",
+                name: p?.name || "Mahasiswa",
+                avatar: isSafeImageUrl(p?.avatar) ? p.avatar : "",
+                major: p?.major || "",
+                batch: p?.batch || "",
+                bio: p?.bio || ""
+              };
+            });
+            myFriendIds = new Set(myFriends.map(f => f.id));
+          }
         }
       } catch (err) {
-        console.warn("Gagal memuat daftar teman dari database:", err);
+        console.warn("Gagal memuat status pertemanan:", err);
+      }
+    }
+
+    async function respondFriendRequest(requesterId, accept, requesterName) {
+      if (!currentUserId) {
+        openAuthModal("login");
+        return;
+      }
+      const token = getSessionToken();
+      if (!token) {
+        openAuthModal("login");
+        return;
+      }
+      const name = requesterName || "pengguna";
+
+      myPendingIncomingFriendIds.delete(requesterId);
+      if (accept) {
+        myFriendIds.add(requesterId);
+        const existing = myFriends.find(f => f.id === requesterId);
+        if (!existing) {
+          myFriends.unshift({
+            id: requesterId,
+            name: name,
+            username: normalizeUsername(name),
+            avatar: "",
+            major: "",
+            batch: "",
+            bio: ""
+          });
+        }
+        showToast(`Sekarang kamu dan ${name} berteman! 🎉`);
+      } else {
+        showToast(`Permintaan pertemanan dari ${name} ditolak.`);
+      }
+
+      renderNotifications();
+      if (profileModal && profileModal.classList.contains("show")) {
+        renderProfileModal();
+      }
+
+      try {
+        const { data, error } = await supabaseClient.rpc("respond_friend_request", {
+          p_token: token,
+          p_requester_id: requesterId,
+          p_accept: Boolean(accept)
+        });
+
+        if (error) {
+          if (!isRpcSchemaMismatch(error)) throw error;
+          if (accept) {
+            const { error: updErr } = await supabaseClient
+              .from("friendships")
+              .update({ status: "accepted" })
+              .eq("user_id", requesterId)
+              .eq("friend_id", currentUserId);
+            if (updErr) throw updErr;
+
+            await supabaseClient
+              .from("notifications")
+              .insert({
+                recipient_user_id: requesterId,
+                actor_user_id: currentUserId,
+                post_id: null,
+                comment_id: null,
+                type: "friend_accept",
+                preview_text: "menerima permintaan pertemanan kamu. Sekarang kalian berteman! 🎉",
+                is_read: false
+              });
+          } else {
+            const { error: delErr } = await supabaseClient
+              .from("friendships")
+              .delete()
+              .eq("user_id", requesterId)
+              .eq("friend_id", currentUserId);
+            if (delErr) throw delErr;
+          }
+        }
+
+        await Promise.allSettled([
+          loadFriends(),
+          fetchNotifications(true),
+          fetchChatConversations(true)
+        ]);
+      } catch (err) {
+        console.error("Gagal merespons pertemanan:", err);
+        supabaseFailure(err, err.message || "Gagal memproses pertemanan.");
+        await loadFriends();
+      } finally {
+        if (profileModal && profileModal.classList.contains("show")) {
+          renderProfileModal();
+        }
+        renderNotifications();
       }
     }
 
@@ -3617,26 +4111,31 @@
         return;
       }
 
+      const targetName = targetInfo?.name || "pengguna";
+      const isFriend = myFriendIds.has(targetUserId);
+      const isOutgoing = myPendingOutgoingFriendIds.has(targetUserId);
+      const isIncoming = myPendingIncomingFriendIds.has(targetUserId);
+
+      if (isIncoming) {
+        await respondFriendRequest(targetUserId, true, targetName);
+        return;
+      }
+
       const prevFriends = [...myFriends];
       const prevFriendIds = new Set(myFriendIds);
-      const isFriend = myFriendIds.has(targetUserId);
-      const targetName = targetInfo?.name || "pengguna";
+      const prevOutgoing = new Set(myPendingOutgoingFriendIds);
 
+      let toastMessage = "";
       if (isFriend) {
         myFriends = myFriends.filter(f => f.id !== targetUserId);
         myFriendIds.delete(targetUserId);
+        toastMessage = `Berhenti berteman dengan ${targetName}.`;
+      } else if (isOutgoing) {
+        myPendingOutgoingFriendIds.delete(targetUserId);
+        toastMessage = `Permintaan pertemanan ke ${targetName} dibatalkan.`;
       } else {
-        const newFriend = {
-          id: targetUserId,
-          username: targetInfo?.username || normalizeUsername(targetName),
-          name: targetName,
-          avatar: targetInfo?.avatar || "",
-          major: targetInfo?.major || "",
-          batch: targetInfo?.batch || "",
-          bio: targetInfo?.bio || ""
-        };
-        myFriends = [newFriend, ...myFriends.filter(f => f.id !== targetUserId)];
-        myFriendIds.add(targetUserId);
+        myPendingOutgoingFriendIds.add(targetUserId);
+        toastMessage = `Permintaan pertemanan dikirim ke ${targetName}. Menunggu konfirmasi...`;
       }
 
       const friendBtn = document.getElementById("profileToggleFriendBtn");
@@ -3646,34 +4145,65 @@
       }
 
       try {
-        let nowFriend = !isFriend;
+        let statusResult = isFriend || isOutgoing ? "none" : "pending";
         const { data, error } = await supabaseClient.rpc("toggle_friendship", {
           p_token: token,
           p_target_user_id: targetUserId
         });
+
         if (error) {
           if (!isRpcSchemaMismatch(error)) throw error;
-          if (isFriend) {
+          if (isFriend || isOutgoing) {
             const { error: delErr } = await supabaseClient
               .from("friendships")
               .delete()
               .or(`and(user_id.eq.${currentUserId},friend_id.eq.${targetUserId}),and(user_id.eq.${targetUserId},friend_id.eq.${currentUserId})`);
-            if (delErr) throw new Error("Database belum diperbarui. Jalankan skrip SQL terbaru di Supabase.");
+            if (delErr) throw delErr;
+
+            await supabaseClient
+              .from("notifications")
+              .delete()
+              .eq("recipient_user_id", targetUserId)
+              .eq("actor_user_id", currentUserId)
+              .eq("type", "friend_request");
           } else {
             const { error: insErr } = await supabaseClient
               .from("friendships")
-              .insert({ user_id: currentUserId, friend_id: targetUserId, status: "accepted" });
-            if (insErr) throw new Error("Database belum diperbarui. Jalankan skrip SQL terbaru di Supabase.");
+              .insert({ user_id: currentUserId, friend_id: targetUserId, status: "pending" });
+            if (insErr) throw insErr;
+
+            await supabaseClient
+              .from("notifications")
+              .insert({
+                recipient_user_id: targetUserId,
+                actor_user_id: currentUserId,
+                post_id: null,
+                comment_id: null,
+                type: "friend_request",
+                preview_text: "mengirimkan permintaan pertemanan kepadamu.",
+                is_read: false
+              });
           }
-        } else if (data && typeof data.is_friend === "boolean") {
-          nowFriend = data.is_friend;
+        } else if (data && data.status) {
+          statusResult = data.status;
+          if (statusResult === "pending") {
+            myPendingOutgoingFriendIds.add(targetUserId);
+            myFriendIds.delete(targetUserId);
+          } else if (statusResult === "accepted") {
+            myFriendIds.add(targetUserId);
+            myPendingOutgoingFriendIds.delete(targetUserId);
+          } else {
+            myFriendIds.delete(targetUserId);
+            myPendingOutgoingFriendIds.delete(targetUserId);
+          }
         }
 
-        showToast(nowFriend ? `Berhasil berteman dengan ${targetName}!` : `Berhenti berteman dengan ${targetName}.`);
+        showToast(toastMessage);
         await Promise.allSettled([
           loadFriends(),
           fetchChatConversations(true)
         ]);
+
         if (viewingProfileUserId === targetUserId) {
           const { data: freshProfile, error: profErr } = await supabaseClient.rpc("get_public_profile", { p_user_id: targetUserId });
           if (!profErr && freshProfile) {
@@ -3697,7 +4227,8 @@
       } catch (err) {
         myFriends = prevFriends;
         myFriendIds = prevFriendIds;
-        supabaseFailure(err, err.message || "Gagal menyimpan pertemanan ke database.");
+        myPendingOutgoingFriendIds = prevOutgoing;
+        supabaseFailure(err, err.message || "Gagal memperbarui pertemanan ke database.");
       } finally {
         if (friendBtn) friendBtn.disabled = false;
         if (profileModal && profileModal.classList.contains("show")) {
@@ -4496,9 +5027,24 @@
       if (myActions) myActions.hidden = !isOwn;
       if (otherActions) otherActions.hidden = !canInteractWithProfile;
       if (friendBtn && canInteractWithProfile) {
-        const isFriend = myFriendIds.has(userObj.id);
-        friendBtn.textContent = isFriend ? "✓ Berteman (Hapus)" : "+ Tambah Teman";
-        friendBtn.className = isFriend ? "secondary-btn" : "primary-btn";
+        const targetId = userObj.id;
+        const isFriend = myFriendIds.has(targetId);
+        const isOutgoingPending = myPendingOutgoingFriendIds.has(targetId);
+        const isIncomingPending = myPendingIncomingFriendIds.has(targetId);
+
+        if (isFriend) {
+          friendBtn.textContent = "✓ Berteman (Hapus)";
+          friendBtn.className = "secondary-btn";
+        } else if (isOutgoingPending) {
+          friendBtn.textContent = "Menunggu Konfirmasi (Batal)";
+          friendBtn.className = "secondary-btn pending-friend-btn";
+        } else if (isIncomingPending) {
+          friendBtn.textContent = "Konfirmasi Pertemanan";
+          friendBtn.className = "primary-btn confirm-friend-btn";
+        } else {
+          friendBtn.textContent = "+ Tambah Teman";
+          friendBtn.className = "primary-btn";
+        }
       }
 
       const targetUserId = userObj.id;
@@ -4794,11 +5340,43 @@
     });
 
     notifList.addEventListener("click", async event => {
-      const btn = event.target.closest("[data-notif-id]");
-      if (!btn) return;
-      const notifId = Number(btn.dataset.notifId);
-      const postId = Number(btn.dataset.postId);
-      const notifType = btn.dataset.notifType;
+      const actionBtn = event.target.closest("[data-notif-action]");
+      if (actionBtn) {
+        event.stopPropagation();
+        const action = actionBtn.dataset.notifAction;
+        const actorId = actionBtn.dataset.actorId;
+        const actorName = actionBtn.dataset.actorName;
+        const notifId = Number(actionBtn.dataset.notifId);
+
+        if (action === "accept-friend") {
+          actionBtn.disabled = true;
+          await respondFriendRequest(actorId, true, actorName);
+          if (notifId) {
+            supabaseClient.rpc("mark_notifications_read", {
+              p_token: getSessionToken(),
+              p_notification_id: notifId
+            }).catch(() => {});
+          }
+        } else if (action === "reject-friend") {
+          actionBtn.disabled = true;
+          await respondFriendRequest(actorId, false, actorName);
+          if (notifId) {
+            supabaseClient.rpc("mark_notifications_read", {
+              p_token: getSessionToken(),
+              p_notification_id: notifId
+            }).catch(() => {});
+          }
+        }
+        return;
+      }
+
+      const card = event.target.closest("[data-notif-id]");
+      if (!card) return;
+
+      const notifId = Number(card.dataset.notifId);
+      const postId = Number(card.dataset.postId);
+      const notifType = card.dataset.notifType;
+      const actorId = card.dataset.actorId;
       const targetItem = notificationsData.find(n => n.id === notifId);
 
       if (targetItem && !targetItem.is_read) {
@@ -4814,21 +5392,31 @@
       }
 
       closeNotifModal();
+
+      if (notifType === "friend_request" || notifType === "friend_accept") {
+        if (actorId) {
+          openUserProfileModal(actorId);
+        }
+        return;
+      }
+
       activeCategory = "Semua";
       updateCategoryButtons();
       await refreshPostsFromSupabase().catch(() => {});
 
-      const postEl = postList.querySelector(`.post[data-id="${postId}"]`);
-      if (postEl) {
-        if (notifType === "comment") {
-          const commentsBox = document.getElementById("comments-" + postId);
-          if (commentsBox) commentsBox.classList.add("open");
+      if (postId) {
+        const postEl = postList.querySelector(`.post[data-id="${postId}"]`);
+        if (postEl) {
+          if (notifType === "comment") {
+            const commentsBox = document.getElementById("comments-" + postId);
+            if (commentsBox) commentsBox.classList.add("open");
+          }
+          postEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          postEl.classList.remove("post-highlight");
+          void postEl.offsetWidth;
+          postEl.classList.add("post-highlight");
+          window.setTimeout(() => postEl.classList.remove("post-highlight"), 2200);
         }
-        postEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        postEl.classList.remove("post-highlight");
-        void postEl.offsetWidth;
-        postEl.classList.add("post-highlight");
-        window.setTimeout(() => postEl.classList.remove("post-highlight"), 2200);
       }
     });
 
@@ -5381,10 +5969,11 @@
     window.addEventListener("load", () => { setTimeout(hideAppLoadingScreen, 3000); });
     initializeAuth().then(openSharedPostFromUrl);
 
-    // PWA: Manifest & Ikon inline (HTML5 Canvas + JS), Install Prompt, dan Status Koneksi
+    // PWA: Manifest dinamis (mengikuti logo dari Supabase), Install Prompt, dan Status Koneksi
     (function initPwaSupport() {
       const manifestLink = document.getElementById("pwaManifestLink");
       const appleIconLink = document.getElementById("appleTouchIconLink");
+      const faviconLink = document.getElementById("faviconLink");
       const installTopBtn = document.getElementById("pwaInstallTopBtn");
       const installTopLabel = document.getElementById("pwaInstallTopLabel");
       const sideInstallBtn = document.getElementById("sideInstallApp");
@@ -5392,49 +5981,45 @@
       const closeIosInstallBtn = document.getElementById("closeIosInstallModal");
       const ackIosInstallBtn = document.getElementById("ackIosInstallBtn");
       const offlineBanner = document.getElementById("pwaOfflineBanner");
-      const BRAND_LOGO_URL = "https://i.ibb.co.com/MyK7Y6DS/42333032-76d0-45c9-b3fb-225171602150-1.png";
+      let measuredLogoUrl = "";
+      let measuredLogoSize = "512x512";
 
-      function drawCanvasIcon(size, img, withPaddingBg) {
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return "";
-          if (withPaddingBg) {
-            ctx.fillStyle = "#121316";
-            ctx.fillRect(0, 0, size, size);
-          }
-          if (img) {
-            const pad = withPaddingBg ? Math.round(size * 0.14) : 0;
-            ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
-          } else {
-            ctx.fillStyle = "#121316";
-            ctx.fillRect(0, 0, size, size);
-            ctx.fillStyle = "#0095f6";
-            ctx.beginPath();
-            ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "#ffffff";
-            ctx.font = `800 ${Math.round(size * 0.28)}px sans-serif`;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("FK", size / 2, size / 2 + size * 0.02);
-          }
-          return canvas.toDataURL("image/png");
-        } catch (_) {
-          return "";
-        }
+      function detectLogoMimeType(url) {
+        const clean = String(url || "").toLowerCase();
+        if (clean.startsWith("data:image/svg+xml") || /\.svg(\?|$)/.test(clean)) return "image/svg+xml";
+        if (clean.startsWith("data:image/webp") || /\.webp(\?|$)/.test(clean)) return "image/webp";
+        if (clean.startsWith("data:image/jpeg") || /\.jpe?g(\?|$)/.test(clean)) return "image/jpeg";
+        return "image/png";
       }
 
-      function applyInlineManifest(img) {
+      function applyInlineManifest() {
         if (!manifestLink) return;
-        const icon192 = drawCanvasIcon(192, img, false) || BRAND_LOGO_URL;
-        const icon512 = drawCanvasIcon(512, img, false) || BRAND_LOGO_URL;
-        const iconMaskable512 = drawCanvasIcon(512, img, true) || icon512;
-        const iconApple180 = drawCanvasIcon(180, img, true);
-        if (appleIconLink && iconApple180) {
-          appleIconLink.setAttribute("href", iconApple180);
+        const logoUrl = currentBrandLogoUrl || "";
+        if (appleIconLink) {
+          if (logoUrl) appleIconLink.setAttribute("href", logoUrl);
+          else appleIconLink.removeAttribute("href");
+        }
+        if (faviconLink) {
+          if (logoUrl) faviconLink.setAttribute("href", logoUrl);
+          else faviconLink.removeAttribute("href");
+        }
+
+        if (logoUrl && logoUrl !== measuredLogoUrl) {
+          measuredLogoUrl = logoUrl;
+          measuredLogoSize = "512x512";
+          try {
+            const probe = new Image();
+            probe.onload = () => {
+              if (probe.naturalWidth > 0 && probe.naturalHeight > 0) {
+                const realSize = `${probe.naturalWidth}x${probe.naturalHeight}`;
+                if (realSize !== measuredLogoSize && currentBrandLogoUrl === logoUrl) {
+                  measuredLogoSize = realSize;
+                  applyInlineManifest();
+                }
+              }
+            };
+            probe.src = logoUrl;
+          } catch (_) {}
         }
 
         const hasHttpOrigin = window.location.protocol === "http:" || window.location.protocol === "https:";
@@ -5452,11 +6037,9 @@
           background_color: "#121316",
           theme_color: isDark ? "#090a0d" : "#f7f8fa",
           categories: ["education", "social"],
-          icons: [
-            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" },
-            { src: iconMaskable512, sizes: "512x512", type: "image/png", purpose: "maskable" }
-          ]
+          icons: logoUrl
+            ? [{ src: logoUrl, sizes: measuredLogoSize, type: detectLogoMimeType(logoUrl), purpose: "any" }]
+            : []
         };
         manifestLink.setAttribute(
           "href",
@@ -5464,13 +6047,8 @@
         );
       }
 
-      applyInlineManifest(null);
-      try {
-        const logoImg = new Image();
-        logoImg.crossOrigin = "anonymous";
-        logoImg.onload = () => applyInlineManifest(logoImg);
-        logoImg.src = BRAND_LOGO_URL;
-      } catch (_) {}
+      window.syncPwaBrandLogo = applyInlineManifest;
+      applyInlineManifest();
 
       let deferredPwaPrompt = null;
       const isStandaloneMode = () =>
@@ -5613,6 +6191,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      max-width: min(520px, 100%);
       animation: loadingFadeIn 0.45s ease-out;
     }
     @keyframes loadingFadeIn {
@@ -5620,10 +6199,10 @@
       to { opacity: 1; transform: scale(1); }
     }
     .loading-logo {
-      width: 74px;
-      height: 74px;
+      width: clamp(96px, 14vw, 136px);
+      height: clamp(96px, 14vw, 136px);
       object-fit: contain;
-      filter: drop-shadow(0 4px 18px rgba(0, 149, 246, 0.18));
+      filter: drop-shadow(0 6px 24px rgba(0, 149, 246, 0.24));
       animation: logoBreathe 2.4s ease-in-out infinite;
     }
     @keyframes logoBreathe {
@@ -5631,20 +6210,27 @@
       50% { transform: scale(1.05); }
     }
     .loading-title {
-      margin: 18px 0 0;
-      font-size: 25px;
+      margin: clamp(18px, 3vw, 24px) 0 0;
+      font-size: clamp(28px, 4.2vw, 38px);
+      line-height: 1.15;
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       font-family: inherit;
     }
     .loading-subtitle {
-      margin: 6px 0 0;
-      font-size: 13.5px;
+      margin: clamp(8px, 1.4vw, 10px) 0 0;
+      font-size: clamp(14.5px, 2vw, 18px);
+      line-height: 1.45;
       font-weight: 500;
-      color: #8c929d;
+      color: #a1a8b5;
       letter-spacing: -0.01em;
       font-family: inherit;
+    }
+    @media (max-height: 500px) {
+      .loading-logo { width: 82px; height: 82px; }
+      .loading-title { margin-top: 14px; font-size: 26px; }
+      .loading-subtitle { margin-top: 6px; font-size: 14px; }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
@@ -6196,6 +6782,13 @@
     .admin-edit-user-card { border: 1px solid var(--line); border-radius: 14px; background: var(--bg); padding: 14px; margin-bottom: 16px; }
     .admin-site-form h3,
     .admin-section-head h3 { margin: 0; font-size: 13px; }
+    .admin-logo-preview-box {
+      width: 60px; height: 60px; flex: 0 0 60px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface);
+      display: grid; place-items: center; overflow: hidden; padding: 6px; text-align: center;
+    }
+    .admin-logo-preview-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .admin-logo-preview-box span { font-size: 10px; line-height: 1.25; color: var(--muted); font-weight: 650; }
     .admin-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 10px; }
     .admin-toolbar { margin-bottom: 12px; }
     .admin-toolbar-row { display: flex; align-items: center; gap: 10px; }
@@ -6265,12 +6858,17 @@
       display: grid; place-items: center;
     }
     .notif-modal { width: min(560px, 100%); }
-    .notif-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .notif-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 480px) {
+      .notif-tabs { display: flex; overflow-x: auto; padding-bottom: 2px; }
+      .notif-tabs .settings-tab { flex: 0 0 auto; white-space: nowrap; padding: 6px 12px; }
+    }
     .notif-list { display: grid; gap: 8px; max-height: 450px; overflow-y: auto; padding-right: 2px; }
     .notif-item {
       display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
       border: 1px solid var(--line); border-radius: 16px; padding: 12px 13px;
       background: var(--surface); color: var(--ink); transition: background .16s, border-color .16s;
+      cursor: pointer;
     }
     .notif-item:hover { background: var(--soft); }
     .notif-item.unread { background: #f3f8ff; border-color: #cfe3ff; }
@@ -6282,7 +6880,38 @@
       line-height: 1;
     }
     .notif-type-badge.like { background: var(--heart); }
+    .notif-type-badge.follow { background: #10b981; font-size: 8px; }
     .notif-type-badge.comment { background: var(--accent); font-size: 9px; }
+    .notif-type-badge.friend-req { background: #0284c7; font-size: 8.5px; font-weight: 700; }
+    .notif-type-badge.friend-acc { background: #10b981; font-size: 9px; font-weight: 700; }
+    .notif-friend-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .notif-action-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 650; cursor: pointer; transition: all .16s; border: none;
+    }
+    .notif-action-btn.confirm {
+      background: var(--ink); color: var(--surface);
+    }
+    .notif-action-btn.confirm:hover { opacity: .88; transform: translateY(-1px); }
+    .notif-action-btn.reject {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+    }
+    .notif-action-btn.reject:hover { background: var(--soft); color: var(--ink); }
+    .notif-status-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 650;
+      background: var(--soft); color: var(--muted); border: 1px solid var(--line); margin-top: 6px;
+    }
+    .notif-status-pill.success {
+      background: rgba(16, 185, 129, .12); color: #059669; border-color: rgba(16, 185, 129, .28);
+    }
+    .pending-friend-btn {
+      background: var(--soft) !important; border: 1px solid var(--line) !important; color: var(--muted) !important;
+    }
+    .pending-friend-btn:hover {
+      border-color: #ef4444 !important; color: #ef4444 !important;
+    }
+    .confirm-friend-btn {
+      background: #0284c7 !important; border-color: #0284c7 !important; color: #fff !important;
+    }
     .notif-body { min-width: 0; flex: 1; }
     .notif-body p { margin: 0; font-size: 13px; line-height: 1.42; overflow-wrap: anywhere; }
     .notif-handle { color: var(--muted); font-size: 11px; font-weight: 600; margin: 0 2px; }
