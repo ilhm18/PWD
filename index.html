@@ -136,7 +136,7 @@
     <main class="main">
       <section class="welcome panel">
         <small id="welcomeBadge">Forum Komunikasi Mahasiswa Unindra</small>
-        <h1 id="welcomeTitle">Halo, Mahasiswa Unindra! 👋</h1>
+        <h1 id="welcomeTitle">Halo, Mahasiswa Unindra!</h1>
         <p id="welcomeSubtitle">Tempat berbagi ide, bertanya, dan berdiskusi sesama mahasiswa di Forkumindra.</p>
       </section>
       <div class="site-notice panel" id="siteNoticeBanner" hidden></div>
@@ -910,6 +910,10 @@
     let notificationsData = [];
     let unreadNotifCount = 0;
     let lastKnownUnreadCount = null;
+    let locallyReadNotifIds = new Set();
+    let alertedNotifIds = new Set();
+    let hasInitializedNotifAlerts = false;
+    let notifFetchEpoch = 0;
     let activeNotifFilter = "all";
     let activeProfileTab = "posts";
     let notifPollTimer = null;
@@ -946,6 +950,9 @@
     let myFriendIds = new Set();
     let myPendingOutgoingFriendIds = new Set();
     let myPendingIncomingFriendIds = new Set();
+    let lastFriendsSignature = "";
+    let realtimeSyncChannel = null;
+    let realtimeSyncDebounce = null;
     let myRepostIds = new Set();
     let postRepostCounts = new Map();
     let activeChatPartner = null;
@@ -1441,7 +1448,7 @@
 
     function updateUserDisplay() {
       const userInitials = initials(currentUser) || "FK";
-      document.getElementById("welcomeTitle").textContent = `Halo, ${currentUser}! 👋`;
+      document.getElementById("welcomeTitle").textContent = `Halo, ${currentUser}!`;
       const profileNameEl = document.getElementById("profileName");
       if (profileNameEl) profileNameEl.textContent = currentIsAdmin ? `${currentUser} · Admin` : currentUser;
       const profileBtnEl = document.getElementById("profileButton");
@@ -1468,7 +1475,7 @@
     }
 
     function updateGuestDisplay() {
-      document.getElementById("welcomeTitle").textContent = "Halo, Mahasiswa Unindra! 👋";
+      document.getElementById("welcomeTitle").textContent = "Halo, Mahasiswa Unindra!";
       const profileNameEl = document.getElementById("profileName");
       if (profileNameEl) profileNameEl.textContent = "Masuk";
       const profileBtnEl = document.getElementById("profileButton");
@@ -1524,7 +1531,7 @@
         const hasReplies = post.comments.length > 0;
         return `
         <article class="post" data-id="${post.id}">
-          ${post.pinned ? '<div class="thread-pin-label">📌 Disematkan oleh Admin</div>' : ""}
+          ${post.pinned ? '<div class="thread-pin-label">Disematkan oleh Admin</div>' : ""}
           <div class="thread-row">
             <div class="thread-gutter ${isAnon ? "" : "author-link-trigger"}" ${isAnon ? "" : `data-author-id="${postAuthorId}" data-author-name="${escapeHTML(authorName)}" data-author-avatar="${escapeHTML(post.avatar || "")}" title="Lihat profil ${escapeHTML(authorName)}"`}>
               ${renderAvatarHTML(isAnon ? "" : post.avatar, "", isAnon)}
@@ -1781,6 +1788,7 @@
 
     function showGuestView() {
       stopNotificationPolling();
+      stopRealtimeSync();
       currentUser = "";
       currentUsername = "";
       currentUserId = "";
@@ -1791,10 +1799,15 @@
       notificationsData = [];
       unreadNotifCount = 0;
       lastKnownUnreadCount = null;
+      locallyReadNotifIds = new Set();
+      alertedNotifIds = new Set();
+      hasInitializedNotifAlerts = false;
+      notifFetchEpoch = 0;
       myFriends = [];
       myFriendIds = new Set();
       myPendingOutgoingFriendIds = new Set();
       myPendingIncomingFriendIds = new Set();
+      lastFriendsSignature = "";
       myRepostIds = new Set();
       activeChatPartner = null;
       chatMessages = [];
@@ -1826,6 +1839,10 @@
         bio: userObj.bio || ""
       };
       currentIsAdmin = userObj.is_admin === true || currentUsername === "ilhamm.18";
+      locallyReadNotifIds = loadStoredNotifIdSet("read_notifs", currentUserId);
+      alertedNotifIds = loadStoredNotifIdSet("alerted_notifs", currentUserId);
+      hasInitializedNotifAlerts = false;
+      notifFetchEpoch = 0;
     }
 
     async function enterAuthenticatedApp(userObj) {
@@ -1850,6 +1867,7 @@
       }
       await fetchNotifications(true);
       startNotificationPolling();
+      startRealtimeSync();
       const actionAfterLogin = pendingAuthenticatedAction;
       pendingAuthenticatedAction = null;
       if (actionAfterLogin) actionAfterLogin();
@@ -3041,7 +3059,7 @@
               ${escapeHTML(p.title)}
               <span class="category-pill">${escapeHTML(p.category)}</span>
               ${isAnon ? '<span class="anon-pill">Anonim</span>' : ""}
-              ${p.pinned ? '<span class="pinned-pill">📌 Sematan</span>' : ""}
+              ${p.pinned ? '<span class="pinned-pill">Sematan</span>' : ""}
             </strong>
             <small>Oleh ${authorLine} · ${Number(p.likes || 0)} suka · ${Number(p.comments_count || 0)} komentar · ${escapeHTML(formatAdminDate(p.created_at))}</small>
             <p class="admin-bio-line">${escapeHTML(String(p.content || "").slice(0, 140))}${String(p.content || "").length > 140 ? "…" : ""}</p>
@@ -3652,7 +3670,8 @@
 
       notifList.innerHTML = filtered.map(item => {
         const actorName = item.actor_name || item.actor_username || "Mahasiswa";
-        const actorInitials = initials(actorName) || "KM";
+        const actorUsername = item.actor_username || "";
+        const actorAvatar = item.actor_avatar || "";
         const isLike = item.type === "like";
         const isComment = item.type === "comment";
         const isFriendReq = item.type === "friend_request";
@@ -3660,39 +3679,40 @@
         const actorId = item.actor_user_id || item.actor_id || "";
 
         let actionText = "berinteraksi denganmu";
-        let badgeIcon = "✦";
+        let badgeIcon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle></svg>';
         let badgeClass = "like";
 
         if (isLike) {
           actionText = "menyukai postinganmu";
-          badgeIcon = "♥";
+          badgeIcon = '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
           badgeClass = "like";
         } else if (isComment) {
           actionText = "mengomentari postinganmu";
-          badgeIcon = "💬";
+          badgeIcon = '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
           badgeClass = "comment";
         } else if (isFriendReq) {
           actionText = "mengirimkan permintaan pertemanan kepadamu.";
-          badgeIcon = "👤+";
+          badgeIcon = '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>';
           badgeClass = "friend-req";
         } else if (isFriendAcc) {
-          actionText = "menerima permintaan pertemanan kamu. Sekarang kalian berteman! 🎉";
-          badgeIcon = "✓";
+          actionText = "menerima permintaan pertemanan kamu. Sekarang kalian berteman!";
+          badgeIcon = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
           badgeClass = "friend-acc";
         }
 
         const isMutualFriend = actorId && myFriendIds.has(actorId);
+        const actorAttrs = `data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}" data-author-username="${escapeHTML(actorUsername)}" data-author-avatar="${escapeHTML(actorAvatar)}" title="Lihat profil ${escapeHTML(actorName)}"`;
 
         return `
-          <div class="notif-item ${item.is_read ? "" : "unread"}" data-notif-id="${item.id}" data-post-id="${item.post_id || ""}" data-actor-id="${actorId}" data-notif-type="${escapeHTML(item.type)}">
-            <div class="notif-avatar-wrap author-link-trigger" data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}">
-              ${renderAvatarHTML(item.actor_avatar)}
+          <div class="notif-item ${item.is_read ? "" : "unread"}" data-notif-id="${item.id}" data-post-id="${item.post_id || ""}" data-actor-id="${actorId}" data-actor-name="${escapeHTML(actorName)}" data-actor-username="${escapeHTML(actorUsername)}" data-actor-avatar="${escapeHTML(actorAvatar)}" data-notif-type="${escapeHTML(item.type)}">
+            <div class="notif-avatar-wrap author-link-trigger" ${actorAttrs}>
+              ${renderAvatarHTML(actorAvatar)}
               <span class="notif-type-badge ${badgeClass}" aria-hidden="true">${badgeIcon}</span>
             </div>
             <div class="notif-body">
               <p>
-                <strong class="author-link-trigger" data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}">${escapeHTML(actorName)}</strong>
-                ${item.actor_username ? `<span class="notif-handle author-link-trigger" data-author-id="${actorId}" data-author-name="${escapeHTML(actorName)}">@${escapeHTML(item.actor_username)}</span>` : ""}
+                <strong class="author-link-trigger" ${actorAttrs}>${escapeHTML(actorName)}</strong>
+                ${actorUsername ? `<span class="notif-handle author-link-trigger" ${actorAttrs}>@${escapeHTML(actorUsername)}</span>` : ""}
                 ${actionText}
                 ${item.post_title ? `<span class="notif-post-title">"${escapeHTML(item.post_title)}"</span>` : ""}
               </p>
@@ -3700,7 +3720,7 @@
               ${isFriendReq ? `
                 <div class="notif-friend-actions">
                   ${isMutualFriend ? `
-                    <span class="notif-status-pill success">✓ Sudah Berteman</span>
+                    <span class="notif-status-pill success">Sudah Berteman</span>
                   ` : `
                     <button class="notif-action-btn confirm" type="button" data-notif-action="accept-friend" data-actor-id="${actorId}" data-actor-name="${escapeHTML(actorName)}" data-notif-id="${item.id}">Konfirmasi</button>
                     <button class="notif-action-btn reject" type="button" data-notif-action="reject-friend" data-actor-id="${actorId}" data-actor-name="${escapeHTML(actorName)}" data-notif-id="${item.id}">Tolak</button>
@@ -3709,7 +3729,7 @@
               ` : ""}
               ${isFriendAcc ? `
                 <div class="notif-friend-actions">
-                  <span class="notif-status-pill success">🎉 Berteman</span>
+                  <span class="notif-status-pill success">Berteman</span>
                 </div>
               ` : ""}
               <small>${escapeHTML(formatRelativeTime(item.created_at))}</small>
@@ -3718,6 +3738,161 @@
           </div>
         `;
       }).join("");
+    }
+
+    function getNotifStorageKey(kind, userId = currentUserId) {
+      return userId ? `forkumindra_${kind}_${userId}` : "";
+    }
+
+    function loadStoredNotifIdSet(kind, userId = currentUserId) {
+      const key = getNotifStorageKey(kind, userId);
+      if (!key) return new Set();
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.map(v => String(v)).filter(Boolean));
+        }
+      } catch (_) {}
+      return new Set();
+    }
+
+    function saveStoredNotifIdSet(kind, idSet, userId = currentUserId) {
+      const key = getNotifStorageKey(kind, userId);
+      if (!key) return;
+      try {
+        const trimmed = [...idSet].slice(-250);
+        localStorage.setItem(key, JSON.stringify(trimmed));
+      } catch (_) {}
+    }
+
+    function markLocalNotificationsAsRead(ids) {
+      let readChanged = false;
+      let alertedChanged = false;
+      (ids || []).forEach(id => {
+        if (id === null || id === undefined || id === "") return;
+        const key = String(id);
+        if (!locallyReadNotifIds.has(key)) {
+          locallyReadNotifIds.add(key);
+          readChanged = true;
+        }
+        if (!alertedNotifIds.has(key)) {
+          alertedNotifIds.add(key);
+          alertedChanged = true;
+        }
+      });
+      if (readChanged) saveStoredNotifIdSet("read_notifs", locallyReadNotifIds);
+      if (alertedChanged) saveStoredNotifIdSet("alerted_notifs", alertedNotifIds);
+    }
+
+    async function persistMarkNotificationsRead(notifId = null) {
+      const token = getSessionToken();
+      if (!currentUserId || !token) return false;
+      let persisted = false;
+      try {
+        const { error } = await supabaseClient.rpc("mark_notifications_read", {
+          p_token: token,
+          p_notification_id: notifId
+        });
+        if (!error) {
+          persisted = true;
+        } else if (isRpcSchemaMismatch(error)) {
+          const alt = await supabaseClient.rpc("mark_notifications_read", {
+            p_token: token,
+            p_notif_id: notifId
+          });
+          if (!alt.error) persisted = true;
+        }
+      } catch (_) {}
+
+      if (!persisted) {
+        try {
+          let query = supabaseClient
+            .from("notifications")
+            .update({ is_read: true })
+            .eq("recipient_user_id", currentUserId);
+          if (notifId !== null && notifId !== undefined) {
+            query = query.eq("id", notifId);
+          } else {
+            query = query.eq("is_read", false);
+          }
+          const { error: tblErr } = await query;
+          if (!tblErr) persisted = true;
+        } catch (_) {}
+      }
+      return persisted;
+    }
+
+    function applyFetchedNotifications(rawItems) {
+      const seenIds = new Set();
+      let readChanged = false;
+      let alertedChanged = false;
+
+      const nextItems = [];
+      (rawItems || []).forEach(item => {
+        if (!item || item.id === null || item.id === undefined) return;
+        const idKey = String(item.id);
+        if (seenIds.has(idKey)) return;
+        seenIds.add(idKey);
+
+        const isRead = Boolean(item.is_read) || locallyReadNotifIds.has(idKey);
+        if (item.is_read) {
+          if (!locallyReadNotifIds.has(idKey)) {
+            locallyReadNotifIds.add(idKey);
+            readChanged = true;
+          }
+          if (!alertedNotifIds.has(idKey)) {
+            alertedNotifIds.add(idKey);
+            alertedChanged = true;
+          }
+        }
+        nextItems.push({ ...item, is_read: isRead });
+      });
+
+      const nextUnread = nextItems.filter(n => !n.is_read).length;
+
+      if (!hasInitializedNotifAlerts) {
+        nextItems.forEach(n => {
+          const idKey = String(n.id);
+          if (!alertedNotifIds.has(idKey)) {
+            alertedNotifIds.add(idKey);
+            alertedChanged = true;
+          }
+        });
+        hasInitializedNotifAlerts = true;
+      } else {
+        const brandNewUnread = nextItems.filter(n => !n.is_read && !alertedNotifIds.has(String(n.id)));
+        if (brandNewUnread.length > 0) {
+          brandNewUnread.forEach(n => {
+            alertedNotifIds.add(String(n.id));
+            alertedChanged = true;
+          });
+          const hasFriendUpdate = brandNewUnread.some(n => n.type === "friend_request" || n.type === "friend_accept");
+          const newestFriendNotif = brandNewUnread.find(n => n.type === "friend_request" || n.type === "friend_accept");
+          if (hasFriendUpdate) {
+            loadFriends().then(() => refreshActiveProfileFriendState()).catch(() => {});
+          }
+          refreshPostsFromSupabase().catch(() => {});
+          if (!notifModal || !notifModal.classList.contains("show")) {
+            if (newestFriendNotif) {
+              showToast(newestFriendNotif.type === "friend_accept"
+                ? "Permintaan pertemananmu diterima!"
+                : "Ada permintaan pertemanan baru!");
+            } else {
+              showToast("Ada aktivitas baru!");
+            }
+          }
+        }
+      }
+
+      if (readChanged) saveStoredNotifIdSet("read_notifs", locallyReadNotifIds);
+      if (alertedChanged) saveStoredNotifIdSet("alerted_notifs", alertedNotifIds);
+
+      lastKnownUnreadCount = nextUnread;
+      unreadNotifCount = nextUnread;
+      notificationsData = nextItems;
+      updateNotificationBadges();
+      renderNotifications();
     }
 
     async function fetchNotifications(silent) {
@@ -3735,16 +3910,7 @@
           });
           if (!error && data) {
             const nextItems = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
-            const nextUnread = Number(data.unread_count ?? nextItems.filter(n => !n.is_read).length);
-            if (lastKnownUnreadCount !== null && nextUnread > lastKnownUnreadCount) {
-              showToast("Ada aktivitas baru!");
-              refreshPostsFromSupabase().catch(() => {});
-            }
-            lastKnownUnreadCount = nextUnread;
-            unreadNotifCount = nextUnread;
-            notificationsData = nextItems;
-            updateNotificationBadges();
-            renderNotifications();
+            applyFetchedNotifications(nextItems);
             loaded = true;
           }
         } catch (_) {}
@@ -3784,20 +3950,133 @@
             };
           });
 
-          const nextUnread = nextItems.filter(n => !n.is_read).length;
-          if (lastKnownUnreadCount !== null && nextUnread > lastKnownUnreadCount) {
-            showToast("Ada aktivitas baru!");
-          }
-          lastKnownUnreadCount = nextUnread;
-          unreadNotifCount = nextUnread;
-          notificationsData = nextItems;
-          updateNotificationBadges();
-          renderNotifications();
+          applyFetchedNotifications(nextItems);
         }
       } catch (error) {
         if (!silent) {
           notifList.innerHTML = '<div class="panel empty"><b>Gagal memuat aktivitas.</b>Pastikan SQL notifikasi sudah dijalankan di Supabase.</div>';
         }
+      }
+    }
+
+    async function refreshActiveProfileFriendState() {
+      if (!profileModal || !profileModal.classList.contains("show") || !viewingProfileUserId) return;
+      if (viewingProfileUserId === currentUserId) {
+        renderProfileModal();
+        return;
+      }
+      const targetId = viewingProfileUserId;
+      publicProfileCache.delete(targetId);
+      try {
+        const { data: freshProfile, error: profErr } = await supabaseClient.rpc("get_public_profile", { p_user_id: targetId });
+        if (!profErr && freshProfile && viewingProfileUserId === targetId) {
+          const acceptedFriends = await filterAcceptedFriendsForUser(targetId, freshProfile.friends);
+          const sanitizedProfile = { ...freshProfile, friends: acceptedFriends };
+          publicProfileCache.set(targetId, sanitizedProfile);
+          viewingProfileData = {
+            id: sanitizedProfile.id,
+            username: sanitizedProfile.username,
+            name: sanitizedProfile.name,
+            avatar: sanitizedProfile.avatar,
+            initials: initials(sanitizedProfile.name || sanitizedProfile.username || "TM"),
+            major: sanitizedProfile.major || "",
+            batch: sanitizedProfile.batch || "",
+            bio: sanitizedProfile.bio || "",
+            is_admin: Boolean(sanitizedProfile.is_admin),
+            friends: acceptedFriends,
+            repost_post_ids: Array.isArray(sanitizedProfile.repost_post_ids) ? sanitizedProfile.repost_post_ids.map(Number) : [],
+            liked_post_ids: Array.isArray(sanitizedProfile.liked_post_ids) ? sanitizedProfile.liked_post_ids.map(Number) : []
+          };
+        }
+      } catch (_) {}
+      if (viewingProfileUserId === targetId) {
+        renderProfileModal();
+      }
+    }
+
+    function scheduleRealtimeFriendRefresh(includeNotif = true) {
+      if (realtimeSyncDebounce) clearTimeout(realtimeSyncDebounce);
+      realtimeSyncDebounce = setTimeout(async () => {
+        if (!currentUserId) return;
+        const tasks = [loadFriends()];
+        if (includeNotif) tasks.push(fetchNotifications(true));
+        await Promise.allSettled(tasks);
+        await refreshActiveProfileFriendState();
+        renderNotifications();
+      }, 150);
+    }
+
+    function startRealtimeSync() {
+      stopRealtimeSync();
+      if (!currentUserId || typeof supabaseClient.channel !== "function") return;
+      try {
+        realtimeSyncChannel = supabaseClient
+          .channel(`forkumindra-live-${currentUserId}`)
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "friendships" },
+            payload => {
+              const rowNew = payload.new || {};
+              const rowOld = payload.old || {};
+              const involvesMe =
+                rowNew.user_id === currentUserId ||
+                rowNew.friend_id === currentUserId ||
+                rowOld.user_id === currentUserId ||
+                rowOld.friend_id === currentUserId ||
+                payload.eventType === "DELETE";
+              const involvesViewing =
+                Boolean(viewingProfileUserId) && (
+                  rowNew.user_id === viewingProfileUserId ||
+                  rowNew.friend_id === viewingProfileUserId ||
+                  rowOld.user_id === viewingProfileUserId ||
+                  rowOld.friend_id === viewingProfileUserId
+                );
+              if (involvesMe || involvesViewing) {
+                scheduleRealtimeFriendRefresh(true);
+              }
+            }
+          )
+          .on(
+            "postgres_changes",
+            {
+              event: "*",
+              schema: "public",
+              table: "notifications",
+              filter: `recipient_user_id=eq.${currentUserId}`
+            },
+            () => {
+              scheduleRealtimeFriendRefresh(true);
+            }
+          )
+          .on(
+            "postgres_changes",
+            { event: "INSERT", schema: "public", table: "direct_messages" },
+            payload => {
+              const msg = payload.new || {};
+              if (msg.recipient_id === currentUserId || msg.sender_id === currentUserId) {
+                fetchChatConversations(true);
+                if (activeChatPartner && (msg.sender_id === activeChatPartner.id || msg.recipient_id === activeChatPartner.id)) {
+                  loadChatMessages(activeChatPartner.id);
+                }
+              }
+            }
+          )
+          .subscribe();
+      } catch (err) {
+        console.warn("Realtime subscription fallback to polling:", err);
+      }
+    }
+
+    function stopRealtimeSync() {
+      if (realtimeSyncDebounce) {
+        clearTimeout(realtimeSyncDebounce);
+        realtimeSyncDebounce = null;
+      }
+      if (realtimeSyncChannel) {
+        try {
+          supabaseClient.removeChannel(realtimeSyncChannel);
+        } catch (_) {}
+        realtimeSyncChannel = null;
       }
     }
 
@@ -3808,13 +4087,9 @@
         if (currentUserId && document.visibilityState === "visible") {
           fetchNotifications(true);
           fetchChatConversations(true);
-          loadFriends().then(() => {
-            if (profileModal && profileModal.classList.contains("show") && viewingProfileUserId === currentUserId) {
-              renderProfileModal();
-            }
-          }).catch(() => {});
+          loadFriends().catch(() => {});
         }
-      }, 12000);
+      }, 4000);
     }
 
     function stopNotificationPolling() {
@@ -4032,6 +4307,21 @@
             });
             myFriendIds = new Set(myFriends.map(f => f.id));
           }
+
+          const nextSignature = [
+            [...myFriendIds].sort().join(","),
+            [...myPendingOutgoingFriendIds].sort().join(","),
+            [...myPendingIncomingFriendIds].sort().join(",")
+          ].join("|");
+
+          if (lastFriendsSignature && nextSignature !== lastFriendsSignature) {
+            lastFriendsSignature = nextSignature;
+            renderNotifications();
+            refreshActiveProfileFriendState().catch(() => {});
+            fetchChatConversations(true).catch(() => {});
+          } else {
+            lastFriendsSignature = nextSignature;
+          }
         }
       } catch (err) {
         console.warn("Gagal memuat status pertemanan:", err);
@@ -4065,7 +4355,7 @@
             bio: ""
           });
         }
-        showToast(`Sekarang kamu dan ${name} berteman! 🎉`);
+        showToast(`Sekarang kamu dan ${name} berteman!`);
       } else {
         showToast(`Permintaan pertemanan dari ${name} ditolak.`);
       }
@@ -4100,7 +4390,7 @@
                 post_id: null,
                 comment_id: null,
                 type: "friend_accept",
-                preview_text: "menerima permintaan pertemanan kamu. Sekarang kalian berteman! 🎉",
+                preview_text: "menerima permintaan pertemanan kamu. Sekarang kalian berteman!",
                 is_read: false
               });
           } else {
@@ -4653,7 +4943,7 @@
         container.innerHTML = `
           <div class="empty" style="padding: 30px 14px;">
             <b>Belum ada pesan</b>
-            Mulai obrolan hangat dengan ${escapeHTML(activeChatPartner.name)}! Sapa mereka sekarang 👋
+            Mulai obrolan hangat dengan ${escapeHTML(activeChatPartner.name)}! Sapa mereka sekarang.
           </div>
         `;
         return;
@@ -4943,19 +5233,26 @@
         return;
       }
 
-      if (!resolvedUserId && fallbackInfo?.name) {
-        try {
-          const { data: matchedUsers, error: searchErr } = await supabaseClient.rpc("search_users", {
-            p_query: fallbackInfo.name,
-            p_limit: 5
-          });
-          if (!searchErr && Array.isArray(matchedUsers)) {
-            const exact = matchedUsers.find(u =>
-              String(u.name || "").trim().toLowerCase() === String(fallbackInfo.name || "").trim().toLowerCase()
-            );
-            if (exact && exact.id) resolvedUserId = exact.id;
-          }
-        } catch (_) {}
+      if (!resolvedUserId && (fallbackInfo?.name || fallbackInfo?.username)) {
+        const searchTerms = [...new Set([fallbackInfo?.username, fallbackInfo?.name].filter(Boolean))];
+        for (const term of searchTerms) {
+          if (resolvedUserId) break;
+          try {
+            const { data: matchedUsers, error: searchErr } = await supabaseClient.rpc("search_users", {
+              p_query: term,
+              p_limit: 5
+            });
+            if (!searchErr && Array.isArray(matchedUsers)) {
+              const targetName = String(fallbackInfo?.name || "").trim().toLowerCase();
+              const targetUsername = String(fallbackInfo?.username || "").trim().toLowerCase();
+              const exact = matchedUsers.find(u =>
+                (targetUsername && String(u.username || "").trim().toLowerCase() === targetUsername) ||
+                (targetName && String(u.name || "").trim().toLowerCase() === targetName)
+              );
+              if (exact && exact.id) resolvedUserId = exact.id;
+            }
+          } catch (_) {}
+        }
       }
 
       if (resolvedUserId && resolvedUserId === currentUserId) {
@@ -5100,16 +5397,16 @@
         const isIncomingPending = myPendingIncomingFriendIds.has(targetId);
 
         if (isFriend) {
-          friendBtn.textContent = "✓ Berteman (Hapus)";
+          friendBtn.textContent = "Berteman";
           friendBtn.className = "secondary-btn";
         } else if (isOutgoingPending) {
-          friendBtn.textContent = "Menunggu Konfirmasi (Batal)";
+          friendBtn.textContent = "Menunggu Konfirmasi";
           friendBtn.className = "secondary-btn pending-friend-btn";
         } else if (isIncomingPending) {
           friendBtn.textContent = "Konfirmasi Pertemanan";
           friendBtn.className = "primary-btn confirm-friend-btn";
         } else {
-          friendBtn.textContent = "+ Tambah Teman";
+          friendBtn.textContent = "Tambah Teman";
           friendBtn.className = "primary-btn";
         }
       }
@@ -5249,12 +5546,12 @@
             </div>
             <span class="category-pill">#${escapeHTML(post.category)}</span>
           </div>
-          ${post.pinned ? '<div class="profile-pin-note">📌 Disematkan</div>' : ""}
+          ${post.pinned ? '<div class="profile-pin-note">Disematkan</div>' : ""}
           <div class="profile-post-title">${escapeHTML(post.title)}</div>
           <p class="profile-post-snippet">${escapeHTML(snippet)}</p>
           <div class="profile-post-foot">
-            <span>♥ ${Number(post.likes || 0)}</span>
-            <span>💬 ${Array.isArray(post.comments) ? post.comments.length : 0}</span>
+            <span>${Number(post.likes || 0)} Suka</span>
+            <span>${Array.isArray(post.comments) ? post.comments.length : 0} Komentar</span>
             <span class="profile-open-hint">Buka di beranda →</span>
           </div>
         </button>
@@ -5392,17 +5689,16 @@
     markAllReadBtn.addEventListener("click", async () => {
       if (!currentUserId || unreadNotifCount === 0) return;
       markAllReadBtn.disabled = true;
+      const allIds = notificationsData.map(n => n.id).filter(Boolean);
+      markLocalNotificationsAsRead(allIds);
+      notificationsData = notificationsData.map(n => ({ ...n, is_read: true }));
+      unreadNotifCount = 0;
+      lastKnownUnreadCount = 0;
+      notifFetchEpoch += 1;
+      updateNotificationBadges();
+      renderNotifications();
       try {
-        const { error } = await supabaseClient.rpc("mark_notifications_read", {
-          p_token: getSessionToken(),
-          p_notification_id: null
-        });
-        if (error) throw error;
-        notificationsData = notificationsData.map(n => ({ ...n, is_read: true }));
-        unreadNotifCount = 0;
-        lastKnownUnreadCount = 0;
-        updateNotificationBadges();
-        renderNotifications();
+        await persistMarkNotificationsRead(null);
         showToast("Semua notifikasi ditandai dibaca.");
       } catch (error) {
         supabaseFailure(error, error.message || "Gagal memperbarui status notifikasi.");
@@ -5412,32 +5708,59 @@
     });
 
     notifList.addEventListener("click", async event => {
+      const markNotifItemRead = (cardEl) => {
+        if (!cardEl) return;
+        const nId = Number(cardEl.dataset.notifId);
+        if (!nId) return;
+        markLocalNotificationsAsRead([nId]);
+        const target = notificationsData.find(n => Number(n.id) === nId);
+        if (target && !target.is_read) {
+          target.is_read = true;
+        }
+        unreadNotifCount = notificationsData.filter(n => !n.is_read).length;
+        lastKnownUnreadCount = unreadNotifCount;
+        notifFetchEpoch += 1;
+        updateNotificationBadges();
+        renderNotifications();
+        persistMarkNotificationsRead(nId).catch(() => {});
+      };
+
       const actionBtn = event.target.closest("[data-notif-action]");
       if (actionBtn) {
         event.stopPropagation();
         const action = actionBtn.dataset.notifAction;
         const actorId = actionBtn.dataset.actorId;
         const actorName = actionBtn.dataset.actorName;
-        const notifId = Number(actionBtn.dataset.notifId);
+        const cardEl = actionBtn.closest("[data-notif-id]");
 
         if (action === "accept-friend") {
           actionBtn.disabled = true;
+          markNotifItemRead(cardEl);
           await respondFriendRequest(actorId, true, actorName);
-          if (notifId) {
-            supabaseClient.rpc("mark_notifications_read", {
-              p_token: getSessionToken(),
-              p_notification_id: notifId
-            }).catch(() => {});
-          }
         } else if (action === "reject-friend") {
           actionBtn.disabled = true;
+          markNotifItemRead(cardEl);
           await respondFriendRequest(actorId, false, actorName);
-          if (notifId) {
-            supabaseClient.rpc("mark_notifications_read", {
-              p_token: getSessionToken(),
-              p_notification_id: notifId
-            }).catch(() => {});
-          }
+        }
+        return;
+      }
+
+      const authorTrigger = event.target.closest(".author-link-trigger");
+      if (authorTrigger) {
+        event.stopPropagation();
+        const card = authorTrigger.closest("[data-notif-id]");
+        markNotifItemRead(card);
+        const authorId = authorTrigger.dataset.authorId || card?.dataset.actorId || "";
+        const authorName = authorTrigger.dataset.authorName || card?.dataset.actorName || "";
+        const authorUsername = authorTrigger.dataset.authorUsername || card?.dataset.actorUsername || "";
+        const authorAvatar = authorTrigger.dataset.authorAvatar || card?.dataset.actorAvatar || "";
+        if (authorId || authorName || authorUsername) {
+          closeNotifModal();
+          openUserProfileModal(authorId, {
+            name: authorName,
+            username: authorUsername,
+            avatar: authorAvatar
+          });
         }
         return;
       }
@@ -5445,29 +5768,24 @@
       const card = event.target.closest("[data-notif-id]");
       if (!card) return;
 
-      const notifId = Number(card.dataset.notifId);
       const postId = Number(card.dataset.postId);
       const notifType = card.dataset.notifType;
       const actorId = card.dataset.actorId;
-      const targetItem = notificationsData.find(n => n.id === notifId);
+      const actorName = card.dataset.actorName || "";
+      const actorUsername = card.dataset.actorUsername || "";
+      const actorAvatar = card.dataset.actorAvatar || "";
 
-      if (targetItem && !targetItem.is_read) {
-        targetItem.is_read = true;
-        unreadNotifCount = Math.max(0, unreadNotifCount - 1);
-        lastKnownUnreadCount = unreadNotifCount;
-        updateNotificationBadges();
-        renderNotifications();
-        supabaseClient.rpc("mark_notifications_read", {
-          p_token: getSessionToken(),
-          p_notification_id: notifId
-        }).catch(() => {});
-      }
+      markNotifItemRead(card);
 
       closeNotifModal();
 
       if (notifType === "friend_request" || notifType === "friend_accept") {
-        if (actorId) {
-          openUserProfileModal(actorId);
+        if (actorId || actorName || actorUsername) {
+          openUserProfileModal(actorId, {
+            name: actorName,
+            username: actorUsername,
+            avatar: actorAvatar
+          });
         }
         return;
       }
@@ -5496,6 +5814,7 @@
       if (document.visibilityState === "visible" && currentUserId) {
         fetchNotifications(true);
         fetchChatConversations(true);
+        loadFriends().then(() => refreshActiveProfileFriendState()).catch(() => {});
       }
     });
 
@@ -5652,8 +5971,8 @@
               <div class="profile-post-title">${escapeHTML(p.title || "")}</div>
               <p class="profile-post-snippet">${escapeHTML(snippet)}</p>
               <div class="profile-post-foot">
-                <span>♥ ${Number(p.likes || 0)}</span>
-                <span>💬 ${Number(p.comments_count !== undefined ? p.comments_count : (Array.isArray(p.comments) ? p.comments.length : 0))}</span>
+                <span>${Number(p.likes || 0)} Suka</span>
+                <span>${Number(p.comments_count !== undefined ? p.comments_count : (Array.isArray(p.comments) ? p.comments.length : 0))} Komentar</span>
                 <span class="profile-open-hint">Buka diskusi →</span>
               </div>
             </button>
@@ -6948,14 +7267,19 @@
     .notif-avatar-wrap .avatar { width: 40px; height: 40px; flex-basis: 40px; }
     .notif-type-badge {
       position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 10px; color: #fff; border: 2px solid var(--surface);
+      display: grid; place-items: center; color: #fff; border: 2px solid var(--surface);
       line-height: 1;
     }
+    .notif-type-badge svg {
+      width: 10px; height: 10px; display: block; stroke: currentColor; fill: none;
+      stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;
+    }
     .notif-type-badge.like { background: var(--heart); }
-    .notif-type-badge.follow { background: #10b981; font-size: 8px; }
-    .notif-type-badge.comment { background: var(--accent); font-size: 9px; }
-    .notif-type-badge.friend-req { background: #0284c7; font-size: 8.5px; font-weight: 700; }
-    .notif-type-badge.friend-acc { background: #10b981; font-size: 9px; font-weight: 700; }
+    .notif-type-badge.like svg { fill: currentColor; }
+    .notif-type-badge.follow { background: #10b981; }
+    .notif-type-badge.comment { background: var(--accent); }
+    .notif-type-badge.friend-req { background: #0284c7; }
+    .notif-type-badge.friend-acc { background: #10b981; }
     .notif-friend-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     .notif-action-btn {
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 650; cursor: pointer; transition: all .16s; border: none;
@@ -7073,6 +7397,7 @@
     .action-btn.reposted svg { stroke: #10b981; }
     .author-link-trigger { cursor: pointer; transition: opacity .15s; }
     .author-link-trigger:hover { opacity: .82; }
+    .notif-body .author-link-trigger:hover { text-decoration: underline; }
 
     /* Chat Modal & Direct Messaging */
     .chat-modal {
