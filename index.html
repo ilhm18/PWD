@@ -3808,6 +3808,11 @@
         if (currentUserId && document.visibilityState === "visible") {
           fetchNotifications(true);
           fetchChatConversations(true);
+          loadFriends().then(() => {
+            if (profileModal && profileModal.classList.contains("show") && viewingProfileUserId === currentUserId) {
+              renderProfileModal();
+            }
+          }).catch(() => {});
         }
       }, 12000);
     }
@@ -3904,6 +3909,28 @@
       return null;
     }
 
+    async function filterAcceptedFriendsForUser(targetUserId, rawFriends) {
+      const list = Array.isArray(rawFriends) ? rawFriends : [];
+      if (!targetUserId) return list;
+      try {
+        const { data: rows, error } = await supabaseClient
+          .from("friendships")
+          .select("user_id, friend_id, status")
+          .or(`user_id.eq.${targetUserId},friend_id.eq.${targetUserId}`);
+        if (!error && Array.isArray(rows)) {
+          const acceptedIds = new Set();
+          rows.forEach(r => {
+            if (String(r.status || "accepted").toLowerCase() === "accepted") {
+              const partnerId = r.user_id === targetUserId ? r.friend_id : r.user_id;
+              if (partnerId) acceptedIds.add(partnerId);
+            }
+          });
+          return list.filter(f => f && acceptedIds.has(f.id));
+        }
+      } catch (_) {}
+      return list;
+    }
+
     async function loadFriends() {
       const token = getSessionToken();
       if (!currentUserId || !token) {
@@ -3981,8 +4008,15 @@
           myPendingOutgoingFriendIds = nextOutgoing;
           myPendingIncomingFriendIds = nextIncoming;
 
-          if (!rpcSuccess || !myFriends.length) {
-            const uniquePartnerIds = [...new Set(acceptedPartnerIds.filter(Boolean))];
+          const uniquePartnerIds = [...new Set(acceptedPartnerIds.filter(Boolean))];
+          const acceptedSet = new Set(uniquePartnerIds);
+
+          if (rpcSuccess && myFriends.length) {
+            myFriends = myFriends.filter(f => acceptedSet.has(f.id));
+            myFriendIds = new Set(myFriends.map(f => f.id));
+          }
+
+          if (!rpcSuccess || myFriends.length !== acceptedSet.size) {
             const profiles = await Promise.all(uniquePartnerIds.map(id => fetchCachedPublicProfile(id)));
             myFriends = uniquePartnerIds.map((pid, idx) => {
               const p = profiles[idx];
@@ -4079,11 +4113,35 @@
           }
         }
 
+        publicProfileCache.delete(requesterId);
+        publicProfileCache.delete(currentUserId);
         await Promise.allSettled([
           loadFriends(),
           fetchNotifications(true),
           fetchChatConversations(true)
         ]);
+        if (viewingProfileUserId === requesterId) {
+          const { data: freshProfile, error: profErr } = await supabaseClient.rpc("get_public_profile", { p_user_id: requesterId });
+          if (!profErr && freshProfile) {
+            const acceptedFriends = await filterAcceptedFriendsForUser(requesterId, freshProfile.friends);
+            const sanitizedProfile = { ...freshProfile, friends: acceptedFriends };
+            publicProfileCache.set(requesterId, sanitizedProfile);
+            viewingProfileData = {
+              id: sanitizedProfile.id,
+              username: sanitizedProfile.username,
+              name: sanitizedProfile.name,
+              avatar: sanitizedProfile.avatar,
+              initials: initials(sanitizedProfile.name || sanitizedProfile.username || "TM"),
+              major: sanitizedProfile.major || "",
+              batch: sanitizedProfile.batch || "",
+              bio: sanitizedProfile.bio || "",
+              is_admin: Boolean(sanitizedProfile.is_admin),
+              friends: acceptedFriends,
+              repost_post_ids: Array.isArray(sanitizedProfile.repost_post_ids) ? sanitizedProfile.repost_post_ids.map(Number) : [],
+              liked_post_ids: Array.isArray(sanitizedProfile.liked_post_ids) ? sanitizedProfile.liked_post_ids.map(Number) : []
+            };
+          }
+        }
       } catch (err) {
         console.error("Gagal merespons pertemanan:", err);
         supabaseFailure(err, err.message || "Gagal memproses pertemanan.");
@@ -4205,22 +4263,25 @@
         ]);
 
         if (viewingProfileUserId === targetUserId) {
+          publicProfileCache.delete(targetUserId);
           const { data: freshProfile, error: profErr } = await supabaseClient.rpc("get_public_profile", { p_user_id: targetUserId });
           if (!profErr && freshProfile) {
-            publicProfileCache.set(targetUserId, freshProfile);
+            const acceptedFriends = await filterAcceptedFriendsForUser(targetUserId, freshProfile.friends);
+            const sanitizedProfile = { ...freshProfile, friends: acceptedFriends };
+            publicProfileCache.set(targetUserId, sanitizedProfile);
             viewingProfileData = {
-              id: freshProfile.id,
-              username: freshProfile.username,
-              name: freshProfile.name,
-              avatar: freshProfile.avatar,
-              initials: initials(freshProfile.name || freshProfile.username || "TM"),
-              major: freshProfile.major || "",
-              batch: freshProfile.batch || "",
-              bio: freshProfile.bio || "",
-              is_admin: Boolean(freshProfile.is_admin),
-              friends: Array.isArray(freshProfile.friends) ? freshProfile.friends : [],
-              repost_post_ids: Array.isArray(freshProfile.repost_post_ids) ? freshProfile.repost_post_ids.map(Number) : [],
-              liked_post_ids: Array.isArray(freshProfile.liked_post_ids) ? freshProfile.liked_post_ids.map(Number) : []
+              id: sanitizedProfile.id,
+              username: sanitizedProfile.username,
+              name: sanitizedProfile.name,
+              avatar: sanitizedProfile.avatar,
+              initials: initials(sanitizedProfile.name || sanitizedProfile.username || "TM"),
+              major: sanitizedProfile.major || "",
+              batch: sanitizedProfile.batch || "",
+              bio: sanitizedProfile.bio || "",
+              is_admin: Boolean(sanitizedProfile.is_admin),
+              friends: acceptedFriends,
+              repost_post_ids: Array.isArray(sanitizedProfile.repost_post_ids) ? sanitizedProfile.repost_post_ids.map(Number) : [],
+              liked_post_ids: Array.isArray(sanitizedProfile.liked_post_ids) ? sanitizedProfile.liked_post_ids.map(Number) : []
             };
           }
         }
@@ -4932,21 +4993,27 @@
 
       if (resolvedUserId) {
         try {
-          const { data, error } = await supabaseClient.rpc("get_public_profile", { p_user_id: resolvedUserId });
+          const [{ data, error }] = await Promise.all([
+            supabaseClient.rpc("get_public_profile", { p_user_id: resolvedUserId }),
+            loadFriends()
+          ]);
           if (!error && data && viewingProfileUserId === resolvedUserId) {
+            const acceptedFriends = await filterAcceptedFriendsForUser(resolvedUserId, data.friends);
+            const sanitizedProfile = { ...data, friends: acceptedFriends };
+            publicProfileCache.set(resolvedUserId, sanitizedProfile);
             viewingProfileData = {
-              id: data.id,
-              username: data.username,
-              name: data.name,
-              avatar: data.avatar,
-              initials: initials(data.name || data.username || "TM"),
-              major: data.major || "",
-              batch: data.batch || "",
-              bio: data.bio || "",
-              is_admin: Boolean(data.is_admin),
-              friends: Array.isArray(data.friends) ? data.friends : [],
-              repost_post_ids: Array.isArray(data.repost_post_ids) ? data.repost_post_ids.map(Number) : [],
-              liked_post_ids: Array.isArray(data.liked_post_ids) ? data.liked_post_ids.map(Number) : []
+              id: sanitizedProfile.id,
+              username: sanitizedProfile.username,
+              name: sanitizedProfile.name,
+              avatar: sanitizedProfile.avatar,
+              initials: initials(sanitizedProfile.name || sanitizedProfile.username || "TM"),
+              major: sanitizedProfile.major || "",
+              batch: sanitizedProfile.batch || "",
+              bio: sanitizedProfile.bio || "",
+              is_admin: Boolean(sanitizedProfile.is_admin),
+              friends: acceptedFriends,
+              repost_post_ids: Array.isArray(sanitizedProfile.repost_post_ids) ? sanitizedProfile.repost_post_ids.map(Number) : [],
+              liked_post_ids: Array.isArray(sanitizedProfile.liked_post_ids) ? sanitizedProfile.liked_post_ids.map(Number) : []
             };
             renderProfileModal();
           }
@@ -5212,6 +5279,11 @@
       profileModal.classList.add("show");
       document.body.classList.add("identity-open");
       syncMobileNavFromOpenPages();
+      loadFriends().then(() => {
+        if (profileModal.classList.contains("show") && viewingProfileUserId === currentUserId) {
+          renderProfileModal();
+        }
+      }).catch(() => {});
     }
 
     function closeProfileModal() {
